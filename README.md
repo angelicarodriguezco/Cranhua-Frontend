@@ -29,11 +29,11 @@ copy .env.example .env    # PowerShell / CMD
 
 Copiar `.env.example` a `.env` y completar los valores. No pegar secretos en el README, issues o PRs.
 
-| Variable              | Obligatoria | Para qué sirve                                                                                         |
-| --------------------- | ----------- | ------------------------------------------------------------------------------------------------------ |
-| `GOOGLE_MAPS_API_KEY` | Sí\*        | Llave de la Maps JavaScript API. Sin ella la app corre, pero los mapas no cargan.                      |
-| `GOOGLE_CLIENT_ID`    | Sí\*        | Client ID de Google Identity Services (inicio de sesión / registro con Google).                        |
-| `API_URL`             | No\*\*      | URL base del backend, sin `/` final. En local, si se omite, se usa `http://localhost:8080`.            |
+| Variable              | Obligatoria | Para qué sirve                                                                              |
+| --------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `GOOGLE_MAPS_API_KEY` | Sí\*        | Llave de la Maps JavaScript API. Sin ella la app corre, pero los mapas no cargan.           |
+| `GOOGLE_CLIENT_ID`    | Sí\*        | Client ID de Google Identity Services (inicio de sesión / registro con Google).             |
+| `API_URL`             | No\*\*      | URL base del backend, sin `/` final. En local, si se omite, se usa `http://localhost:8080`. |
 
 \*La app arranca sin ellas en local, pero mapas y login/registro con Google no funcionan. En producción son obligatorias.
 
@@ -67,20 +67,20 @@ Servicios y proyectos fuera de este repo que el frontend usa. No hace falta pega
 
 ### Google Maps JavaScript API
 
-|                    |                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Para qué**       | Mapas en perfiles, registro de finca/cafetería y vistas de explorar.                                                                                                                                                                                                                                                                                                  |
-| **Qué necesitás**  | Una API key con la _Maps JavaScript API_ habilitada → variable `GOOGLE_MAPS_API_KEY`.                                                                                                                                                                                                                                                                                 |
+|                    |                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Para qué**       | Mapas en perfiles, registro de finca/cafetería y vistas de explorar.                                                                                                                                                                                                                                                                                                                |
+| **Qué necesitás**  | Una API key con la _Maps JavaScript API_ habilitada → variable `GOOGLE_MAPS_API_KEY`.                                                                                                                                                                                                                                                                                               |
 | **Cómo obtenerla** | 1. Entrá a [Google Cloud Console](https://console.cloud.google.com/). 2. Creá o elegí un proyecto. 3. Activá **Maps JavaScript API**. 4. En _APIs y servicios → Credenciales_, creá una **clave de API**. 5. Restringila a HTTP referrers (`http://localhost:4200/*` en local y `https://<dominio-de-producción>/*` en producción). 6. Pegala en `.env` como `GOOGLE_MAPS_API_KEY`. |
 
 Sin esta llave la app corre, pero los mapas no cargan.
 
 ### Google Identity Services (OAuth)
 
-|                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Para qué**       | Botones de iniciar sesión y registrarse con Google.                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **Qué necesitás**  | Un **Client ID** de tipo aplicación web → variable `GOOGLE_CLIENT_ID`.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Para qué**       | Botones de iniciar sesión y registrarse con Google.                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Qué necesitás**  | Un **Client ID** de tipo aplicación web → variable `GOOGLE_CLIENT_ID`.                                                                                                                                                                                                                                                                                                                                                                                                           |
 | **Cómo obtenerlo** | 1. En [Google Cloud Console](https://console.cloud.google.com/), mismo proyecto o uno del equipo. 2. Activá la pantalla de consentimiento OAuth si pide. 3. En _APIs y servicios → Credenciales_, creá un **ID de cliente OAuth** de tipo **Aplicación web**. 4. En orígenes autorizados de JavaScript agregá `http://localhost:4200` y la URL `https://` de producción. 5. Pegá el Client ID en `.env` como `GOOGLE_CLIENT_ID` (no hace falta el Client Secret en el frontend). |
 
 Sin este Client ID, el login/registro con correo sigue disponible; el flujo con Google no.
@@ -153,12 +153,12 @@ Si algo falta, el build se detiene con un mensaje que dice qué variable revisar
 
 En el hosting:
 
-| Configuración            | Valor                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------------- |
-| Variables de entorno     | `API_URL` (URL `https://` del backend), `GOOGLE_MAPS_API_KEY`, `GOOGLE_CLIENT_ID`           |
-| Comando de build         | `npm ci && npm run build:prod`                                                              |
-| Carpeta a publicar       | `dist/cranhua-frontend/browser`                                                             |
-| Rutas                    | Redirigir todas las rutas a `index.html` (es una SPA con router)                            |
+| Configuración        | Valor                                                                             |
+| -------------------- | --------------------------------------------------------------------------------- |
+| Variables de entorno | `API_URL` (URL `https://` del backend), `GOOGLE_MAPS_API_KEY`, `GOOGLE_CLIENT_ID` |
+| Comando de build     | `npm ci && npm run build:prod`                                                    |
+| Carpeta a publicar   | `dist/cranhua-frontend/browser`                                                   |
+| Rutas                | Redirigir todas las rutas a `index.html` (es una SPA con router)                  |
 
 Además:
 
