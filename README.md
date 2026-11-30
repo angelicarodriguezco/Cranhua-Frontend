@@ -29,13 +29,15 @@ copy .env.example .env    # PowerShell / CMD
 
 Copiar `.env.example` a `.env` y completar los valores. No pegar secretos en el README, issues o PRs.
 
-| Variable              | Obligatoria | Para qué sirve                                                                                  |
-| --------------------- | ----------- | ----------------------------------------------------------------------------------------------- |
-| `GOOGLE_MAPS_API_KEY` | Sí\*        | Llave de la Maps JavaScript API. Sin ella la app corre, pero los mapas no cargan.               |
-| `GOOGLE_CLIENT_ID`    | Sí\*        | Client ID de Google Identity Services (inicio de sesión / registro con Google).                 |
-| `API_URL`             | No          | URL base del backend. Si se omite, el script usa el valor por defecto local del `.env.example`. |
+| Variable              | Obligatoria | Para qué sirve                                                                              |
+| --------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `GOOGLE_MAPS_API_KEY` | Sí\*        | Llave de la Maps JavaScript API. Sin ella la app corre, pero los mapas no cargan.           |
+| `GOOGLE_CLIENT_ID`    | Sí\*        | Client ID de Google Identity Services (inicio de sesión / registro con Google).             |
+| `API_URL`             | No\*\*      | URL base del backend, sin `/` final. En local, si se omite, se usa `http://localhost:8080`. |
 
-\*La app arranca sin ellas, pero mapas y login/registro con Google no funcionan.
+\*La app arranca sin ellas en local, pero mapas y login/registro con Google no funcionan. En producción son obligatorias.
+
+\*\*En producción es obligatoria y tiene que ser `https://`.
 
 Ejemplo de forma (sin valores reales):
 
@@ -45,7 +47,13 @@ GOOGLE_CLIENT_ID=
 API_URL=
 ```
 
-`npm start`, `npm run build` y `npm test` generan `src/environments/environment.ts` a partir del `.env` (script `scripts/generar-environment.js`). Ese archivo y el `.env` están en `.gitignore`.
+`npm start`, `npm run build` y `npm test` generan `src/environments/environment.ts` con el script `scripts/generar-environment.js`. El script toma los valores en este orden:
+
+1. Variables de entorno del sistema (las que define el CI o el hosting).
+2. El `.env` local.
+3. Valores por defecto de desarrollo (`API_URL=http://localhost:8080`).
+
+Ese archivo y el `.env` están en `.gitignore`: nunca se suben al repo.
 
 Si el editor marca error en el import de `environments` antes de correr el proyecto por primera vez, generarlo a mano:
 
@@ -59,21 +67,21 @@ Servicios y proyectos fuera de este repo que el frontend usa. No hace falta pega
 
 ### Google Maps JavaScript API
 
-|                    |                                                                                                                                                                                                                                                                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Para qué**       | Mapas en perfiles, registro de finca/cafetería y vistas de explorar.                                                                                                                                                                                                                                                            |
-| **Qué necesitás**  | Una API key con la _Maps JavaScript API_ habilitada → variable `GOOGLE_MAPS_API_KEY`.                                                                                                                                                                                                                                           |
-| **Cómo obtenerla** | 1. Entrá a [Google Cloud Console](https://console.cloud.google.com/). 2. Creá o elegí un proyecto. 3. Activá **Maps JavaScript API**. 4. En _APIs y servicios → Credenciales_, creá una **clave de API**. 5. Restringila a HTTP referrers (`http://localhost:4200/*` en local). 6. Pegala en `.env` como `GOOGLE_MAPS_API_KEY`. |
+|                    |                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Para qué**       | Mapas en perfiles, registro de finca/cafetería y vistas de explorar.                                                                                                                                                                                                                                                                                                                |
+| **Qué necesitás**  | Una API key con la _Maps JavaScript API_ habilitada → variable `GOOGLE_MAPS_API_KEY`.                                                                                                                                                                                                                                                                                               |
+| **Cómo obtenerla** | 1. Entrá a [Google Cloud Console](https://console.cloud.google.com/). 2. Creá o elegí un proyecto. 3. Activá **Maps JavaScript API**. 4. En _APIs y servicios → Credenciales_, creá una **clave de API**. 5. Restringila a HTTP referrers (`http://localhost:4200/*` en local y `https://<dominio-de-producción>/*` en producción). 6. Pegala en `.env` como `GOOGLE_MAPS_API_KEY`. |
 
 Sin esta llave la app corre, pero los mapas no cargan.
 
 ### Google Identity Services (OAuth)
 
-|                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Para qué**       | Botones de iniciar sesión y registrarse con Google.                                                                                                                                                                                                                                                                                                                                                                                            |
-| **Qué necesitás**  | Un **Client ID** de tipo aplicación web → variable `GOOGLE_CLIENT_ID`.                                                                                                                                                                                                                                                                                                                                                                         |
-| **Cómo obtenerlo** | 1. En [Google Cloud Console](https://console.cloud.google.com/), mismo proyecto o uno del equipo. 2. Activá la pantalla de consentimiento OAuth si pide. 3. En _APIs y servicios → Credenciales_, creá un **ID de cliente OAuth** de tipo **Aplicación web**. 4. En orígenes autorizados de JavaScript agregá `http://localhost:4200`. 5. Pegá el Client ID en `.env` como `GOOGLE_CLIENT_ID` (no hace falta el Client Secret en el frontend). |
+|                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Para qué**       | Botones de iniciar sesión y registrarse con Google.                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Qué necesitás**  | Un **Client ID** de tipo aplicación web → variable `GOOGLE_CLIENT_ID`.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Cómo obtenerlo** | 1. En [Google Cloud Console](https://console.cloud.google.com/), mismo proyecto o uno del equipo. 2. Activá la pantalla de consentimiento OAuth si pide. 3. En _APIs y servicios → Credenciales_, creá un **ID de cliente OAuth** de tipo **Aplicación web**. 4. En orígenes autorizados de JavaScript agregá `http://localhost:4200` y la URL `https://` de producción. 5. Pegá el Client ID en `.env` como `GOOGLE_CLIENT_ID` (no hace falta el Client Secret en el frontend). |
 
 Sin este Client ID, el login/registro con correo sigue disponible; el flujo con Google no.
 
@@ -130,6 +138,42 @@ npm run build
 
 Los cuatro checks del CI (`Lint`, `Format`, `Test`, `Build`) corren con estos mismos comandos, así que conviene correrlos antes de abrir el PR.
 
+## Build de producción
+
+```bash
+npm run build:prod
+```
+
+Genera `environment.ts` en modo producción (`production: true`) y compila con la configuración `production` de Angular. Antes de compilar, el script revisa que:
+
+- `API_URL` exista, use `https://` y no apunte a `localhost`.
+- `GOOGLE_MAPS_API_KEY` y `GOOGLE_CLIENT_ID` tengan valor.
+
+Si algo falta, el build se detiene con un mensaje que dice qué variable revisar. Así no se publica un frontend apuntando a `localhost` o sin llaves.
+
+En el hosting:
+
+| Configuración        | Valor                                                                             |
+| -------------------- | --------------------------------------------------------------------------------- |
+| Variables de entorno | `API_URL` (URL `https://` del backend), `GOOGLE_MAPS_API_KEY`, `GOOGLE_CLIENT_ID` |
+| Comando de build     | `npm ci && npm run build:prod`                                                    |
+| Carpeta a publicar   | `dist/cranhua-frontend/browser`                                                   |
+| Rutas                | Redirigir todas las rutas a `index.html` (es una SPA con router)                  |
+
+Además:
+
+- En el backend, `CORS_ALLOWED_ORIGINS` tiene que tener la URL de producción de este frontend (ver el README del backend).
+- La llave de Maps y el Client ID quedan visibles en el JavaScript que descarga el navegador; eso es normal. Lo que los protege es la restricción por HTTP referrer (Maps) y los orígenes autorizados (OAuth) en Google Cloud Console, así que el dominio de producción tiene que estar agregado en los dos.
+- Si el frontend y el backend quedan en dominios distintos, el navegador puede no mandar la cookie de sesión. Ver la sección _Producción_ del README del backend (`SESION_SAME_SITE`).
+
+Para probar el build de producción en local (Git Bash):
+
+```bash
+API_URL=https://api.ejemplo.com GOOGLE_MAPS_API_KEY=x GOOGLE_CLIENT_ID=y npm run build:prod
+```
+
+Después de probar, correr `npm start` o `node scripts/generar-environment.js` para volver a generar el `environment.ts` de desarrollo.
+
 ## Flujo de trabajo
 
 1. Crear un branch desde `develop` con el código del ticket de Jira (por ejemplo `feature/CP3-9-readme`).
@@ -142,6 +186,9 @@ No hacer commits directos a `develop` ni a `main`.
 
 - **`npm ci` falla o avisa `EBADENGINE`**: la versión de Node no es 20.11.1. Revisar con `node -v`.
 - **El mapa sale gris, con marca de agua o con `ApiNotActivatedMapError` / `InvalidKeyMapError`**: falta `GOOGLE_MAPS_API_KEY` en `.env`, está mal copiada o no tiene habilitada la Maps JavaScript API. Después de cambiar el `.env`, detener y volver a correr `npm start`.
-- **Login/registro con Google no abre o falla el Client ID**: falta `GOOGLE_CLIENT_ID` o el origen `http://localhost:4200` no está autorizado en la consola de Google.
+- **Login/registro con Google no abre o falla el Client ID**: falta `GOOGLE_CLIENT_ID` o el origen (`http://localhost:4200` en local, la URL de producción en el hosting) no está autorizado en la consola de Google.
 - **`npm test` no encuentra Chrome**: instalar Chrome o definir `CHROME_BIN` con la ruta del ejecutable.
-- **Puerto 4200 ocupado**: cerrar el otro `ng serve` o usar `npm start -- --port 4300` (el backend solo acepta CORS desde 4200).
+- **Puerto 4200 ocupado**: cerrar el otro `ng serve` o usar `npm start -- --port 4300` (el backend solo acepta CORS desde 4200, salvo que se cambie `CORS_ALLOWED_ORIGINS`).
+- **`No se puede generar el environment de producción`**: falta alguna variable o `API_URL` no es `https://`. El mensaje dice cuál.
+- **En producción las rutas dan 404 al recargar la página**: el hosting no está redirigiendo las rutas a `index.html`.
+- **En producción todo da error de CORS**: la URL del frontend no está en `CORS_ALLOWED_ORIGINS` del backend, o tiene una `/` final.
