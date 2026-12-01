@@ -419,7 +419,10 @@ describe('MisTostadosComponent', () => {
 
         clic(boton(editor(), 'Eliminar tueste'));
         clic(
-          boton(pagina.querySelector<HTMLElement>('app-modal-confirmacion')!, 'Sí, eliminar tueste'),
+          boton(
+            pagina.querySelector<HTMLElement>('app-modal-confirmacion')!,
+            'Sí, eliminar tueste',
+          ),
         );
 
         expect(editor().open).toBeTrue();
