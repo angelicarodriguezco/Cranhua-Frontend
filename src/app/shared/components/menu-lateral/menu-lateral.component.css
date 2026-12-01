@@ -1,5 +1,6 @@
 :host {
   display: block;
+  align-self: stretch;
   height: 100%;
   min-height: 0;
   position: relative;
@@ -8,7 +9,6 @@
 }
 
 .menu-lateral {
-  /* Paleta: navegación oscura (~15% del peso visual) */
   --sidebar-bg: var(--brand-nav);
   --sidebar-borde: color-mix(in srgb, var(--brand-on-dark) 12%, transparent);
   --sidebar-text: var(--brand-on-dark);

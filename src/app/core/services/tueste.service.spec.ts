@@ -277,6 +277,32 @@ describe('TuesteService', () => {
     });
   });
 
+  it('elimina un tueste con DELETE /api/tuestes/{id}', () => {
+    let completado = false;
+
+    servicio.eliminar('t-1').subscribe({ complete: () => (completado = true) });
+
+    const req = http.expectOne(`${BASE_TUESTES}/t-1`);
+    expect(req.request.method).toBe('DELETE');
+    expect(req.request.withCredentials).toBeTrue();
+    req.flush(null);
+
+    expect(completado).toBeTrue();
+  });
+
+  it('propaga el 409 al eliminar un tueste con pedidos', () => {
+    let error: ErrorTueste | undefined;
+    const mensaje = 'No se puede eliminar un tueste con pedidos de cafeterías.';
+
+    servicio.eliminar('t-1').subscribe({ error: (e: ErrorTueste) => (error = e) });
+
+    http
+      .expectOne(`${BASE_TUESTES}/t-1`)
+      .flush({ mensaje, errores: null }, { status: 409, statusText: 'Conflict' });
+
+    expect(error).toEqual({ mensaje, errores: {} });
+  });
+
   it('actualiza un tueste con PATCH /api/tuestes/{id}', () => {
     let peso: number | undefined;
 

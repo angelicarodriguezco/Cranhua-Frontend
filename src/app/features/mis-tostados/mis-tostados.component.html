@@ -176,7 +176,11 @@
   </section>
 </main>
 
-<app-editar-tueste #editor (guardado)="alGuardarTueste($event)" />
+<app-editar-tueste
+  #editor
+  (guardado)="alGuardarTueste($event)"
+  (eliminado)="alEliminarTueste($event)"
+/>
 
 <dialog #dialogo class="dialogo" aria-labelledby="titulo-ficha" (cancel)="alCancelarFicha($event)">
   @if (ficha(); as lote) {

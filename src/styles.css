@@ -131,7 +131,14 @@ body {
   background: transparent;
 }
 
-/* Tooltip del menú lateral: vive en body para no quedar recortado por overflow */
+app-menu-lateral ~ app-editar-tueste,
+app-menu-lateral ~ app-modal-confirmacion,
+app-menu-lateral ~ dialog {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 40;
+}
+
 .menu-lateral-tooltip {
   position: fixed;
   z-index: 10000;

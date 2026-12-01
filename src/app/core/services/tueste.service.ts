@@ -125,6 +125,12 @@ export class TuesteService {
       );
   }
 
+  eliminar(id: string): Observable<void> {
+    return this.http
+      .delete<void>(`${this.baseTuestes}/${id}`, opcionesCredenciales)
+      .pipe(catchError((error: HttpErrorResponse) => throwError(() => this.errorTueste(error))));
+  }
+
   lotesConKgPorTostar(): Observable<LoteConKgPorTostar[]> {
     return this.lotesConTuestes().pipe(
       map((lotes) =>

@@ -115,8 +115,23 @@
     }
 
     <div class="acciones campo--ancho">
+      <button type="button" class="btn btn--peligro" (click)="abrirModalEliminar()">
+        Eliminar tueste
+      </button>
       <button type="button" class="btn btn--texto" (click)="cerrar()">Cancelar</button>
       <button type="submit" class="btn btn--filled">Guardar cambios</button>
     </div>
   </form>
 </dialog>
+
+@if (modalEliminarAbierto()) {
+  <app-modal-confirmacion
+    titulo="¿Eliminar este tueste?"
+    mensaje="Se va a eliminar este registro de tueste del lote. Esta acción no se puede deshacer."
+    aviso="Si ya hay pedidos de cafeterías sobre este tueste, no se podrá eliminar."
+    etiquetaConfirmar="Sí, eliminar tueste"
+    [procesando]="eliminando()"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="cerrarModalEliminar()"
+  />
+}

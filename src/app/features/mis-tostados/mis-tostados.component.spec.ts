@@ -99,6 +99,7 @@ describe('MisTostadosComponent', () => {
       'generarCodigo',
       'tuestesDelLote',
       'actualizar',
+      'eliminar',
     ]);
     tuesteService.lotesComprados.and.returnValue(
       of<LotesComprados>({ indicadores: INDICADORES, lotes: LOTES }),
@@ -117,6 +118,7 @@ describe('MisTostadosComponent', () => {
       const actual = TUESTES_CATALINA.find((t) => t.id === id)!;
       return of({ ...actual, ...cambios });
     });
+    tuesteService.eliminar.and.returnValue(of(void 0));
 
     await TestBed.configureTestingModule({
       imports: [MisTostadosComponent],
@@ -381,6 +383,51 @@ describe('MisTostadosComponent', () => {
         expect(editor().open).toBeFalse();
         const celdas = pagina.querySelector<HTMLTableRowElement>('.tabla-tuestes tbody tr')!.cells;
         expect(celdas[2].textContent!.trim()).toBe('10,2 kg');
+      });
+
+      it('elimina el tueste, cierra el popup y quita la fila', () => {
+        clic(boton(editor(), 'Eliminar tueste'));
+
+        expect(editor().open).toBeFalse();
+        const modal = pagina.querySelector<HTMLElement>('app-modal-confirmacion')!;
+        expect(modal).toBeTruthy();
+        clic(boton(modal, 'Sí, eliminar tueste'));
+
+        expect(tuesteService.eliminar).toHaveBeenCalledWith('tu-catalina-1');
+        expect(editor().open).toBeFalse();
+        expect(pagina.querySelector('app-modal-confirmacion')).toBeNull();
+        expect(pagina.querySelectorAll('.tabla-tuestes tbody tr').length).toBe(1);
+        expect(pagina.querySelector('.tabla-tuestes tbody tr')!.textContent).not.toContain(
+          '10,2 kg',
+        );
+      });
+
+      it('al cancelar la confirmación vuelve a abrir el editor', () => {
+        clic(boton(editor(), 'Eliminar tueste'));
+        expect(editor().open).toBeFalse();
+
+        clic(boton(pagina.querySelector<HTMLElement>('app-modal-confirmacion')!, 'Cancelar'));
+
+        expect(pagina.querySelector('app-modal-confirmacion')).toBeNull();
+        expect(editor().open).toBeTrue();
+        expect(tuesteService.eliminar).not.toHaveBeenCalled();
+      });
+
+      it('muestra el rechazo del backend al eliminar con pedidos', () => {
+        const mensaje = 'No se puede eliminar un tueste con pedidos de cafeterías.';
+        tuesteService.eliminar.and.returnValue(throwError(() => ({ mensaje, errores: {} })));
+
+        clic(boton(editor(), 'Eliminar tueste'));
+        clic(
+          boton(
+            pagina.querySelector<HTMLElement>('app-modal-confirmacion')!,
+            'Sí, eliminar tueste',
+          ),
+        );
+
+        expect(editor().open).toBeTrue();
+        expect(editor().querySelector('[role="alert"]')!.textContent!.trim()).toBe(mensaje);
+        expect(pagina.querySelectorAll('.tabla-tuestes tbody tr').length).toBe(2);
       });
     });
 

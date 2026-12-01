@@ -10,6 +10,7 @@ import {
   calcularMerma,
   kgPorTostar,
 } from '../../../../core/services/tueste.service';
+import { ModalConfirmacionComponent } from '../../../../shared/components/modal-confirmacion/modal-confirmacion.component';
 import {
   crearFormularioTueste,
   errorPesoTostado,
@@ -23,7 +24,7 @@ const porcentaje = new Intl.NumberFormat('es-CR', { maximumFractionDigits: 1 });
 // pantalla de edición (CP3-86); el lote no se puede cambiar.
 @Component({
   selector: 'app-editar-tueste',
-  imports: [ReactiveFormsModule],
+  imports: [ModalConfirmacionComponent, ReactiveFormsModule],
   templateUrl: './editar-tueste.component.html',
   styleUrls: ['../../../formulario-tueste/campos-tueste.css', './editar-tueste.component.css'],
 })
@@ -31,6 +32,7 @@ export class EditarTuesteComponent {
   private readonly tuesteService = inject(TuesteService);
 
   readonly guardado = output<Tueste>();
+  readonly eliminado = output<string>();
 
   protected readonly tueste = signal<Tueste | null>(null);
   protected readonly lote = signal<LoteComprado | null>(null);
@@ -38,6 +40,8 @@ export class EditarTuesteComponent {
   private readonly errorApiPesoVerde = signal<string | null>(null);
   private readonly errorApiPesoTostado = signal<string | null>(null);
   protected readonly errorApi = signal<string | null>(null);
+  protected readonly modalEliminarAbierto = signal(false);
+  protected readonly eliminando = signal(false);
 
   protected readonly niveles = ESTILOS_TUESTE;
   // Kg del lote sin contar este tueste, igual que la pantalla de edición
@@ -69,6 +73,8 @@ export class EditarTuesteComponent {
     this.errorApiPesoVerde.set(null);
     this.errorApiPesoTostado.set(null);
     this.errorApi.set(null);
+    this.modalEliminarAbierto.set(false);
+    this.eliminando.set(false);
     this.formulario.reset({
       loteId: tueste.loteId,
       nivel: tueste.nivel,
@@ -124,11 +130,49 @@ export class EditarTuesteComponent {
   }
 
   protected cerrar(): void {
+    this.modalEliminarAbierto.set(false);
     this.dialogo().nativeElement.close();
   }
 
   protected alCancelar(evento: Event): void {
     evento.preventDefault();
     this.cerrar();
+  }
+
+  protected abrirModalEliminar(): void {
+    this.errorApi.set(null);
+    // showModal() pone el <dialog> encima de cualquier z-index; hay que cerrarlo
+    // para que el modal de confirmación quede usable.
+    this.dialogo().nativeElement.close();
+    this.modalEliminarAbierto.set(true);
+  }
+
+  protected cerrarModalEliminar(): void {
+    this.modalEliminarAbierto.set(false);
+    this.dialogo().nativeElement.showModal();
+  }
+
+  protected confirmarEliminar(): void {
+    const actual = this.tueste();
+    if (!actual || this.eliminando()) {
+      return;
+    }
+    this.eliminando.set(true);
+    this.errorApi.set(null);
+    this.tuesteService.eliminar(actual.id).subscribe({
+      next: () => {
+        this.eliminando.set(false);
+        this.modalEliminarAbierto.set(false);
+        this.tueste.set(null);
+        this.lote.set(null);
+        this.eliminado.emit(actual.id);
+      },
+      error: (error: ErrorTueste) => {
+        this.eliminando.set(false);
+        this.modalEliminarAbierto.set(false);
+        this.errorApi.set(error.mensaje);
+        this.dialogo().nativeElement.showModal();
+      },
+    });
   }
 }
