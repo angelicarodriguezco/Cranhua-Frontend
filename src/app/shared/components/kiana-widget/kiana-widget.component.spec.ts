@@ -3,11 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 
 import { environment } from '../../../../environments/environment';
-import {
-  CHIPS_SUGERIDOS_KIANA,
-  MAX_LONGITUD_MENSAJE_KIANA,
-  SALUDO_KIANA,
-} from '../../../core/models/kiana-chat.model';
+import { MAX_LONGITUD_MENSAJE_KIANA, SALUDO_KIANA } from '../../../core/models/kiana-chat.model';
 import { KianaWidgetComponent } from './kiana-widget.component';
 
 const URL_CHAT = `${environment.apiUrl}/api/ai/chat`;
@@ -73,7 +69,7 @@ describe('KianaWidgetComponent', () => {
     expect(pagina.querySelector('.kiana-fab__avatar')).toBeTruthy();
   }));
 
-  it('abre el panel con saludo, chips, disclaimer y maxlength 500', () => {
+  it('abre el panel con saludo, disclaimer y maxlength 500, sin chips', () => {
     abrirChat();
 
     expect(pagina.querySelector('.kiana-fab')?.hasAttribute('hidden')).toBeTrue();
@@ -81,9 +77,8 @@ describe('KianaWidgetComponent', () => {
     expect(pagina.textContent).toContain(SALUDO_KIANA);
     expect(pagina.textContent).toContain('En línea');
     expect(pagina.textContent).toContain('Verificá la información importante');
-    for (const chip of CHIPS_SUGERIDOS_KIANA) {
-      expect(pagina.textContent).toContain(chip);
-    }
+    expect(pagina.querySelector('.kiana-panel__chips')).toBeNull();
+    expect(pagina.querySelector('.kiana-chip')).toBeNull();
 
     const input = pagina.querySelector<HTMLInputElement>('.kiana-panel__input')!;
     expect(input.getAttribute('maxlength')).toBe(String(MAX_LONGITUD_MENSAJE_KIANA));
@@ -126,22 +121,24 @@ describe('KianaWidgetComponent', () => {
     expect(pagina.textContent).not.toContain('Pensando…');
   });
 
-  it('los chips envían su texto como mensaje', () => {
+  it('formatea markdown de Kiana en la burbuja', () => {
     abrirChat();
+    escribirYEnviar('¿Qué tostadores hay?');
 
-    const chip = CHIPS_SUGERIDOS_KIANA[0];
-    const boton = Array.from(pagina.querySelectorAll<HTMLButtonElement>('.kiana-chip')).find(
-      (el) => el.textContent?.trim() === chip,
-    )!;
-    boton.click();
+    http.expectOne(URL_CHAT).flush({
+      reply:
+        'Tostadores: - **Café del Cerro Demo** (Heredia). Descripción: Claro. Si necesitás filtrar, decime.',
+      conversationId: 'c-1',
+    });
     fixture.detectChanges();
 
-    const req = http.expectOne(URL_CHAT);
-    expect(req.request.body.message).toBe(chip);
-    expect(pagina.textContent).toContain(chip);
-    req.flush({ reply: 'Ok', conversationId: 'c-1' });
-    fixture.detectChanges();
-    expect(pagina.textContent).toContain('Ok');
+    const burbujas = pagina.querySelectorAll(
+      '.kiana-msg--kiana:not(.kiana-msg--pensando) .kiana-msg__burbuja',
+    );
+    const burbuja = burbujas[burbujas.length - 1];
+    expect(burbuja?.querySelector('strong')?.textContent).toBe('Café del Cerro Demo');
+    expect(burbuja?.querySelectorAll('li').length).toBe(1);
+    expect(burbuja?.textContent).not.toContain('**');
   });
 
   it('conserva la conversación si el widget se destruye y se vuelve a crear', () => {

@@ -185,6 +185,26 @@ describe('DashboardConsumidorComponent', () => {
     fixture.detectChanges();
   }
 
+  function mockBuscarCodigo(
+    resultado:
+      | {
+          codigo: string;
+          fincaId: string;
+          fincaPerfilDisponible: boolean;
+          tostadorId: string | null;
+          tostadorPerfilDisponible: boolean;
+        }
+      | Error,
+  ): jasmine.Spy {
+    const spy = spyOn(TestBed.inject(DashboardConsumidorService), 'buscarCodigo');
+    if (resultado instanceof Error) {
+      spy.and.returnValue(throwError(() => resultado));
+    } else {
+      spy.and.returnValue(of(resultado));
+    }
+    return spy;
+  }
+
   function abrir(tipo: string, id: string, params: Record<string, string> = {}): void {
     queryParams$.next(convertToParamMap({ seleccionado: id, tipo, ...params }));
     fixture.detectChanges();
@@ -280,15 +300,18 @@ describe('DashboardConsumidorComponent', () => {
     ).toBeTrue();
   }));
 
-  it('desde la finca navega a la cafetería y resalta sus lotes en el mapa', fakeAsync(() => {
+  it('desde la finca navega a la cafetería y no ofrece ver lotes trazables', fakeAsync(() => {
     abrir('finca', 'finca-la-catalina');
     const navegar = espiarNavegacion();
 
     botonConTexto('Café Brumas').click();
     navegoCon(navegar, { seleccionado: 'c-cafe-brumas', tipo: 'cafeteria', menu: null });
 
-    botonConTexto('Ver lotes trazables').click();
-    navegoCon(navegar, { resaltar: 'finca-la-catalina', centrar: 'finca-la-catalina' });
+    expect(
+      Array.from(pagina.querySelectorAll('button')).some((b) =>
+        (b.textContent ?? '').includes('Ver lotes trazables'),
+      ),
+    ).toBeFalse();
   }));
 
   it('el tostador navega a fincas y puntos de venta y resalta sus fincas', fakeAsync(() => {
@@ -426,31 +449,41 @@ describe('DashboardConsumidorComponent', () => {
     navegoCon(navegar, { seleccionado: null, tipo: null, cosecha: null, menu: null });
   }));
 
-  it('con código válido abre el panel de la finca con query cosecha', () => {
+  it('con código válido abre el panel de la finca y resalta por código', () => {
     const navegar = espiarNavegacion();
+    mockBuscarCodigo({
+      codigo: 'CRH-2026-0001',
+      fincaId: 'finca-el-mirador',
+      fincaPerfilDisponible: true,
+      tostadorId: 'n-volcan',
+      tostadorPerfilDisponible: true,
+    });
 
-    buscarCodigo('CRH-2026-0103');
+    buscarCodigo('CRH-2026-0001');
 
     expect(pagina.querySelector('.barra-busqueda__error')).toBeNull();
     navegoCon(navegar, {
-      seleccionado: 'finca-el-roble',
+      seleccionado: 'finca-el-mirador',
       tipo: 'finca',
-      resaltar: 'finca-el-roble',
-      cosecha: 'cosecha-catuai-el-roble',
+      resaltar: 'finca-el-mirador',
+      centrar: 'finca-el-mirador',
+      cosecha: 'CRH-2026-0001',
       menu: null,
     });
   });
 
-  it('con código inválido muestra el mensaje de error', () => {
+  it('con código inválido muestra el mensaje de error del servicio', () => {
     const navegar = espiarNavegacion();
+    mockBuscarCodigo(
+      new Error('No encontramos ese código de trazabilidad. Revisá que esté bien escrito.'),
+    );
 
     buscarCodigo('CODIGO-FALSO');
 
     expect(navegar).not.toHaveBeenCalled();
     const error = pagina.querySelector('.barra-busqueda__error');
     expect(error).toBeTruthy();
-    expect(error!.textContent).toContain('No encontramos ese código');
-    expect(error!.textContent).toContain('CRH-2026-0103');
+    expect(error!.textContent).toContain('No encontramos ese código de trazabilidad');
   });
 
   it('resaltar marca pines sin cambiar el zoom del mapa', () => {

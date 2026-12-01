@@ -11,6 +11,7 @@ export function tostadorApi(cambios: Partial<TostadorExploracionApi> = {}): Tost
     provincia: 'San José',
     estilos: ['CLARO', 'MEDIO'],
     kgDisponibles: 85,
+    portadaUrl: null,
     ...cambios,
   };
 }
@@ -23,6 +24,7 @@ export const TOSTADORES_API: TostadorExploracionApi[] = [
     canton: 'Tarrazú',
     estilos: ['OSCURO'],
     kgDisponibles: 0,
+    portadaUrl: '/images/landing-cerezas.jpg',
   }),
 ];
 

@@ -40,6 +40,7 @@ import { MenuLateralComponent } from '../../shared/components/menu-lateral/menu-
 import { EstadoCantonesComponent } from '../../shared/components/estado-cantones/estado-cantones.component';
 
 export const RUTA_DASHBOARD_CAFETERIA = '/cafeteria/dashboard';
+export const RUTA_MI_CAFETERIA = '/cafeteria/mi-cafeteria';
 export const RUTA_PUBLICAR_MENU = '/cafeteria/menu';
 
 export const DESCRIPCION_ELIMINAR_CAFETERIA =

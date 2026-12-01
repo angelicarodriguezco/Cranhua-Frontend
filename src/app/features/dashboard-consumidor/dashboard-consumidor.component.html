@@ -50,12 +50,14 @@
           class="barra-busqueda__input"
           type="search"
           [formControl]="codigo"
-          placeholder="Ingresá tu código de trazabilidad — Ej. CRH-2026-0103"
+          placeholder="Ingresá tu código de trazabilidad — Ej. CRH-2026-0001"
           aria-label="Código de trazabilidad"
           [attr.aria-invalid]="errorBusqueda() ? true : null"
           [attr.aria-describedby]="errorBusqueda() ? 'error-codigo' : null"
         />
-        <button class="barra-busqueda__boton" type="submit">Buscar</button>
+        <button class="barra-busqueda__boton" type="submit" [disabled]="buscando()">
+          {{ buscando() ? 'Buscando…' : 'Buscar' }}
+        </button>
       </form>
 
       @if (errorBusqueda(); as mensaje) {
@@ -152,7 +154,9 @@
                 @for (lote of r.lotes; track lote.id) {
                   <li
                     class="panel-negocio__lote"
-                    [class.panel-negocio__lote--resaltado]="lote.id === cosechaBuscada()"
+                    [class.panel-negocio__lote--resaltado]="
+                      lote.id === cosechaBuscada() || lote.codigo === cosechaBuscada()
+                    "
                   >
                     <strong>{{ lote.codigo }}</strong>
                     <span>

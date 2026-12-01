@@ -4,11 +4,17 @@ import { TestBed } from '@angular/core/testing';
 
 import { environment } from '../../../environments/environment';
 import { mapearPuntoMapaResponseAConsumidor } from '../mappers/punto-mapa-consumidor.mapper';
-import { PuntoMapaConsumidor, PuntoMapaResponseApi } from '../models/punto-mapa-consumidor.model';
+import {
+  CodigoTrazabilidadConsumidor,
+  PuntoMapaConsumidor,
+  PuntoMapaResponseApi,
+  TrazabilidadPublicaResponseApi,
+} from '../models/punto-mapa-consumidor.model';
 import { DashboardConsumidorService } from './dashboard-consumidor.service';
 import { CLAVE_TEMA } from './tema.service';
 
 const URL_MAPA = `${environment.apiUrl}/api/publico/mapa`;
+const URL_TRAZA = `${environment.apiUrl}/api/publico/trazabilidad`;
 
 const PUNTOS_API: PuntoMapaResponseApi[] = [
   {
@@ -36,6 +42,39 @@ const PUNTOS_API: PuntoMapaResponseApi[] = [
     coordenada: { lat: 9.9205, lng: -84.137 },
   },
 ];
+
+const TRAZA_API: TrazabilidadPublicaResponseApi = {
+  codigo: 'CRH-2026-0001',
+  activadoEn: '2026-11-20T12:00:00Z',
+  finca: {
+    id: 'finca-el-mirador',
+    nombre: 'Finca El Mirador',
+    zonaCafetalera: 'Tarrazú',
+    canton: 'Dota',
+    provincia: 'San José',
+    ubicacion: { lat: 9.6451, lng: -83.8451 },
+    propietarios: ['María Pérez Demo'],
+    perfilDisponible: true,
+  },
+  cosecha: {
+    variedad: 'Caturra',
+    alturaMsnm: 1650,
+    fechaInicio: '2026-10-01',
+    fechaFin: '2026-10-20',
+    procesos: [{ proceso: 'Lavado', porcentaje: 100 }],
+    notasSabor: ['Chocolate'],
+    puntajeSca: 86.5,
+  },
+  tostador: {
+    id: 'n-volcan',
+    nombre: 'Tueste Volcán Demo',
+    canton: 'San José',
+    provincia: 'San José',
+    perfilDisponible: true,
+  },
+  tuestes: [{ nivel: 'MEDIO', fechaTueste: '2026-11-20' }],
+  cafeterias: [],
+};
 
 describe('DashboardConsumidorService', () => {
   let servicio: DashboardConsumidorService;
@@ -69,23 +108,47 @@ describe('DashboardConsumidorService', () => {
     expect(tipos).toEqual(new Set(['finca', 'tostador', 'cafeteria']));
   });
 
-  it('resuelve el código válido de ejemplo a finca y cosecha', () => {
-    expect(servicio.buscarCodigo('CRH-2026-0103')).toEqual({
-      codigo: 'CRH-2026-0103',
-      fincaId: 'finca-el-roble',
-      cosechaId: 'cosecha-catuai-el-roble',
-    });
-    expect(servicio.buscarCodigo('  crh-2026-0103  ')).toEqual({
-      codigo: 'CRH-2026-0103',
-      fincaId: 'finca-el-roble',
-      cosechaId: 'cosecha-catuai-el-roble',
+  it('consulta el código en el endpoint público y normaliza mayúsculas/espacios', () => {
+    let hallado: CodigoTrazabilidadConsumidor | undefined;
+    servicio.buscarCodigo('  crh-2026-0001  ').subscribe((r) => (hallado = r));
+
+    const req = http.expectOne(`${URL_TRAZA}/CRH-2026-0001`);
+    expect(req.request.method).toBe('GET');
+    expect(req.request.withCredentials).toBeTrue();
+    req.flush(TRAZA_API);
+
+    expect(hallado).toEqual({
+      codigo: 'CRH-2026-0001',
+      fincaId: 'finca-el-mirador',
+      fincaPerfilDisponible: true,
+      tostadorId: 'n-volcan',
+      tostadorPerfilDisponible: true,
     });
   });
 
-  it('devuelve null para códigos vacíos o desconocidos', () => {
-    expect(servicio.buscarCodigo('')).toBeNull();
-    expect(servicio.buscarCodigo('   ')).toBeNull();
-    expect(servicio.buscarCodigo('CRH-9999-0000')).toBeNull();
+  it('falla con mensaje del backend si el código no existe', () => {
+    let mensaje = '';
+    servicio.buscarCodigo('CRH-9999-0000').subscribe({
+      error: (e: Error) => (mensaje = e.message),
+    });
+
+    http
+      .expectOne(`${URL_TRAZA}/CRH-9999-0000`)
+      .flush(
+        { mensaje: 'No encontramos ese código de trazabilidad. Revisá que esté bien escrito.' },
+        { status: 404, statusText: 'Not Found' },
+      );
+
+    expect(mensaje).toContain('No encontramos ese código de trazabilidad');
+  });
+
+  it('falla si el código está vacío', () => {
+    let mensaje = '';
+    servicio.buscarCodigo('   ').subscribe({
+      error: (e: Error) => (mensaje = e.message),
+    });
+    http.expectNone((r) => r.url.startsWith(URL_TRAZA));
+    expect(mensaje).toContain('Ingresá un código');
   });
 
   it('alterna el tema entre claro y oscuro', () => {

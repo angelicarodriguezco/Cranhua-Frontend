@@ -1,12 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CATEGORIAS_MENU, CategoriaMenu, ItemMenu } from '../../core/models/menu-cafeteria.model';
 import { DashboardCafeteriaService } from '../../core/services/dashboard-cafeteria.service';
 import { MenuCafeteriaService } from '../../core/services/menu-cafeteria.service';
 import { mensajeDeError, parsearErrorAuth } from '../../core/utils/auth-error';
 import { formatearColones } from '../../shared/utils/formato';
 import { MenuLateralComponent } from '../../shared/components/menu-lateral/menu-lateral.component';
+import { RUTA_MI_CAFETERIA } from '../mi-cafeteria/mi-cafeteria.component';
 
 export function crearFormularioItemMenu() {
   return new FormGroup({
@@ -35,6 +37,7 @@ export type FormularioItemMenu = ReturnType<typeof crearFormularioItemMenu>;
 export class PublicarMenuComponent {
   private readonly panel = inject(DashboardCafeteriaService);
   private readonly menuService = inject(MenuCafeteriaService);
+  private readonly router = inject(Router);
 
   protected readonly tema = this.panel.tema;
 
@@ -127,7 +130,7 @@ export class PublicarMenuComponent {
         next: (item) => {
           this.items.update((items) => [item, ...items]);
           this.publicando.set(false);
-          this.cancelar();
+          this.limpiarFormulario();
         },
         error: (error: unknown) => {
           const mensaje = parsearErrorAuth(error).mensaje;
@@ -143,7 +146,17 @@ export class PublicarMenuComponent {
   }
 
   protected cancelar(): void {
-    this.formulario.reset();
+    this.limpiarFormulario();
+    void this.router.navigateByUrl(RUTA_MI_CAFETERIA);
+  }
+
+  private limpiarFormulario(): void {
+    this.formulario.reset({
+      nombre: '',
+      categoria: 'Café',
+      codigoTrazabilidad: '',
+      precio: null,
+    });
     this.errorFormulario.set(null);
     this.errorEnCampoCodigo.set(false);
   }
