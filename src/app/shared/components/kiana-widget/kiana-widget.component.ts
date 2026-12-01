@@ -12,13 +12,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
-import {
-  CHIPS_SUGERIDOS_KIANA,
-  MAX_LONGITUD_MENSAJE_KIANA,
-  MensajeKiana,
-} from '../../../core/models/kiana-chat.model';
+import { MAX_LONGITUD_MENSAJE_KIANA, MensajeKiana } from '../../../core/models/kiana-chat.model';
 import { KianaChatService } from '../../../core/services/kiana-chat.service';
+import { formatearMensajeKiana } from '../../utils/formatear-mensaje-kiana';
 
 const AVATAR_IDLE = '/images/kiana/idle.png';
 const AVATAR_PENSANDO = '/images/kiana/pensando.png';
@@ -42,6 +40,7 @@ export class KianaWidgetComponent {
   private readonly injector = inject(Injector);
   private readonly zone = inject(NgZone);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly sanitizer = inject(DomSanitizer);
 
   private readonly hilo = viewChild<ElementRef<HTMLElement>>('hilo');
   private timerPrompter: ReturnType<typeof setTimeout> | null = null;
@@ -52,7 +51,6 @@ export class KianaWidgetComponent {
   protected readonly mensajes = this.chat.mensajes;
   protected readonly pensando = this.chat.pensando;
 
-  protected readonly chips = CHIPS_SUGERIDOS_KIANA;
   protected readonly maxLongitud = MAX_LONGITUD_MENSAJE_KIANA;
   protected readonly avatarIdle = AVATAR_IDLE;
   protected readonly avatarPensando = AVATAR_PENSANDO;
@@ -124,8 +122,8 @@ export class KianaWidgetComponent {
     this.mensaje.set(valor);
   }
 
-  protected onChip(texto: string): void {
-    this.chat.enviar(texto);
+  protected htmlMensaje(texto: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(formatearMensajeKiana(texto));
   }
 
   protected onEnviar(): void {

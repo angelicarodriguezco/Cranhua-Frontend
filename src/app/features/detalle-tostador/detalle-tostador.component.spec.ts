@@ -13,6 +13,7 @@ import { of } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { CAFETERIA_EJEMPLO } from '../../core/mocks/cafeteria.mock';
+import { IMAGEN_TOSTADOR_DISPONIBLE } from '../../core/models/tostador-disponible.model';
 import { CafeteriaService } from '../../core/services/cafeteria.service';
 import { CLAVE_TEMA, TemaService } from '../../core/services/tema.service';
 import { detalleTostadorApi, pedidoApi } from '../../core/testing/pedidos-cafeteria.fixture';
@@ -96,6 +97,9 @@ describe('DetalleTostadorComponent', () => {
     expect(texto).toContain('San José, San José');
     expect(texto).toContain('Laura Mora');
     expect(texto).toContain('laura@tostaduriavolcan.cr');
+    expect(elemento.querySelector('.cabecera__portada img')?.getAttribute('src')).toBe(
+      IMAGEN_TOSTADOR_DISPONIBLE,
+    );
     expect([...elemento.querySelectorAll('.estilos li')].map((li) => li.textContent)).toEqual([
       'Claro',
       'Medio',

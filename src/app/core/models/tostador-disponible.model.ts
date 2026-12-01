@@ -1,12 +1,15 @@
 import { EstiloTueste } from './negocio-tueste.model';
 import { NivelTuesteApi } from './tueste.model';
 
+export const IMAGEN_TOSTADOR_DISPONIBLE = '/images/login-cafe.jpg';
+
 export interface TostadorDisponible {
   id: string;
   nombre: string;
   ubicacion: string;
   estilos: EstiloTueste[];
   kgDisponibles: number;
+  imagenUrl: string;
 }
 
 export interface FiltrosTostadores {
@@ -26,4 +29,5 @@ export interface TostadorExploracionApi {
   provincia: string;
   estilos: NivelTuesteApi[];
   kgDisponibles: number;
+  portadaUrl?: string | null;
 }

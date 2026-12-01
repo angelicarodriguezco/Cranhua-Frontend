@@ -30,7 +30,7 @@ describe('rutaMuestraKiana', () => {
   it('muestra el widget en el resto de rutas', () => {
     const visibles = [
       '/explorar',
-      '/explorar?seleccionado=1&tipo=cafeteria&menu=1',
+      '/explorar?resaltar=finca-1',
       '/cafetalero/dashboard',
       '/tostador/cosechas',
       '/cafeteria/dashboard',
@@ -38,6 +38,18 @@ describe('rutaMuestraKiana', () => {
 
     for (const url of visibles) {
       expect(rutaMuestraKiana(url)).withContext(url).toBeTrue();
+    }
+  });
+
+  it('oculta Kiana cuando el panel de explorar está abierto', () => {
+    const ocultas = [
+      '/explorar?seleccionado=1&tipo=cafeteria',
+      '/explorar?seleccionado=finca-1&tipo=finca&menu=1',
+      '/explorar/?seleccionado=n-1&tipo=tostador',
+    ];
+
+    for (const url of ocultas) {
+      expect(rutaMuestraKiana(url)).withContext(url).toBeFalse();
     }
   });
 });

@@ -50,6 +50,14 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('app-kiana-widget')).toBeTruthy();
 
+    await router.navigateByUrl('/explorar?seleccionado=finca-1&tipo=finca');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-kiana-widget')).toBeNull();
+
+    await router.navigateByUrl('/explorar');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-kiana-widget')).toBeTruthy();
+
     await router.navigateByUrl('/iniciar-sesion');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('app-kiana-widget')).toBeNull();

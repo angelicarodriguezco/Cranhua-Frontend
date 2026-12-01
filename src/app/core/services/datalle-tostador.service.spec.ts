@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { environment } from '../../../environments/environment';
 import { DetalleTostador } from '../models/detalle-tostador.model';
+import { IMAGEN_TOSTADOR_DISPONIBLE } from '../models/tostador-disponible.model';
 import { detalleTostadorApi } from '../testing/pedidos-cafeteria.fixture';
 import { DetalleTostadorService } from './detalle-tostador.service';
 
@@ -43,6 +44,7 @@ describe('DetalleTostadorService', () => {
       kgDisponibles: 25,
     });
     expect(detalle?.kgDisponibles).toBe(97.5);
+    expect(detalle?.imagenUrl).toBe(IMAGEN_TOSTADOR_DISPONIBLE);
   });
 
   it('devuelve undefined si el tostador no existe', () => {
