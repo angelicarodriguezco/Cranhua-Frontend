@@ -1,4 +1,7 @@
-/* Los colores vienen de las variables de Mis tostados, que cambian con el tema */
+:host {
+  display: contents;
+}
+
 .dialogo {
   width: min(38rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -52,8 +55,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
   gap: 0.5rem;
   margin-top: 0.25rem;
+}
+
+.acciones .btn--peligro {
+  margin-right: auto;
 }
 
 .btn {
@@ -91,6 +99,16 @@
 }
 
 .btn--texto:hover {
+  text-decoration: underline;
+}
+
+.btn--peligro {
+  padding-inline: 1rem;
+  background: none;
+  color: var(--error, var(--brand-accent));
+}
+
+.btn--peligro:hover {
   text-decoration: underline;
 }
 

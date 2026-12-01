@@ -139,6 +139,10 @@ export class MisTostadosComponent {
     this.tuestes.update((tuestes) => tuestes.map((t) => (t.id === tueste.id ? tueste : t)));
   }
 
+  protected alEliminarTueste(id: string): void {
+    this.tuestes.update((tuestes) => tuestes.filter((t) => t.id !== id));
+  }
+
   protected descargarCodigo(lote: LoteComprado): void {
     const svg = etiquetaSvg(lote, this.nombreTostador());
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));

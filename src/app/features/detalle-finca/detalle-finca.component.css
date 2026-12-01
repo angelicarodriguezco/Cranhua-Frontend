@@ -30,6 +30,7 @@
 
   display: grid;
   grid-template-columns: minmax(14rem, 17.5rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   height: 100dvh;
   font-family: var(--font-family);
   color: var(--text);
