@@ -25,10 +25,9 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const apiArg = process.argv.find((a) => a.startsWith('--api='));
-const API = (apiArg ? apiArg.slice('--api='.length) : process.env.API_URL || 'http://localhost:8080').replace(
-  /\/$/,
-  '',
-);
+const API = (
+  apiArg ? apiArg.slice('--api='.length) : process.env.API_URL || 'http://localhost:8080'
+).replace(/\/$/, '');
 
 const PASSWORD = 'Demo1234';
 const jar = path.join(os.tmpdir(), `cranhua-demo-${Date.now()}.jar`);
@@ -178,7 +177,9 @@ function login(correo) {
   resetSesion();
   const r = post(`${API}/api/auth/iniciarSesion`, { correo, contrasena: PASSWORD });
   if (r.status !== 200) {
-    throw new Error(`Login falló para ${correo}: HTTP ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
+    throw new Error(
+      `Login falló para ${correo}: HTTP ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`,
+    );
   }
   note(`login ${correo}: OK`);
   return r.json;
@@ -250,7 +251,9 @@ for (const f of FINCAS_DEMO) {
       perimetro: perimetroAround(f.ubicacion.lat, f.ubicacion.lng),
     });
     finca = creada.json;
-    note(`finca "${f.nombre}": ${creada.status} ${finca?.id || JSON.stringify(creada.json).slice(0, 180)}`);
+    note(
+      `finca "${f.nombre}": ${creada.status} ${finca?.id || JSON.stringify(creada.json).slice(0, 180)}`,
+    );
   } else {
     note(`finca "${f.nombre}": ya existía (${finca.id})`);
   }
@@ -342,7 +345,9 @@ for (const c of COSECHAS_DEMO) {
   }
   const creada = post(`${API}/api/cosechas`, cosechaPayload(c.fincaId, c));
   const id = creada.json?.id;
-  note(`cosecha ${c.variedad}: ${creada.status} ${id || JSON.stringify(creada.json).slice(0, 200)}`);
+  note(
+    `cosecha ${c.variedad}: ${creada.status} ${id || JSON.stringify(creada.json).slice(0, 200)}`,
+  );
   if (!id) continue;
   out.ids.cosechas.push(id);
   if (c.publicar) {
@@ -368,7 +373,9 @@ if (negocio.status === 404 || !negocio.json?.id) {
     estilos: ['CLARO', 'MEDIO'],
   });
   negocio = creado;
-  note(`negocio tueste: ${creado.status} ${creado.json?.id || JSON.stringify(creado.json).slice(0, 180)}`);
+  note(
+    `negocio tueste: ${creado.status} ${creado.json?.id || JSON.stringify(creado.json).slice(0, 180)}`,
+  );
 } else {
   note(`negocio tueste: ya existía (${negocio.json.id})`);
 }
@@ -382,7 +389,9 @@ const cosechasParaSolicitar = out.ids.cosechasPublicadas.slice(0, 2);
 for (const cosechaId of cosechasParaSolicitar) {
   const sol = post(`${API}/api/solicitudes`, { cosechaId, cantidadKg: 60 });
   const solId = sol.json?.id;
-  note(`solicitud cosecha ${cosechaId}: ${sol.status} ${solId || JSON.stringify(sol.json).slice(0, 180)}`);
+  note(
+    `solicitud cosecha ${cosechaId}: ${sol.status} ${solId || JSON.stringify(sol.json).slice(0, 180)}`,
+  );
   if (solId) out.ids.solicitudes.push(solId);
 }
 
@@ -421,7 +430,9 @@ for (const loteId of out.ids.lotes.slice(0, 2)) {
     notas: 'Perfil balanceado para espresso y filtro',
   });
   const tuesteId = tueste.json?.id;
-  note(`tueste lote ${loteId}: ${tueste.status} ${tuesteId || JSON.stringify(tueste.json).slice(0, 180)}`);
+  note(
+    `tueste lote ${loteId}: ${tueste.status} ${tuesteId || JSON.stringify(tueste.json).slice(0, 180)}`,
+  );
   if (tuesteId) out.ids.tuestes.push(tuesteId);
 }
 
@@ -453,7 +464,9 @@ if (cafeteria.status === 404 || !cafeteria.json?.id) {
     portadaUrl: null,
   });
   cafeteria = creada;
-  note(`cafetería: ${creada.status} ${creada.json?.id || JSON.stringify(creada.json).slice(0, 180)}`);
+  note(
+    `cafetería: ${creada.status} ${creada.json?.id || JSON.stringify(creada.json).slice(0, 180)}`,
+  );
 } else {
   note(`cafetería: ya existía (${cafeteria.json.id})`);
 }
@@ -463,7 +476,12 @@ if (out.ids.cafeteria) {
   const itemsMenu = [
     { nombre: 'Espresso Bruma', categoria: 'CAFE', codigoTrazabilidad: null, precio: 1800 },
     { nombre: 'V60 Geisha Mirador', categoria: 'CAFE', codigoTrazabilidad: null, precio: 3500 },
-    { nombre: 'Queque de banano', categoria: 'OTRA_COMIDA', codigoTrazabilidad: null, precio: 2200 },
+    {
+      nombre: 'Queque de banano',
+      categoria: 'OTRA_COMIDA',
+      codigoTrazabilidad: null,
+      precio: 2200,
+    },
   ];
   out.ids.menu = [];
   for (const item of itemsMenu) {
