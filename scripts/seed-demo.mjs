@@ -454,7 +454,9 @@ function asegurarCosecha(c) {
   const existentes = listarCosechasDeFinca(c.fincaId);
   const estadoDeseado = c.publicar ? 'PUBLICADA' : 'BORRADOR';
   const misma = existentes.find(
-    (x) => x.variedad === c.variedad && (x.estado === estadoDeseado || (c.publicar && x.estado === 'PUBLICADA')),
+    (x) =>
+      x.variedad === c.variedad &&
+      (x.estado === estadoDeseado || (c.publicar && x.estado === 'PUBLICADA')),
   );
   if (misma?.id) {
     note(`cosecha ${c.variedad}: reutilizada (${misma.id}, ${misma.estado})`);
@@ -686,7 +688,10 @@ if (conCodigoMirador && conCodigoEsperanza) {
     out.ids.lotes = lotes.map((l) => l.id).filter((id) => id && !lotesAntes.has(id));
   }
   if (!out.ids.lotes.length && lotes.length) {
-    out.ids.lotes = lotes.map((l) => l.id).filter(Boolean).slice(0, 2);
+    out.ids.lotes = lotes
+      .map((l) => l.id)
+      .filter(Boolean)
+      .slice(0, 2);
   }
   note(`lotes del tostador (esta corrida): ${out.ids.lotes.length}`);
 
@@ -724,15 +729,12 @@ const solsLista = Array.isArray(solsResp.json?.solicitudes)
   : Array.isArray(solsResp.json)
     ? solsResp.json
     : [];
-const yaPendiente = solsLista.find(
-  (s) => s.estado === 'PENDIENTE' || s.estado === 'pendiente',
-);
+const yaPendiente = solsLista.find((s) => s.estado === 'PENDIENTE' || s.estado === 'pendiente');
 if (yaPendiente?.id) {
   out.ids.solicitudPendiente = yaPendiente.id;
   note(`solicitud pendiente: reutilizada (${yaPendiente.id})`);
 } else {
-  const cosechaPendiente =
-    out.ids.cosechasPublicadas[1] || out.ids.cosechasPublicadas[0];
+  const cosechaPendiente = out.ids.cosechasPublicadas[1] || out.ids.cosechasPublicadas[0];
   if (cosechaPendiente) {
     const pend = post(`${API}/api/solicitudes`, { cosechaId: cosechaPendiente, cantidadKg: 30 });
     note(`solicitud pendiente: ${pend.status} ${pend.json?.id || ''}`);
