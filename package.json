@@ -18,7 +18,8 @@
     "pretest:ci": "node scripts/generar-environment.js",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "seed:demo": "node scripts/seed-demo.mjs"
   },
   "private": true,
   "dependencies": {
