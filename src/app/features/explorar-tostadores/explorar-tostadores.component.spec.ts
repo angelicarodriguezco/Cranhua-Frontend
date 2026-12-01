@@ -7,7 +7,10 @@ import { of } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { CAFETERIA_EJEMPLO } from '../../core/mocks/cafeteria.mock';
-import { TostadorExploracionApi } from '../../core/models/tostador-disponible.model';
+import {
+  IMAGEN_TOSTADOR_DISPONIBLE,
+  TostadorExploracionApi,
+} from '../../core/models/tostador-disponible.model';
 import { CafeteriaService } from '../../core/services/cafeteria.service';
 import { CLAVE_TEMA, TemaService } from '../../core/services/tema.service';
 import { TOSTADORES_API } from '../../core/testing/pedidos-cafeteria.fixture';
@@ -63,6 +66,12 @@ describe('ExplorarTostadoresComponent', () => {
     expect(tarjetas[0].textContent).toContain('San José, San José');
     expect(tarjetas[0].textContent).toContain('Claro · Medio');
     expect(tarjetas[0].textContent).toContain('85 kg');
+    expect(tarjetas[0].querySelector('.tarjeta__imagen')?.getAttribute('src')).toBe(
+      IMAGEN_TOSTADOR_DISPONIBLE,
+    );
+    expect(tarjetas[1].querySelector('.tarjeta__imagen')?.getAttribute('src')).toBe(
+      '/images/landing-cerezas.jpg',
+    );
 
     const enlace = fixture.debugElement.query(By.css('.tarjeta a')).injector.get(RouterLink);
     expect(enlace.href).toBe('/cafeteria/tostadores/t-volcan');

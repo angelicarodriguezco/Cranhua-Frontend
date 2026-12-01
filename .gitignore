@@ -42,3 +42,6 @@ Thumbs.db
 # API key de Google Maps y environment generado desde .env
 /.env
 /src/environments/environment.ts
+
+# Salida local del seed de demo
+/scripts/seed-demo-out.json

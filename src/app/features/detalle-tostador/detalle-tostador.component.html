@@ -13,6 +13,9 @@
   } @else {
     @if (tostador(); as t) {
       <header class="cabecera">
+        <div class="cabecera__portada">
+          <img [src]="t.imagenUrl" [alt]="'Portada de ' + t.nombre" />
+        </div>
         <h1>{{ t.nombre }}</h1>
         <p>{{ t.ubicacion }}</p>
       </header>

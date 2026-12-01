@@ -2,12 +2,13 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
 
 import { ItemMenu } from '../../core/models/menu-cafeteria.model';
 import { MenuCafeteriaService } from '../../core/services/menu-cafeteria.service';
 import { formatearColones } from '../../shared/utils/formato';
+import { RUTA_MI_CAFETERIA } from '../mi-cafeteria/mi-cafeteria.component';
 import { PublicarMenuComponent } from './publicar-menu.component';
 
 const ITEMS_INICIALES: ItemMenu[] = [
@@ -251,10 +252,12 @@ describe('PublicarMenuComponent', () => {
     expect(pagina.querySelector('#error-codigo')).toBeNull();
   });
 
-  it('Cancelar limpia el formulario', () => {
+  it('Cancelar limpia el formulario y vuelve a Mi cafetería', () => {
+    const navegar = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
     escribir('item-nombre', 'Algo');
     clic('Cancelar');
     expect(pagina.querySelector<HTMLInputElement>('#item-nombre')!.value).toBe('');
+    expect(navegar).toHaveBeenCalledWith(RUTA_MI_CAFETERIA);
   });
 
   it('Quitar elimina el ítem de la tabla solo si el DELETE responde OK', () => {

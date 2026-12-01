@@ -3,7 +3,11 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 
 import { environment } from '../../../environments/environment';
-import { SIN_FILTROS, TostadorDisponible } from '../models/tostador-disponible.model';
+import {
+  IMAGEN_TOSTADOR_DISPONIBLE,
+  SIN_FILTROS,
+  TostadorDisponible,
+} from '../models/tostador-disponible.model';
 import { TOSTADORES_API } from '../testing/pedidos-cafeteria.fixture';
 import { TostadoresDisponiblesService } from './tostadores-disponibles.service';
 
@@ -39,8 +43,10 @@ describe('TostadoresDisponiblesService', () => {
       ubicacion: 'San José, San José',
       estilos: ['Claro', 'Medio'],
       kgDisponibles: 85,
+      imagenUrl: IMAGEN_TOSTADOR_DISPONIBLE,
     });
     expect(lista[1].estilos).toEqual(['Oscuro']);
+    expect(lista[1].imagenUrl).toBe('/images/landing-cerezas.jpg');
   });
 
   it('manda el estilo en el formato del backend y "disponible" cuando se pide café', () => {

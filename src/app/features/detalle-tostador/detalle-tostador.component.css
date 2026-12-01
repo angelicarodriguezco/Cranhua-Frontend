@@ -67,6 +67,22 @@
   background: var(--page-bg);
 }
 
+.cabecera__portada {
+  margin: 0 0 0.85rem;
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  border-radius: var(--radius-card);
+  background: var(--brand-bg-secondary, #e8dccb);
+  border: 1px solid var(--card-outline);
+}
+
+.cabecera__portada img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .cabecera h1 {
   margin: 0 0 0.2rem;
   font-family: var(--font-display);

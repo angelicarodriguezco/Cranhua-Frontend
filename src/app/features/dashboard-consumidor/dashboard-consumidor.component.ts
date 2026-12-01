@@ -108,7 +108,7 @@ function resumenFinca(perfil: PerfilFincaPublico): ResumenPanel {
       { titulo: 'Cafeterías que sirven este café', tipo: 'cafeteria', enlaces: perfil.cafeterias },
     ],
     lotes: perfil.cosechasActivas,
-    accionMapa: { etiqueta: 'Ver lotes trazables', resaltar: [perfil.id], centrar: perfil.id },
+    accionMapa: null,
     menu: null,
     portadaUrl: null,
   };
@@ -203,6 +203,7 @@ export class DashboardConsumidorComponent {
   });
   protected readonly codigo = new FormControl('', { nonNullable: true });
   protected readonly errorBusqueda = signal<string | null>(null);
+  protected readonly buscando = signal(false);
   protected readonly idsResaltados = signal<ReadonlySet<string>>(new Set());
   protected readonly precio = formatearColones;
   protected readonly kg = formatearKg;
@@ -373,22 +374,58 @@ export class DashboardConsumidorComponent {
   }
 
   protected buscar(): void {
-    const codigo = this.codigo.value;
-    const hallado = this.dashboard.buscarCodigo(codigo);
-    if (!hallado) {
-      this.errorBusqueda.set(
-        'No encontramos ese código. Probá con uno válido, por ejemplo CRH-2026-0103.',
-      );
+    if (this.buscando()) {
       return;
     }
+
+    const codigo = this.codigo.value;
+    this.buscando.set(true);
     this.errorBusqueda.set(null);
-    this.navegar({
-      seleccionado: hallado.fincaId,
-      tipo: 'finca',
-      resaltar: hallado.fincaId,
-      cosecha: hallado.cosechaId,
-      menu: null,
+    this.codigo.disable({ emitEvent: false });
+
+    this.dashboard.buscarCodigo(codigo).subscribe({
+      next: (hallado) => {
+        this.terminarBusqueda();
+        if (hallado.fincaPerfilDisponible) {
+          this.navegar({
+            seleccionado: hallado.fincaId,
+            tipo: 'finca',
+            resaltar: hallado.fincaId,
+            centrar: hallado.fincaId,
+            cosecha: hallado.codigo,
+            menu: null,
+          });
+          return;
+        }
+        if (hallado.tostadorId && hallado.tostadorPerfilDisponible) {
+          this.navegar({
+            seleccionado: hallado.tostadorId,
+            tipo: 'tostador',
+            resaltar: hallado.tostadorId,
+            centrar: hallado.tostadorId,
+            cosecha: null,
+            menu: null,
+          });
+          return;
+        }
+        this.errorBusqueda.set(
+          'Encontramos el código, pero el perfil público ya no está disponible.',
+        );
+      },
+      error: (error: unknown) => {
+        this.terminarBusqueda();
+        this.errorBusqueda.set(
+          error instanceof Error
+            ? error.message
+            : 'No encontramos ese código de trazabilidad. Revisá que esté bien escrito.',
+        );
+      },
     });
+  }
+
+  private terminarBusqueda(): void {
+    this.buscando.set(false);
+    this.codigo.enable({ emitEvent: false });
   }
 
   private navegar(queryParams: Record<string, string | null>): void {

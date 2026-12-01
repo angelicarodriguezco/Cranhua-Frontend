@@ -13,8 +13,6 @@
   --kiana-burbuja-ia: rgba(165, 112, 8, 0.16);
   --kiana-burbuja-usuario: rgba(246, 240, 231, 0.1);
   --kiana-burbuja-error: rgba(145, 35, 22, 0.4);
-  --kiana-chip-fondo: rgba(246, 240, 231, 0.08);
-  --kiana-chip-borde: rgba(246, 240, 231, 0.16);
   --kiana-input-fondo: rgba(246, 240, 231, 0.08);
   --kiana-input-borde: rgba(246, 240, 231, 0.16);
   --kiana-fab-burbuja: rgba(28, 52, 38, 0.92);
@@ -46,8 +44,6 @@
   --kiana-burbuja-ia: #244536;
   --kiana-burbuja-usuario: var(--brand-button);
   --kiana-burbuja-error: #6e2a22;
-  --kiana-chip-fondo: rgba(246, 240, 231, 0.08);
-  --kiana-chip-borde: rgba(246, 240, 231, 0.16);
   --kiana-input-fondo: var(--brand-surface);
   --kiana-input-borde: transparent;
   --kiana-fab-burbuja: rgba(28, 52, 38, 0.94);
@@ -141,7 +137,6 @@
 .kiana-fab__cerrar-prompter:focus-visible,
 .kiana-fab__avatar:focus-visible,
 .kiana-panel__cerrar:focus-visible,
-.kiana-chip:focus-visible,
 .kiana-panel__input:focus-visible,
 .kiana-panel__enviar:focus-visible {
   outline: 2px solid var(--kiana-acento);
@@ -262,6 +257,32 @@
   overflow-wrap: anywhere;
 }
 
+.kiana-msg__burbuja p {
+  margin: 0;
+}
+
+.kiana-msg__burbuja p + p,
+.kiana-msg__burbuja p + ul,
+.kiana-msg__burbuja p + ol,
+.kiana-msg__burbuja ul + p,
+.kiana-msg__burbuja ol + p {
+  margin-top: 0.55rem;
+}
+
+.kiana-msg__burbuja ul,
+.kiana-msg__burbuja ol {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.kiana-msg__burbuja li + li {
+  margin-top: 0.4rem;
+}
+
+.kiana-msg__burbuja strong {
+  font-weight: 700;
+}
+
 /* Figma IA: gold tint + radio 6 26 26 26 */
 .kiana-msg--kiana .kiana-msg__burbuja {
   border-radius: 0.2rem 0.8125rem 0.8125rem 0.8125rem;
@@ -289,42 +310,11 @@
   letter-spacing: 0.01em;
 }
 
-.kiana-panel__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  padding: 0 0.9rem 0.7rem;
-}
-
-.kiana-chip {
-  max-width: 100%;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--kiana-chip-borde);
-  border-radius: 999px;
-  background: var(--kiana-chip-fondo);
-  color: var(--kiana-acento);
-  font: inherit;
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.kiana-chip:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.kiana-chip:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .kiana-panel__composer {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0 0.9rem 0.45rem;
+  padding: 0.7rem 0.9rem 0.45rem;
 }
 
 .kiana-panel__input {

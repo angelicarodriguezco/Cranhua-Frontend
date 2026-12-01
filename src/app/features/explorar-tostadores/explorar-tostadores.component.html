@@ -49,15 +49,25 @@
       <ul class="cuadricula">
         @for (tostador of tostadores(); track tostador.id) {
           <li class="tarjeta">
-            <h3>{{ tostador.nombre }}</h3>
-            <p class="ubicacion">{{ tostador.ubicacion }}</p>
-            <p class="estilos">{{ tostador.estilos.join(' · ') }}</p>
-            <div class="tarjeta-pie">
-              <p class="kg">
-                <strong>{{ kg(tostador.kgDisponibles) }}</strong>
-                <span>disponibles</span>
-              </p>
-              <a [routerLink]="['/cafeteria/tostadores', tostador.id]">Ver tostador</a>
+            <div class="tarjeta__media">
+              <img
+                class="tarjeta__imagen"
+                [src]="tostador.imagenUrl"
+                [alt]="'Portada de ' + tostador.nombre"
+                loading="lazy"
+              />
+            </div>
+            <div class="tarjeta__cuerpo">
+              <h3>{{ tostador.nombre }}</h3>
+              <p class="ubicacion">{{ tostador.ubicacion }}</p>
+              <p class="estilos">{{ tostador.estilos.join(' · ') }}</p>
+              <div class="tarjeta-pie">
+                <p class="kg">
+                  <strong>{{ kg(tostador.kgDisponibles) }}</strong>
+                  <span>disponibles</span>
+                </p>
+                <a [routerLink]="['/cafeteria/tostadores', tostador.id]">Ver tostador</a>
+              </div>
             </div>
           </li>
         } @empty {
