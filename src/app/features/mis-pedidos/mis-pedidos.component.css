@@ -265,6 +265,35 @@ tbody tr:last-child td {
   border-color: var(--foco);
 }
 
+.btn--exito {
+  background: var(--brand-nav);
+  color: var(--brand-on-dark, #fff);
+  font-weight: 600;
+}
+
+.btn--exito:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.btn--peligro {
+  background: var(--brand-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn--peligro:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+:host([data-theme='oscuro']) .btn--exito {
+  background: color-mix(in srgb, var(--brand-button) 55%, var(--brand-nav));
+  color: var(--brand-on-dark, #fff);
+}
+
+:host([data-theme='oscuro']) .btn--peligro {
+  background: color-mix(in srgb, var(--brand-accent) 85%, var(--brand-on-dark));
+}
+
 .btn--chico {
   padding: 0.4rem 0.95rem;
   font-size: 0.8rem;

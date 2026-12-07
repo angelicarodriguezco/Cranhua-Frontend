@@ -7,34 +7,42 @@
       <p>Así va tu cafetería esta semana.</p>
     </header>
 
-    @if (cargando()) {
-      <p class="glass estado" role="status">Cargando tu resumen…</p>
-    } @else if (error()) {
+    @if (error(); as mensaje) {
       <div class="glass estado" role="alert">
-        <p>{{ error() }}</p>
+        <p>{{ mensaje }}</p>
         <button type="button" class="reintentar" (click)="cargar()">Reintentar</button>
       </div>
-    } @else {
-      <section class="indicadores" aria-label="Indicadores">
-        <a class="glass tarjeta-enlace" routerLink="/cafeteria/pedidos">
-          <strong>{{ kg(indicadores().cafeRecibidoKg) }}</strong>
-          <span>Café recibido</span>
-        </a>
-        <a class="glass tarjeta-enlace" routerLink="/cafeteria/pedidos">
-          <strong>{{ indicadores().pedidosActivos }}</strong>
-          <span>Pedidos activos</span>
-        </a>
-        <a class="glass tarjeta-enlace" routerLink="/cafeteria/tostadores">
-          <strong>{{ indicadores().tostadoresActivos }}</strong>
-          <span>Tostadores activos</span>
-        </a>
-      </section>
+    }
 
-      <section class="pedidos glass" aria-labelledby="titulo-pedidos">
-        <div class="seccion-cabecera">
-          <h2 id="titulo-pedidos">Pedidos recientes a tostadores</h2>
-        </div>
+    <section class="indicadores" aria-label="Indicadores">
+      <a class="glass tarjeta-enlace" routerLink="/cafeteria/pedidos">
+        <strong>
+          @if (cargando()) {
+            —
+          } @else {
+            {{ kg(indicadores().cafeRecibidoKg) }}
+          }
+        </strong>
+        <span>Café recibido</span>
+      </a>
+      <a class="glass tarjeta-enlace" routerLink="/cafeteria/pedidos">
+        <strong>{{ cargando() ? '—' : indicadores().pedidosActivos }}</strong>
+        <span>Pedidos activos</span>
+      </a>
+      <a class="glass tarjeta-enlace" routerLink="/cafeteria/tostadores">
+        <strong>{{ cargando() ? '—' : indicadores().tostadoresActivos }}</strong>
+        <span>Tostadores activos</span>
+      </a>
+    </section>
 
+    <section class="pedidos glass" aria-labelledby="titulo-pedidos">
+      <div class="seccion-cabecera">
+        <h2 id="titulo-pedidos">Pedidos recientes a tostadores</h2>
+      </div>
+
+      @if (cargando()) {
+        <p class="estado-inline" role="status">Cargando tu resumen…</p>
+      } @else {
         <div class="tabla-wrap">
           <table>
             <thead>
@@ -75,7 +83,16 @@
             </tbody>
           </table>
         </div>
-      </section>
-    }
+      }
+    </section>
+
+    <section class="tostadores glass" aria-labelledby="titulo-tostadores">
+      <div class="seccion-cabecera">
+        <h2 id="titulo-tostadores">Tostadores disponibles</h2>
+        <a routerLink="/cafeteria/tostadores">Explorar todos</a>
+      </div>
+
+      <app-explorador-tostadores />
+    </section>
   </main>
 </div>

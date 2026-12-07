@@ -12,11 +12,18 @@
   --card-bg: var(--brand-bg);
   --card-outline: color-mix(in srgb, var(--brand-nav) 10%, transparent);
   --card-shadow: 0 1px 0 color-mix(in srgb, var(--brand-nav) 6%, transparent);
+  --tarjeta-bg: var(--brand-surface);
   --text: var(--brand-text);
   --text-muted: color-mix(in srgb, var(--brand-text) 78%, transparent);
   --text-heading: var(--brand-heading);
+  --link: var(--brand-button);
   --table-header: color-mix(in srgb, var(--brand-text) 62%, transparent);
   --divider: color-mix(in srgb, var(--brand-nav) 12%, transparent);
+  --chip-border: color-mix(in srgb, var(--brand-nav) 18%, transparent);
+  --chip-hover: var(--brand-surface);
+  --chip-activo-bg: color-mix(in srgb, var(--brand-button) 16%, transparent);
+  --chip-activo-border: color-mix(in srgb, var(--brand-button) 55%, transparent);
+  --chip-activo-text: var(--brand-button);
   --pill-entregado-bg: color-mix(in srgb, var(--brand-nav) 12%, transparent);
   --pill-entregado-text: var(--brand-nav);
   --pill-en-camino-bg: color-mix(in srgb, var(--brand-button) 14%, transparent);
@@ -38,11 +45,18 @@
   --card-bg: color-mix(in srgb, var(--brand-on-dark) 6%, var(--brand-nav));
   --card-outline: color-mix(in srgb, var(--brand-on-dark) 14%, transparent);
   --card-shadow: none;
+  --tarjeta-bg: color-mix(in srgb, var(--brand-on-dark) 8%, transparent);
   --text: var(--brand-on-dark);
   --text-muted: color-mix(in srgb, var(--brand-on-dark) 68%, transparent);
   --text-heading: var(--brand-on-dark);
+  --link: var(--brand-button-hover);
   --table-header: color-mix(in srgb, var(--brand-on-dark) 62%, transparent);
   --divider: color-mix(in srgb, var(--brand-on-dark) 14%, transparent);
+  --chip-border: color-mix(in srgb, var(--brand-on-dark) 18%, transparent);
+  --chip-hover: color-mix(in srgb, var(--brand-on-dark) 8%, transparent);
+  --chip-activo-bg: color-mix(in srgb, var(--brand-button) 22%, transparent);
+  --chip-activo-border: color-mix(in srgb, var(--brand-button) 55%, transparent);
+  --chip-activo-text: var(--brand-button-hover);
   --pill-entregado-bg: color-mix(in srgb, var(--brand-button) 18%, transparent);
   --pill-entregado-text: var(--brand-on-dark);
   --pill-en-camino-bg: color-mix(in srgb, var(--brand-button) 22%, transparent);
@@ -135,11 +149,33 @@
   color: var(--text-heading);
 }
 
+.seccion-cabecera a {
+  color: var(--link);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.seccion-cabecera a:hover {
+  text-decoration: underline;
+}
+
+.tostadores {
+  padding: 0.9rem 1.05rem 1.05rem;
+}
+
 .pedidos.glass {
   flex: none;
   display: flex;
   flex-direction: column;
   padding: 0.9rem 1.05rem 1.05rem;
+}
+
+.estado-inline {
+  margin: 0;
+  padding: 1rem 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
 .tabla-wrap {
