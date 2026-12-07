@@ -104,6 +104,10 @@ export class DetalleCosechaComponent {
     return colones.format(monto);
   }
 
+  protected correoGmail(correo: string): string {
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(correo)}`;
+  }
+
   protected enviar(): void {
     const cosecha = this.cosecha();
     if (!cosecha || this.formulario.invalid || this.enviando()) {

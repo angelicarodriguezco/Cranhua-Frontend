@@ -19,15 +19,16 @@ describe('CuadriculaCosechasComponent', () => {
     pagina = fixture.nativeElement;
   });
 
-  it('muestra finca, foto, ubicación, variedad, proceso y precio desde por kg', () => {
-    fixture.componentRef.setInput('cosechas', [COSECHAS_DISPONIBLES_FIXTURE[1]]);
+  it('muestra finca, color de portada, ubicación, variedad, proceso y precio desde por kg', () => {
+    const cosecha = COSECHAS_DISPONIBLES_FIXTURE[1];
+    fixture.componentRef.setInput('cosechas', [cosecha]);
     fixture.detectChanges();
 
     const tarjeta = pagina.querySelector('.tarjeta')!;
     expect(tarjeta.querySelector('h3')?.textContent).toBe('Finca Monte Alto');
     expect(tarjeta.querySelector('.zona')?.textContent).toBe('Tarrazú');
-    expect(tarjeta.querySelector('.tarjeta__imagen')?.getAttribute('src')).toBe(
-      '/images/landing-cerezas.jpg',
+    expect((tarjeta.querySelector('.tarjeta__media') as HTMLElement).style.backgroundColor).toBe(
+      'rgb(139, 90, 43)',
     );
     expect(tarjeta.querySelector('.ubicacion')?.textContent).toBe('Copey, Dota');
     expect(tarjeta.querySelector('.datos')?.textContent).toContain('Geisha');

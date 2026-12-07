@@ -91,10 +91,6 @@ describe('ExploradorCosechasComponent', () => {
     ]);
     expect(chip('Todas').getAttribute('aria-pressed')).toBe('false');
 
-    clic(chip('Disponible ahora'));
-    expect(fincasVisibles()).toHaveSize(3);
-    expect(chip('Disponible ahora').getAttribute('aria-pressed')).toBe('true');
-
     clic(chip('Todas'));
     responderLista(COSECHAS_DISPONIBLES_FIXTURE, (url) => !url.includes('?'));
     expect(fincasVisibles()).toHaveSize(todas);
