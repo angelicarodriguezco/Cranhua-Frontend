@@ -15,7 +15,7 @@ import {
 import { parsearErrorAuth } from '../../../core/utils/auth-error';
 import { CuadriculaCosechasComponent } from '../cuadricula-cosechas/cuadricula-cosechas.component';
 
-type FiltroRapido = 'soloDisponibles' | 'soloFlorales' | 'soloHoney';
+type FiltroRapido = 'soloFlorales' | 'soloHoney';
 
 @Component({
   selector: 'app-explorador-cosechas',

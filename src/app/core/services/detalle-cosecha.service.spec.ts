@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 
 import { environment } from '../../../environments/environment';
-import { IMAGEN_COSECHA_DISPONIBLE } from '../models/cosecha-disponible.model';
+import { colorPortadaFinca } from '../models/cosecha-disponible.model';
 import { DetalleCosechaDisponibleApi } from '../models/detalle-cosecha.model';
 import { DetalleCosechaService } from './detalle-cosecha.service';
 
@@ -74,7 +74,7 @@ describe('DetalleCosechaService', () => {
       notas: ['Panela', 'Jazmín'],
       precioDesdeKg: 5800,
       disponibilidad: 'Disponible',
-      imagenUrl: IMAGEN_COSECHA_DISPONIBLE,
+      colorPortada: colorPortadaFinca('f-1'),
       altitudMsnm: 1650,
       kgDisponibles: 320,
       precioKg: 5800,

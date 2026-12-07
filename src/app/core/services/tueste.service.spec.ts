@@ -303,6 +303,21 @@ describe('TuesteService', () => {
     expect(error).toEqual({ mensaje, errores: {} });
   });
 
+  it('al fallar el DELETE muestra un mensaje de eliminar, no de guardar', () => {
+    let error: ErrorTueste | undefined;
+
+    servicio.eliminar('t-1').subscribe({ error: (e: ErrorTueste) => (error = e) });
+
+    http
+      .expectOne(`${BASE_TUESTES}/t-1`)
+      .flush({ error: 'Method Not Allowed' }, { status: 405, statusText: 'Method Not Allowed' });
+
+    expect(error).toEqual({
+      mensaje: 'No pudimos eliminar el tueste. Intenta de nuevo.',
+      errores: {},
+    });
+  });
+
   it('actualiza un tueste con PATCH /api/tuestes/{id}', () => {
     let peso: number | undefined;
 

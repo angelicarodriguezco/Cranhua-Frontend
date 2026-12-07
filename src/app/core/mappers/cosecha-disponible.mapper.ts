@@ -1,7 +1,7 @@
 import {
   CosechaDisponible,
   CosechaDisponibleApi,
-  IMAGEN_COSECHA_DISPONIBLE,
+  colorPortadaFinca,
 } from '../models/cosecha-disponible.model';
 import {
   DetalleCosecha,
@@ -48,7 +48,7 @@ export function cosechaDisponibleDesdeApi(api: CosechaDisponibleApi): CosechaDis
     notas: api.notas ?? [],
     precioDesdeKg: Number(api.precioKg),
     disponibilidad: 'Disponible',
-    imagenUrl: IMAGEN_COSECHA_DISPONIBLE,
+    colorPortada: colorPortadaFinca(api.fincaId),
   };
 }
 

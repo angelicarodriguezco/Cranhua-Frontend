@@ -47,6 +47,7 @@ export function kgPorTostar(
 const opcionesCredenciales = { withCredentials: true as const };
 
 const ERROR_TUESTE = 'No pudimos guardar el tueste. Intenta de nuevo.';
+const ERROR_ELIMINAR = 'No pudimos eliminar el tueste. Intenta de nuevo.';
 
 @Injectable({ providedIn: 'root' })
 export class TuesteService {
@@ -128,7 +129,11 @@ export class TuesteService {
   eliminar(id: string): Observable<void> {
     return this.http
       .delete<void>(`${this.baseTuestes}/${id}`, opcionesCredenciales)
-      .pipe(catchError((error: HttpErrorResponse) => throwError(() => this.errorTueste(error))));
+      .pipe(
+        catchError((error: HttpErrorResponse) =>
+          throwError(() => this.errorTueste(error, ERROR_ELIMINAR)),
+        ),
+      );
   }
 
   lotesConKgPorTostar(): Observable<LoteConKgPorTostar[]> {
@@ -156,13 +161,13 @@ export class TuesteService {
   }
 
   // 400: errores por campo; 409: el backend rechaza el cambio por pedidos de cafeterías
-  private errorTueste(error: HttpErrorResponse): ErrorTueste {
+  private errorTueste(error: HttpErrorResponse, fallback = ERROR_TUESTE): ErrorTueste {
     if (error.status === 400 || error.status === 409) {
       return {
-        mensaje: error.error?.mensaje ?? ERROR_TUESTE,
+        mensaje: error.error?.mensaje ?? error.error?.message ?? fallback,
         errores: error.error?.errores ?? {},
       };
     }
-    return { mensaje: ERROR_TUESTE, errores: {} };
+    return { mensaje: fallback, errores: {} };
   }
 }

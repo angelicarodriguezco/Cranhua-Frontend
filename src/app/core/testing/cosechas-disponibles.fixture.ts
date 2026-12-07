@@ -1,7 +1,7 @@
 import {
+  COLORES_PORTADA_FINCA,
   CosechaDisponible,
   CosechaDisponibleApi,
-  IMAGEN_COSECHA_DISPONIBLE,
 } from '../models/cosecha-disponible.model';
 
 export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
@@ -15,7 +15,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Panela', 'Naranja', 'Jazmín'],
     precioDesdeKg: 5800,
     disponibilidad: 'Disponible',
-    imagenUrl: IMAGEN_COSECHA_DISPONIBLE,
+    colorPortada: COLORES_PORTADA_FINCA[0],
   },
   {
     id: 'cosecha-geisha-monte-alto',
@@ -27,7 +27,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Jazmín', 'Bergamota', 'Durazno'],
     precioDesdeKg: 14500,
     disponibilidad: 'Disponible',
-    imagenUrl: '/images/landing-cerezas.jpg',
+    colorPortada: COLORES_PORTADA_FINCA[1],
   },
   {
     id: 'cosecha-villa-sarchi-el-cedral',
@@ -39,7 +39,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Fresa', 'Cacao', 'Vino tinto'],
     precioDesdeKg: 7200,
     disponibilidad: 'Disponible',
-    imagenUrl: '/images/login-cafe.jpg',
+    colorPortada: COLORES_PORTADA_FINCA[2],
   },
   {
     id: 'cosecha-sl28-quebrada-honda',
@@ -51,7 +51,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Azahar', 'Miel', 'Mandarina'],
     precioDesdeKg: 8900,
     disponibilidad: 'Próximamente',
-    imagenUrl: '/images/registro-cafe.jpg',
+    colorPortada: COLORES_PORTADA_FINCA[3],
   },
   {
     id: 'cosecha-catuai-los-robles',
@@ -63,7 +63,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Chocolate', 'Nuez', 'Caramelo'],
     precioDesdeKg: 4600,
     disponibilidad: 'Disponible',
-    imagenUrl: IMAGEN_COSECHA_DISPONIBLE,
+    colorPortada: COLORES_PORTADA_FINCA[4],
   },
   {
     id: 'cosecha-bourbon-cerro-verde',
@@ -75,7 +75,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Rosa', 'Frambuesa', 'Panela'],
     precioDesdeKg: 9300,
     disponibilidad: 'Disponible',
-    imagenUrl: '/images/landing-cerezas.jpg',
+    colorPortada: COLORES_PORTADA_FINCA[5],
   },
   {
     id: 'cosecha-catuai-la-esperanza',
@@ -87,7 +87,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Ciruela', 'Chocolate oscuro'],
     precioDesdeKg: 5200,
     disponibilidad: 'Próximamente',
-    imagenUrl: '/images/login-cafe.jpg',
+    colorPortada: COLORES_PORTADA_FINCA[6],
   },
   {
     id: 'cosecha-caturra-el-mirador',
@@ -99,7 +99,7 @@ export const COSECHAS_DISPONIBLES_FIXTURE: CosechaDisponible[] = [
     notas: ['Caramelo', 'Manzana verde', 'Flor de café'],
     precioDesdeKg: 6100,
     disponibilidad: 'Disponible',
-    imagenUrl: '/images/registro-cafe.jpg',
+    colorPortada: COLORES_PORTADA_FINCA[7],
   },
 ];
 

@@ -171,6 +171,16 @@ describe('DetalleCosechaComponent', () => {
     expect(elemento.querySelector('.volver')?.getAttribute('href')).toBe('/tostador/cosechas');
   });
 
+  it('Contactar al productor abre Gmail con el correo del productor', () => {
+    crear(DETALLE.id);
+    responderDetalle(DETALLE);
+    const enlace = elemento.querySelector<HTMLAnchorElement>('.boton-secundario');
+    expect(enlace?.getAttribute('href')).toBe(
+      'https://mail.google.com/mail/?view=cm&fs=1&to=rodrigo%40ejemplo.cr',
+    );
+    expect(enlace?.getAttribute('target')).toBe('_blank');
+  });
+
   it('avisa si la cosecha no existe', () => {
     crear('no-existe');
     http
