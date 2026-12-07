@@ -350,18 +350,7 @@
   position: relative;
   flex: 0 0 auto;
   height: 10.5rem;
-  background-color: var(--portada-color, var(--brand-nav));
-  background-position: center;
-  background-size: cover;
-}
-
-.panel-negocio__portada--placeholder {
-  background-image: linear-gradient(
-    125deg,
-    color-mix(in srgb, var(--portada-color, var(--brand-nav)) 88%, white) 0%,
-    var(--portada-color, var(--brand-nav)) 52%,
-    color-mix(in srgb, var(--portada-color, var(--brand-nav)) 70%, black) 100%
-  );
+  background-color: var(--brand-nav);
 }
 
 .panel-negocio__cuerpo {
