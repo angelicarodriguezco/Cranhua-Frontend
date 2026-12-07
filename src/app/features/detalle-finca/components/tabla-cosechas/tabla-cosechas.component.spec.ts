@@ -94,9 +94,8 @@ describe('TablaCosechasComponent', () => {
   });
 
   function botonesDe(fila = 0): HTMLButtonElement[] {
-    return [
-      ...fixture.nativeElement.querySelectorAll('tbody tr')[fila].querySelectorAll('.accion button'),
-    ];
+    const filas = fixture.nativeElement.querySelectorAll('tbody tr');
+    return [...filas[fila].querySelectorAll('.accion button')];
   }
 
   function botonDe(fila = 0, texto?: string): HTMLButtonElement | null {

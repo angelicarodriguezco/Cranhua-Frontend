@@ -65,7 +65,7 @@ const COSECHAS_ESPERANZA: Cosecha[] = [
 const cosechaServiceFalso = {
   deFinca: (id: string) => of(id === 'f-la-esperanza' ? [...COSECHAS_ESPERANZA] : []),
   cambiarEstado: (id: string) => of(COSECHAS_ESPERANZA.find((c) => c.id === id)!),
-  eliminar: (_id: string) => of(undefined),
+  eliminar: () => of(undefined),
 };
 
 describe('DetalleFincaComponent', () => {

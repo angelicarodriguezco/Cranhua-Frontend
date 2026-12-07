@@ -412,7 +412,6 @@ describe('RegistrarCosechaComponent', () => {
         'Solo un dueño de la finca puede editar esta cosecha.',
       );
     });
-
   });
 
   it('si la cosecha a editar no existe muestra el mensaje del backend', async () => {
