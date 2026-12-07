@@ -7,11 +7,11 @@ import { Cosecha, CosechaResponseApi, ErrorCosecha, NuevaCosecha } from '../mode
 import { cosechaDesdeApi } from '../utils/cosecha-desde-api';
 import { DashboardCafetaleroService } from './dashboard-cafetalero.service';
 
-const ERROR_REGISTRO = 'No pudimos registrar la cosecha. Intentá de nuevo.';
-const ERROR_CARGA = 'No pudimos cargar la cosecha. Intentá de nuevo.';
-const ERROR_ESTADO = 'No pudimos cambiar el estado de la cosecha. Intentá de nuevo.';
-const ERROR_ACTUALIZAR = 'No pudimos guardar los cambios de la cosecha. Intentá de nuevo.';
-const ERROR_ELIMINAR = 'No pudimos eliminar la cosecha. Intentá de nuevo.';
+const ERROR_REGISTRO = 'No pudimos registrar la cosecha. Intenta de nuevo.';
+const ERROR_CARGA = 'No pudimos cargar la cosecha. Intenta de nuevo.';
+const ERROR_ESTADO = 'No pudimos cambiar el estado de la cosecha. Intenta de nuevo.';
+const ERROR_ACTUALIZAR = 'No pudimos guardar los cambios de la cosecha. Intenta de nuevo.';
+const ERROR_ELIMINAR = 'No pudimos eliminar la cosecha. Intenta de nuevo.';
 
 const opcionesCredenciales = { withCredentials: true as const };
 

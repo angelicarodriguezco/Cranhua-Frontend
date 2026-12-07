@@ -261,7 +261,7 @@ describe('TuesteService', () => {
 
     http.expectOne(BASE_TUESTES).flush(
       {
-        mensaje: 'Revisá los pesos.',
+        mensaje: 'Revisa los pesos.',
         errores: {
           pesoVerdeKg: 'Supera el kg disponible del lote.',
         },
@@ -270,7 +270,7 @@ describe('TuesteService', () => {
     );
 
     expect(error).toEqual({
-      mensaje: 'Revisá los pesos.',
+      mensaje: 'Revisa los pesos.',
       errores: {
         pesoVerdeKg: 'Supera el kg disponible del lote.',
       },
@@ -346,7 +346,7 @@ describe('TuesteService', () => {
 
     http.expectOne(`${BASE_TUESTES}/t-1`).flush(
       {
-        mensaje: 'Revisá los pesos.',
+        mensaje: 'Revisa los pesos.',
         errores: {
           pesoVerdeKg: 'Supera el kg disponible del lote.',
           pesoTostadoKg: 'Debe ser menor que el peso verde.',
@@ -356,7 +356,7 @@ describe('TuesteService', () => {
     );
 
     expect(error).toEqual({
-      mensaje: 'Revisá los pesos.',
+      mensaje: 'Revisa los pesos.',
       errores: {
         pesoVerdeKg: 'Supera el kg disponible del lote.',
         pesoTostadoKg: 'Debe ser menor que el peso verde.',

@@ -1,5 +1,5 @@
 <form class="formulario" [formGroup]="formulario()" (ngSubmit)="enviar()" novalidate>
-  <h1 class="formulario__titulo">Registrá tu negocio de tueste</h1>
+  <h1 class="formulario__titulo">Registra tu negocio de tueste</h1>
   <p class="formulario__texto">
     Contanos sobre tu tostaduría para que los cafetaleros puedan encontrarte al explorar cosechas.
   </p>
@@ -17,7 +17,7 @@
       [attr.aria-describedby]="invalido('nombre') ? 'error-nombre' : null"
     />
     @if (invalido('nombre')) {
-      <p id="error-nombre" class="campo__error">Poné el nombre de tu negocio.</p>
+      <p id="error-nombre" class="campo__error">Pon el nombre de tu negocio.</p>
     }
   </div>
 
@@ -31,7 +31,7 @@
       formControlName="descripcion"
       rows="3"
       maxlength="300"
-      placeholder="Tu historia, qué tipo de cafés buscás, capacidad de compra…"
+      placeholder="Tu historia, qué tipo de cafés buscas, capacidad de compra…"
       aria-describedby="contador-descripcion"
     ></textarea>
     <p id="contador-descripcion" class="campo__ayuda campo__ayuda--derecha">
@@ -53,7 +53,7 @@
         [attr.aria-describedby]="invalido('contacto') ? 'error-contacto' : null"
       />
       @if (invalido('contacto')) {
-        <p id="error-contacto" class="campo__error">Poné quién atiende a los cafetaleros.</p>
+        <p id="error-contacto" class="campo__error">Pon quién atiende a los cafetaleros.</p>
       }
     </div>
 
@@ -70,7 +70,7 @@
         [attr.aria-describedby]="invalido('telefono') ? 'error-telefono' : null"
       />
       @if (tieneError('telefono', 'required')) {
-        <p id="error-telefono" class="campo__error">Poné un teléfono de contacto.</p>
+        <p id="error-telefono" class="campo__error">Pon un teléfono de contacto.</p>
       } @else if (invalido('telefono')) {
         <p id="error-telefono" class="campo__error">Debe tener 8 dígitos, ej. 8888-8888.</p>
       }
@@ -90,7 +90,7 @@
       [attr.aria-describedby]="invalido('correo') ? 'error-correo' : null"
     />
     @if (tieneError('correo', 'required')) {
-      <p id="error-correo" class="campo__error">Poné un correo de contacto.</p>
+      <p id="error-correo" class="campo__error">Pon un correo de contacto.</p>
     } @else if (invalido('correo')) {
       <p id="error-correo" class="campo__error">Ese correo no es válido.</p>
     }
@@ -109,17 +109,17 @@
         {{ c.nombre }}, {{ c.provincia }}
       } @else if (pin()) {
         <app-estado-cantones
-          >El pin está fuera de los cantones de Costa Rica. Movelo más cerca de tu
+          >El pin está fuera de los cantones de Costa Rica. Muévelo más cerca de tu
           tostaduría.</app-estado-cantones
         >
       } @else {
-        Hacé clic en el mapa para marcar dónde está tu tostaduría.
+        Haz clic en el mapa para marcar dónde está tu tostaduría.
       }
     </p>
   </div>
 
   <div class="campo">
-    <span class="campo__etiqueta" id="etiqueta-estilos">Estilos de tueste que ofrecés</span>
+    <span class="campo__etiqueta" id="etiqueta-estilos">Estilos de tueste que ofreces</span>
     <div class="estilos" role="group" aria-labelledby="etiqueta-estilos">
       @for (estilo of estilos; track estilo) {
         <button
@@ -137,7 +137,7 @@
       }
     </div>
     @if (invalido('estilos')) {
-      <p class="campo__error">Elegí al menos un estilo de tueste.</p>
+      <p class="campo__error">Elige al menos un estilo de tueste.</p>
     }
   </div>
 

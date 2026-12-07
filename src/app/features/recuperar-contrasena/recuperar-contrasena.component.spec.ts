@@ -127,7 +127,7 @@ describe('RecuperarContrasenaComponent', () => {
     irAlPaso2();
     enviar();
 
-    expect(pagina.textContent).toContain('Ingresá los 6 dígitos del código');
+    expect(pagina.textContent).toContain('Ingresa los 6 dígitos del código');
     expect(auth.verificarCodigo).not.toHaveBeenCalled();
   });
 
@@ -139,7 +139,7 @@ describe('RecuperarContrasenaComponent', () => {
       codigo: '123456',
     });
     expect(componente['paso']()).toBe(3);
-    expect(pagina.textContent).toContain('Creá una nueva contraseña');
+    expect(pagina.textContent).toContain('Crea una nueva contraseña');
   });
 
   it('paso 2 muestra el error de código incorrecto', () => {
@@ -155,13 +155,13 @@ describe('RecuperarContrasenaComponent', () => {
 
   it('paso 2 muestra el error de código vencido', () => {
     auth.verificarCodigo.and.returnValue(
-      throwError(() => error400({ mensaje: 'El código venció. Pedí uno nuevo.' })),
+      throwError(() => error400({ mensaje: 'El código venció. Pide uno nuevo.' })),
     );
 
     irAlPaso3();
 
     expect(componente['paso']()).toBe(2);
-    expect(pagina.textContent).toContain('El código venció. Pedí uno nuevo.');
+    expect(pagina.textContent).toContain('El código venció. Pide uno nuevo.');
   });
 
   it('reparte el código cuando llegan varios dígitos en una casilla (autocompletado)', () => {
@@ -224,7 +224,7 @@ describe('RecuperarContrasenaComponent', () => {
     auth.restablecerContrasena.and.returnValue(
       throwError(() =>
         error400({
-          mensaje: 'Revisá los datos ingresados.',
+          mensaje: 'Revisa los datos ingresados.',
           errores: { contrasena: 'La contraseña debe tener entre 8 y 72 caracteres.' },
         }),
       ),
@@ -240,7 +240,7 @@ describe('RecuperarContrasenaComponent', () => {
 
   it('paso 3 vuelve al paso 2 si el código venció mientras tanto', () => {
     auth.restablecerContrasena.and.returnValue(
-      throwError(() => error400({ mensaje: 'El código venció. Pedí uno nuevo.' })),
+      throwError(() => error400({ mensaje: 'El código venció. Pide uno nuevo.' })),
     );
 
     irAlPaso3();
@@ -248,7 +248,7 @@ describe('RecuperarContrasenaComponent', () => {
     enviar();
 
     expect(componente['paso']()).toBe(2);
-    expect(pagina.textContent).toContain('El código venció. Pedí uno nuevo.');
+    expect(pagina.textContent).toContain('El código venció. Pide uno nuevo.');
   });
 
   it('paso 3 restablece y redirige a iniciar sesión con mensaje de éxito', () => {

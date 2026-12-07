@@ -170,7 +170,7 @@ describe('MiCafeteriaComponent', () => {
 
     expect(pagina.textContent).toContain('(0)');
     expect(pagina.querySelector('.menu-publicado__vacio')?.textContent).toContain(
-      'Todavía no tenés ítems en el menú.',
+      'Todavía no tienes ítems en el menú.',
     );
   });
 
@@ -245,9 +245,9 @@ describe('MiCafeteriaComponent', () => {
     fixture.detectChanges();
 
     expect(errores().length).toBeGreaterThan(0);
-    expect(pagina.textContent).toContain('Poné el nombre de tu cafetería.');
-    expect(pagina.textContent).toContain('Elegí al menos un estilo de café.');
-    expect(pagina.textContent).toContain('Marcá en el mapa dónde está tu local.');
+    expect(pagina.textContent).toContain('Pon el nombre de tu cafetería.');
+    expect(pagina.textContent).toContain('Elige al menos un estilo de café.');
+    expect(pagina.textContent).toContain('Marca en el mapa dónde está tu local.');
   });
 
   it('permite alternar estilos de café', () => {
@@ -287,7 +287,7 @@ describe('MiCafeteriaComponent', () => {
 
     expect(actualizar).not.toHaveBeenCalled();
     expect(pagina.textContent).toContain(
-      'El pin está fuera de los cantones de Costa Rica. Movelo más cerca de tu local.',
+      'El pin está fuera de los cantones de Costa Rica. Muévelo más cerca de tu local.',
     );
   });
 
@@ -433,7 +433,7 @@ describe('MiCafeteriaComponent', () => {
     boton('Guardar cambios').click();
     fixture.detectChanges();
 
-    expect(pagina.textContent).toContain('No se pudo completar la solicitud. Intentá de nuevo.');
+    expect(pagina.textContent).toContain('No se pudo completar la solicitud. Intenta de nuevo.');
     expect(pagina.querySelector('#nombre-cafeteria')).toBeTruthy();
   });
 

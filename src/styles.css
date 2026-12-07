@@ -216,6 +216,12 @@ tr.fila-enlace td.accion a {
   font-weight: 600;
 }
 
+tr.fila-enlace td.accion button,
+tr.fila-enlace td.accion [type='button'] {
+  position: relative;
+  z-index: 1;
+}
+
 tr.fila-enlace a::after {
   content: '';
   position: absolute;

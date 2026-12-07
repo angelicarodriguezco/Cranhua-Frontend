@@ -13,7 +13,7 @@
           [position]="posicion"
           [content]="contenidoPin"
           [gmpDraggable]="true"
-          title="Ubicación de la tostaduría. Arrastrá el pin para ajustarla."
+          title="Ubicación de la tostaduría. Arrastra el pin para ajustarla."
           (mapDragend)="marcar($event)"
         />
       }
@@ -21,7 +21,7 @@
   }
   @case (false) {
     <p class="aviso-carga">
-      No se pudo cargar Google Maps. Revisá que <code>GOOGLE_MAPS_API_KEY</code> esté en el
+      No se pudo cargar Google Maps. Revisa que <code>GOOGLE_MAPS_API_KEY</code> esté en el
       <code>.env</code>.
     </p>
   }

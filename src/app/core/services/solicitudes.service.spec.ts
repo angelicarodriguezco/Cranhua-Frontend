@@ -166,14 +166,14 @@ describe('SolicitudesService', () => {
 
     http.expectOne(BASE).flush(
       {
-        mensaje: 'No hay suficiente café disponible: pedís 999 kg',
+        mensaje: 'No hay suficiente café disponible: pides 999 kg',
         errores: { cantidadKg: 'Excede el disponible' },
       },
       { status: 400, statusText: 'Bad Request' },
     );
 
     expect(error).toEqual({
-      mensaje: 'No hay suficiente café disponible: pedís 999 kg',
+      mensaje: 'No hay suficiente café disponible: pides 999 kg',
       errores: { cantidadKg: 'Excede el disponible' },
     });
   });

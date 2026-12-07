@@ -46,7 +46,7 @@ export function kgPorTostar(
 
 const opcionesCredenciales = { withCredentials: true as const };
 
-const ERROR_TUESTE = 'No pudimos guardar el tueste. Intentá de nuevo.';
+const ERROR_TUESTE = 'No pudimos guardar el tueste. Intenta de nuevo.';
 
 @Injectable({ providedIn: 'root' })
 export class TuesteService {

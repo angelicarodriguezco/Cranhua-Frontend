@@ -107,7 +107,7 @@ describe('MisSolicitudesComponent', () => {
   });
 
   it('muestra error del API y permite reintentar', () => {
-    responder({ mensaje: 'No se pudo completar la solicitud. Intentá de nuevo.' }, 500);
+    responder({ mensaje: 'No se pudo completar la solicitud. Intenta de nuevo.' }, 500);
 
     expect(pagina.textContent).toContain('No se pudo completar la solicitud');
 

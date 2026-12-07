@@ -19,8 +19,8 @@ import {
 } from '../models/pedido.model';
 
 const opcionesCredenciales = { withCredentials: true as const };
-const ERROR_PEDIDO = 'No pudimos enviar el pedido. Intentá de nuevo.';
-const ERROR_ESTADO = 'No pudimos actualizar el pedido. Intentá de nuevo.';
+const ERROR_PEDIDO = 'No pudimos enviar el pedido. Intenta de nuevo.';
+const ERROR_ESTADO = 'No pudimos actualizar el pedido. Intenta de nuevo.';
 
 @Injectable({ providedIn: 'root' })
 export class PedidosService {

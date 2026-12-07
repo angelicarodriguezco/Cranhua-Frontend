@@ -51,6 +51,14 @@
                   Retirar
                 </button>
               }
+              <button
+                type="button"
+                class="accion__eliminar"
+                [disabled]="procesando() === cosecha.id"
+                (click)="abrirEliminar(cosecha)"
+              >
+                Eliminar
+              </button>
               <a
                 [routerLink]="['/cafetalero/cosechas', cosecha.id, 'editar']"
                 [attr.aria-label]="'Editar cosecha ' + cosecha.variedad"
@@ -67,15 +75,29 @@
   @if (porRetirar()) {
     <app-modal-confirmacion
       titulo="Retirar cosecha"
-      mensaje="La cosecha deja de aparecer para los tostadores. Podés volver a publicarla cuando quieras."
+      mensaje="La cosecha deja de aparecer para los tostadores. Puedes volver a publicarla cuando quieras."
       etiquetaConfirmar="Sí, retirar"
       (confirmar)="confirmarRetiro()"
       (cancelar)="porRetirar.set(null)"
     />
   }
+
+  @if (porEliminar(); as cosecha) {
+    <app-modal-confirmacion
+      tipo="cosecha"
+      [nombre]="cosecha.variedad"
+      mensaje="La cosecha deja de aparecer en tu finca y en Explorar, y se rechazan sus solicitudes pendientes. Si ya tiene lotes comprados no se puede eliminar, pero puedes retirarla."
+      (confirmar)="confirmarEliminar()"
+      (cancelar)="porEliminar.set(null)"
+    />
+  }
 } @else {
   <p class="vacio">
     Esta finca todavía no tiene cosechas.
-    <a routerLink="/cafetalero/registrar-cosecha">Registrar cosecha</a>
+    <a
+      routerLink="/cafetalero/registrar-cosecha"
+      [queryParams]="rutaVolver() ? { volver: rutaVolver() } : null"
+      >Registrar cosecha</a
+    >
   </p>
 }

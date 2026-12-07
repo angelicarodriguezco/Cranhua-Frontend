@@ -102,7 +102,7 @@ describe('RegistroComponent', () => {
     expect(controles.correo.hasError('required')).toBeTrue();
     expect(controles.telefono.hasError('required')).toBeTrue();
     expect(controles.contrasena.hasError('required')).toBeTrue();
-    expect(pagina.textContent).toContain('Elegí al menos un rol');
+    expect(pagina.textContent).toContain('Elige al menos un rol');
     expect(auth.registrar).not.toHaveBeenCalled();
     expect(router.navigateByUrl).not.toHaveBeenCalled();
   });

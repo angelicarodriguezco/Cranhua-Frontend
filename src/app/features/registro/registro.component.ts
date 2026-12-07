@@ -139,7 +139,7 @@ export class RegistroComponent implements OnDestroy {
   protected mensajeContrasena(): string {
     const control = this.form.controls.contrasena;
     if (control.hasError('required')) {
-      return 'Ingresá una contraseña';
+      return 'Ingresa una contraseña';
     }
     if (control.hasError('minlength') || control.hasError('maxlength')) {
       return 'Debe tener entre 8 y 72 caracteres';
@@ -277,7 +277,7 @@ export class RegistroComponent implements OnDestroy {
 
     if (Object.keys(mapeados).length === 0 || !parseado.errores) {
       this.errorGeneral.set(parseado.mensaje);
-    } else if (parseado.mensaje && parseado.mensaje !== 'Revisá los datos ingresados.') {
+    } else if (parseado.mensaje && parseado.mensaje !== 'Revisa los datos ingresados.') {
       this.errorGeneral.set(parseado.mensaje);
     }
   }

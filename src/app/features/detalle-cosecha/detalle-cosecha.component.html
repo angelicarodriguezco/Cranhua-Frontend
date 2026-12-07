@@ -82,7 +82,7 @@
                 Solo hay {{ c.kgDisponibles }} kg disponibles.
               </p>
             } @else if (cantidad.touched && cantidad.invalid) {
-              <p class="error" id="ayuda-cantidad">Ingresá una cantidad de al menos 1 kg.</p>
+              <p class="error" id="ayuda-cantidad">Ingresa una cantidad de al menos 1 kg.</p>
             } @else {
               <p class="ayuda" id="ayuda-cantidad">Máximo {{ c.kgDisponibles }} kg.</p>
             }

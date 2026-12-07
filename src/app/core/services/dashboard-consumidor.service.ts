@@ -16,7 +16,7 @@ import { parsearErrorAuth } from '../utils/auth-error';
 import { TemaService } from './tema.service';
 
 const opcionesCredenciales = { withCredentials: true as const };
-const MENSAJE_CODIGO_VACIO = 'Ingresá un código de trazabilidad para buscar.';
+const MENSAJE_CODIGO_VACIO = 'Ingresa un código de trazabilidad para buscar.';
 
 @Injectable({ providedIn: 'root' })
 export class DashboardConsumidorService {

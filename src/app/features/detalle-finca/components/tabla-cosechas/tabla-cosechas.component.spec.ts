@@ -36,7 +36,7 @@ describe('TablaCosechasComponent', () => {
       '₡4 500',
       '720 kg',
       'Publicada',
-      'Retirar  Editar →',
+      'Retirar  Eliminar  Editar →',
     ]);
   });
 
@@ -82,8 +82,28 @@ describe('TablaCosechasComponent', () => {
     );
   });
 
-  function botonDe(fila = 0): HTMLButtonElement | null {
-    return fixture.nativeElement.querySelectorAll('tbody tr')[fila].querySelector('.accion button');
+  it('el CTA vacío pasa ?volver= cuando hay rutaVolver', () => {
+    fixture.componentRef.setInput('cosechas', []);
+    fixture.componentRef.setInput('rutaVolver', '/cafetalero/fincas/f-1');
+    fixture.detectChanges();
+
+    const enlace = fixture.debugElement.query(By.css('.vacio a'));
+    expect(enlace.injector.get(RouterLink).href).toBe(
+      '/cafetalero/registrar-cosecha?volver=%2Fcafetalero%2Ffincas%2Ff-1',
+    );
+  });
+
+  function botonesDe(fila = 0): HTMLButtonElement[] {
+    const filas = fixture.nativeElement.querySelectorAll('tbody tr');
+    return [...filas[fila].querySelectorAll('.accion button')];
+  }
+
+  function botonDe(fila = 0, texto?: string): HTMLButtonElement | null {
+    const botones = botonesDe(fila);
+    if (!texto) {
+      return botones[0] ?? null;
+    }
+    return botones.find((b) => b.textContent?.trim() === texto) ?? null;
   }
 
   it('borrador con kg disponibles muestra Publicar y lo emite', () => {
@@ -111,12 +131,12 @@ describe('TablaCosechasComponent', () => {
     expect(fixture.nativeElement.querySelectorAll('.falta-peso').length).toBe(2);
   });
 
-  it('agotada no tiene botón de estado', () => {
+  it('agotada solo tiene Eliminar', () => {
     fixture.componentRef.setInput('cosechas', [
       cosechaDePrueba({ estado: 'AGOTADA', kgDisponibles: 0 }),
     ]);
     fixture.detectChanges();
-    expect(botonDe()).toBeNull();
+    expect(botonesDe().map((b) => b.textContent?.trim())).toEqual(['Eliminar']);
   });
 
   it('deshabilita el botón de la cosecha que se está procesando', () => {
@@ -127,8 +147,10 @@ describe('TablaCosechasComponent', () => {
     fixture.componentRef.setInput('procesando', 'c-2');
     fixture.detectChanges();
 
-    expect(botonDe(0)!.disabled).toBeFalse();
-    expect(botonDe(1)!.disabled).toBeTrue();
+    expect(botonDe(0, 'Publicar')!.disabled).toBeFalse();
+    expect(botonDe(0, 'Eliminar')!.disabled).toBeFalse();
+    expect(botonDe(1, 'Retirar')!.disabled).toBeTrue();
+    expect(botonDe(1, 'Eliminar')!.disabled).toBeTrue();
   });
 
   it('Retirar abre el modal y solo emite al confirmar', () => {
@@ -137,7 +159,7 @@ describe('TablaCosechasComponent', () => {
     fixture.componentRef.setInput('cosechas', [cosechaDePrueba({ estado: 'PUBLICADA' })]);
     fixture.detectChanges();
 
-    botonDe()!.click();
+    botonDe(0, 'Retirar')!.click();
     fixture.detectChanges();
     const modal: HTMLElement = fixture.nativeElement.querySelector('app-modal-confirmacion');
     expect(modal.textContent).toContain('Retirar cosecha');
@@ -149,13 +171,37 @@ describe('TablaCosechasComponent', () => {
     expect(fixture.nativeElement.querySelector('app-modal-confirmacion')).toBeNull();
     expect(retiradas).toEqual([]);
 
-    botonDe()!.click();
+    botonDe(0, 'Retirar')!.click();
     fixture.detectChanges();
     const confirmar = fixture.nativeElement.querySelector('.modal__btn--peligro');
     expect(confirmar.textContent.trim()).toBe('Sí, retirar');
     confirmar.click();
     fixture.detectChanges();
     expect(retiradas).toEqual(['c-1']);
+    expect(fixture.nativeElement.querySelector('app-modal-confirmacion')).toBeNull();
+  });
+
+  it('Eliminar abre el modal y solo emite al confirmar', () => {
+    const eliminadas: string[] = [];
+    fixture.componentInstance.eliminar.subscribe((id) => eliminadas.push(id));
+    fixture.componentRef.setInput('cosechas', [cosechaDePrueba({ estado: 'BORRADOR' })]);
+    fixture.detectChanges();
+
+    botonDe(0, 'Eliminar')!.click();
+    fixture.detectChanges();
+    const modal: HTMLElement = fixture.nativeElement.querySelector('app-modal-confirmacion');
+    expect(modal.textContent).toContain('¿Eliminar cosecha Geisha?');
+    expect(eliminadas).toEqual([]);
+
+    modal.querySelector<HTMLButtonElement>('.modal__btn--secundario')!.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-modal-confirmacion')).toBeNull();
+
+    botonDe(0, 'Eliminar')!.click();
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('.modal__btn--peligro')!.click();
+    fixture.detectChanges();
+    expect(eliminadas).toEqual(['c-1']);
     expect(fixture.nativeElement.querySelector('app-modal-confirmacion')).toBeNull();
   });
 });

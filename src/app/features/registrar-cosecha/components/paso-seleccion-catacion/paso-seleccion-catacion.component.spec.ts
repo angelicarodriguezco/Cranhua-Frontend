@@ -95,7 +95,7 @@ describe('PasoSeleccionCatacionComponent', () => {
     pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     fixture.detectChanges();
     expect(pagina.querySelector('#cosecha-precio')?.parentElement?.textContent).toContain(
-      'Indicá un precio mayor a 0',
+      'Indica un precio mayor a 0',
     );
   });
 
@@ -170,8 +170,8 @@ describe('PasoSeleccionCatacionComponent', () => {
 
     pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     fixture.detectChanges();
-    expect(pagina.textContent).toContain('Indicá un peso antes de la selección mayor a 0.');
-    expect(pagina.textContent).toContain('Indicá un peso tras la selección mayor a 0.');
+    expect(pagina.textContent).toContain('Indica un peso antes de la selección mayor a 0.');
+    expect(pagina.textContent).toContain('Indica un peso tras la selección mayor a 0.');
 
     rellenarPesos(0.01, 0.01);
     expect(controles.pesoAntesKg.valid).toBeTrue();
@@ -187,7 +187,7 @@ describe('PasoSeleccionCatacionComponent', () => {
 
     pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     fixture.detectChanges();
-    expect(pagina.textContent).toContain('Indicá un peso de caracolillo mayor a 0.');
+    expect(pagina.textContent).toContain('Indica un peso de caracolillo mayor a 0.');
 
     formulario.patchValue({ pesoCaracolilloKg: 0.01 });
     expect(formulario.valid).toBeTrue();

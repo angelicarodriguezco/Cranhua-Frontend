@@ -68,7 +68,7 @@ describe('MisFincasComponent', () => {
     expect(elemento.querySelector('app-menu-lateral')).toBeTruthy();
     expect(elemento.querySelector('h1')?.textContent).toContain('Mis fincas');
     expect(elemento.textContent).toContain(
-      'Estas son las fincas que tenés registradas en Cránhua.',
+      'Estas son las fincas que tienes registradas en Cránhua.',
     );
   });
 

@@ -15,13 +15,13 @@
       [attr.aria-invalid]="invalido('volumenMensual')"
       [attr.aria-describedby]="invalido('volumenMensual') ? 'error-volumen-cafeteria' : null"
     >
-      <option [ngValue]="null">Elegí un rango</option>
+      <option [ngValue]="null">Elige un rango</option>
       @for (volumen of volumenes; track volumen) {
         <option [ngValue]="volumen">{{ volumen }}</option>
       }
     </select>
     @if (invalido('volumenMensual')) {
-      <p id="error-volumen-cafeteria" class="campo__error">Elegí un rango de volumen.</p>
+      <p id="error-volumen-cafeteria" class="campo__error">Elige un rango de volumen.</p>
     }
   </div>
 
@@ -46,7 +46,7 @@
       }
     </div>
     @if (invalido('estilos')) {
-      <p id="error-estilos-cafeteria" class="campo__error">Elegí al menos un estilo de café.</p>
+      <p id="error-estilos-cafeteria" class="campo__error">Elige al menos un estilo de café.</p>
     }
   </div>
 

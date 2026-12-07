@@ -83,7 +83,7 @@ describe('KianaChatService', () => {
   });
 
   it('muestra como mensaje de Kiana el error de demasiados mensajes (429)', () => {
-    const mensaje = 'Enviaste muchos mensajes seguidos. Esperá un minuto e intentá de nuevo.';
+    const mensaje = 'Enviaste muchos mensajes seguidos. Espera un minuto e intenta de nuevo.';
     servicio.enviar('Hola');
     http.expectOne(URL_CHAT).flush({ mensaje }, { status: 429, statusText: 'Too Many Requests' });
 
@@ -94,7 +94,7 @@ describe('KianaChatService', () => {
   });
 
   it('muestra como mensaje de Kiana el error de servicio no disponible (503)', () => {
-    const mensaje = 'Kiana no está disponible en este momento. Intentá de nuevo en un rato.';
+    const mensaje = 'Kiana no está disponible en este momento. Intenta de nuevo en un rato.';
     servicio.enviar('Hola');
     http.expectOne(URL_CHAT).flush({ mensaje }, { status: 503, statusText: 'Service Unavailable' });
 
@@ -107,7 +107,7 @@ describe('KianaChatService', () => {
     servicio.enviar('Hola');
     http.expectOne(URL_CHAT).flush(
       {
-        mensaje: 'Revisá los datos ingresados.',
+        mensaje: 'Revisa los datos ingresados.',
         errores: { message: 'El mensaje no puede pasar de 500 caracteres.' },
       },
       { status: 400, statusText: 'Bad Request' },

@@ -20,7 +20,7 @@ import {
 } from '../models/solicitud.model';
 
 const opcionesCredenciales = { withCredentials: true as const };
-const ERROR_SOLICITUD = 'No pudimos enviar la solicitud. Intentá de nuevo.';
+const ERROR_SOLICITUD = 'No pudimos enviar la solicitud. Intenta de nuevo.';
 
 export function calcularIndicadores(
   solicitudes: Solicitud[],

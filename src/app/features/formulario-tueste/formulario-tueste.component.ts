@@ -80,7 +80,7 @@ export function errorPesoVerde(formulario: FormularioTueste): string | null {
     return null;
   }
   if (control.hasError('required')) {
-    return 'Ingresá el peso verde.';
+    return 'Ingresa el peso verde.';
   }
   if (control.hasError('min')) {
     return 'El peso tiene que ser mayor que 0.';
@@ -98,7 +98,7 @@ export function errorPesoTostado(formulario: FormularioTueste): string | null {
     return null;
   }
   if (control.hasError('required')) {
-    return 'Ingresá el peso tostado.';
+    return 'Ingresa el peso tostado.';
   }
   if (control.hasError('min')) {
     return 'El peso tiene que ser mayor que 0.';

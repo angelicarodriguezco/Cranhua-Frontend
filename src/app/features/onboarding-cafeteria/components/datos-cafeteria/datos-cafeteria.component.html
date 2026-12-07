@@ -19,7 +19,7 @@
       [attr.aria-describedby]="invalido('nombre') ? 'error-nombre-cafeteria' : null"
     />
     @if (invalido('nombre')) {
-      <p id="error-nombre-cafeteria" class="campo__error">Poné el nombre de tu cafetería.</p>
+      <p id="error-nombre-cafeteria" class="campo__error">Pon el nombre de tu cafetería.</p>
     }
   </div>
 
@@ -37,7 +37,7 @@
         [attr.aria-describedby]="invalido('contacto') ? 'error-contacto-cafeteria' : null"
       />
       @if (invalido('contacto')) {
-        <p id="error-contacto-cafeteria" class="campo__error">Poné un nombre de contacto.</p>
+        <p id="error-contacto-cafeteria" class="campo__error">Pon un nombre de contacto.</p>
       }
     </div>
 
@@ -54,7 +54,7 @@
         [attr.aria-describedby]="invalido('telefono') ? 'error-telefono-cafeteria' : null"
       />
       @if (invalido('telefono')) {
-        <p id="error-telefono-cafeteria" class="campo__error">Ingresá un teléfono de 8 dígitos.</p>
+        <p id="error-telefono-cafeteria" class="campo__error">Ingresa un teléfono de 8 dígitos.</p>
       }
     </div>
   </div>
@@ -73,7 +73,7 @@
         [attr.aria-describedby]="invalido('correo') ? 'error-correo-cafeteria' : null"
       />
       @if (invalido('correo')) {
-        <p id="error-correo-cafeteria" class="campo__error">Ingresá un correo válido.</p>
+        <p id="error-correo-cafeteria" class="campo__error">Ingresa un correo válido.</p>
       }
     </div>
 
@@ -92,11 +92,11 @@
         <p id="error-ubicacion-cafeteria" class="campo__error">
           @if (pin()) {
             <app-estado-cantones
-              >El pin está fuera de los cantones de Costa Rica. Movelo más cerca de tu
+              >El pin está fuera de los cantones de Costa Rica. Muévelo más cerca de tu
               local.</app-estado-cantones
             >
           } @else {
-            Marcá en el mapa dónde está tu local.
+            Marca en el mapa dónde está tu local.
           }
         </p>
       } @else if (pin() && !canton()) {
@@ -111,7 +111,7 @@
 
   <div class="campo">
     <app-mapa-cafeteria [(pin)]="pin" />
-    <p class="campo__ayuda">Tocá el mapa para marcar tu local; podés arrastrar el pin.</p>
+    <p class="campo__ayuda">Toca el mapa para marcar tu local; puedes arrastrar el pin.</p>
   </div>
 
   <div class="campo">

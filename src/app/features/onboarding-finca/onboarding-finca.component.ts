@@ -65,10 +65,10 @@ export class OnboardingFincaComponent {
   protected readonly errorPerimetro = computed(() => {
     const perimetro = this.perimetro();
     if (perimetro.length < 3) {
-      return 'Marcá al menos tres esquinas en el mapa.';
+      return 'Marca al menos tres esquinas en el mapa.';
     }
     if (seCruzaConsigoMismo(perimetro)) {
-      return 'Los lados del perímetro se cruzan entre sí. Arrastrá las esquinas para corregirlo.';
+      return 'Los lados del perímetro se cruzan entre sí. Arrastra las esquinas para corregirlo.';
     }
     return null;
   });

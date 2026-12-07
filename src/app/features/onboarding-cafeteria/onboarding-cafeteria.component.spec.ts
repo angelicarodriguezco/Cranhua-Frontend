@@ -168,11 +168,11 @@ describe('OnboardingCafeteriaComponent', () => {
     clic('Continuar');
 
     expect(pasoActual()).toBe('Paso 2 de 4');
-    expect(pagina.textContent).toContain('Poné el nombre de tu cafetería.');
-    expect(pagina.textContent).toContain('Poné un nombre de contacto.');
-    expect(pagina.textContent).toContain('Ingresá un teléfono de 8 dígitos.');
-    expect(pagina.textContent).toContain('Ingresá un correo válido.');
-    expect(pagina.textContent).toContain('Marcá en el mapa dónde está tu local.');
+    expect(pagina.textContent).toContain('Pon el nombre de tu cafetería.');
+    expect(pagina.textContent).toContain('Pon un nombre de contacto.');
+    expect(pagina.textContent).toContain('Ingresa un teléfono de 8 dígitos.');
+    expect(pagina.textContent).toContain('Ingresa un correo válido.');
+    expect(pagina.textContent).toContain('Marca en el mapa dónde está tu local.');
   });
 
   const obligatorios: [
@@ -180,14 +180,14 @@ describe('OnboardingCafeteriaComponent', () => {
     valor: string,
     error: string,
   ][] = [
-    ['nombre', '', 'Poné el nombre de tu cafetería.'],
-    ['nombre', '   ', 'Poné el nombre de tu cafetería.'],
-    ['contacto', '', 'Poné un nombre de contacto.'],
-    ['contacto', '   ', 'Poné un nombre de contacto.'],
-    ['telefono', '', 'Ingresá un teléfono de 8 dígitos.'],
-    ['correo', '', 'Ingresá un correo válido.'],
-    ['correo', 'contacto.brumas.cr', 'Ingresá un correo válido.'],
-    ['correo', 'a@b', 'Ingresá un correo válido.'],
+    ['nombre', '', 'Pon el nombre de tu cafetería.'],
+    ['nombre', '   ', 'Pon el nombre de tu cafetería.'],
+    ['contacto', '', 'Pon un nombre de contacto.'],
+    ['contacto', '   ', 'Pon un nombre de contacto.'],
+    ['telefono', '', 'Ingresa un teléfono de 8 dígitos.'],
+    ['correo', '', 'Ingresa un correo válido.'],
+    ['correo', 'contacto.brumas.cr', 'Ingresa un correo válido.'],
+    ['correo', 'a@b', 'Ingresa un correo válido.'],
   ];
 
   obligatorios.forEach(([nombre, valor, error]) => {
@@ -210,7 +210,7 @@ describe('OnboardingCafeteriaComponent', () => {
     clic('Continuar');
 
     expect(pasoActual()).toBe('Paso 2 de 4');
-    expect(pagina.textContent).toContain('Marcá en el mapa dónde está tu local.');
+    expect(pagina.textContent).toContain('Marca en el mapa dónde está tu local.');
     expect(campo('ubicacion-cafeteria').getAttribute('aria-invalid')).toBe('true');
   });
 
@@ -223,7 +223,7 @@ describe('OnboardingCafeteriaComponent', () => {
 
     expect(pasoActual()).toBe('Paso 2 de 4');
     expect(pagina.textContent).toContain(
-      'El pin está fuera de los cantones de Costa Rica. Movelo más cerca de tu local.',
+      'El pin está fuera de los cantones de Costa Rica. Muévelo más cerca de tu local.',
     );
     expect(campo('ubicacion-cafeteria').getAttribute('aria-invalid')).toBe('true');
   });
@@ -300,8 +300,8 @@ describe('OnboardingCafeteriaComponent', () => {
     clic('Crear cuenta de cafetería');
 
     expect(pasoActual()).toBe('Paso 3 de 4');
-    expect(pagina.textContent).toContain('Elegí un rango de volumen.');
-    expect(pagina.textContent).not.toContain('Elegí al menos un estilo de café.');
+    expect(pagina.textContent).toContain('Elige un rango de volumen.');
+    expect(pagina.textContent).not.toContain('Elige al menos un estilo de café.');
   });
 
   it('no avanza del paso 3 sin estilos', () => {
@@ -310,8 +310,8 @@ describe('OnboardingCafeteriaComponent', () => {
     clic('Crear cuenta de cafetería');
 
     expect(pasoActual()).toBe('Paso 3 de 4');
-    expect(pagina.textContent).toContain('Elegí al menos un estilo de café.');
-    expect(pagina.textContent).not.toContain('Elegí un rango de volumen.');
+    expect(pagina.textContent).toContain('Elige al menos un estilo de café.');
+    expect(pagina.textContent).not.toContain('Elige un rango de volumen.');
   });
 
   it('ofrece solo los estilos Claro, Medio y Oscuro', () => {
@@ -344,12 +344,12 @@ describe('OnboardingCafeteriaComponent', () => {
     llenarPreferencias();
     clic('Crear cuenta de cafetería');
     responder(
-      { mensaje: 'Revisá los datos ingresados.', errores: { canton: 'Ingresá el cantón.' } },
+      { mensaje: 'Revisa los datos ingresados.', errores: { canton: 'Ingresa el cantón.' } },
       400,
     );
 
     expect(pasoActual()).toBe('Paso 3 de 4');
-    expect(pagina.textContent).toContain('Ingresá el cantón.');
+    expect(pagina.textContent).toContain('Ingresa el cantón.');
     expect(boton('Crear cuenta de cafetería').disabled).toBeFalse();
   });
 
@@ -357,10 +357,10 @@ describe('OnboardingCafeteriaComponent', () => {
     irAPreferencias();
     llenarPreferencias();
     clic('Crear cuenta de cafetería');
-    responder({ mensaje: 'No tenés permiso para registrar una cafetería.' }, 400);
+    responder({ mensaje: 'No tienes permiso para registrar una cafetería.' }, 400);
 
     expect(pasoActual()).toBe('Paso 3 de 4');
-    expect(pagina.textContent).toContain('No tenés permiso para registrar una cafetería.');
+    expect(pagina.textContent).toContain('No tienes permiso para registrar una cafetería.');
   });
 
   it('muestra los datos en la confirmación y permite editarlos', () => {

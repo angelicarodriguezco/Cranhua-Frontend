@@ -16,7 +16,7 @@
           [attr.aria-invalid]="campoInvalido('pesoAntesKg')"
         />
         @if (campoInvalido('pesoAntesKg')) {
-          <p class="campo__error">Indicá un peso antes de la selección mayor a 0.</p>
+          <p class="campo__error">Indica un peso antes de la selección mayor a 0.</p>
         } @else if (erroresServidor()['pesoAntesKg']) {
           <p class="campo__error">{{ erroresServidor()['pesoAntesKg'] }}</p>
         }
@@ -37,7 +37,7 @@
           [attr.aria-invalid]="campoInvalido('pesoTrasSeleccionKg')"
         />
         @if (campoInvalido('pesoTrasSeleccionKg')) {
-          <p class="campo__error">Indicá un peso tras la selección mayor a 0.</p>
+          <p class="campo__error">Indica un peso tras la selección mayor a 0.</p>
         } @else if (erroresServidor()['pesoTrasSeleccionKg']) {
           <p class="campo__error">{{ erroresServidor()['pesoTrasSeleccionKg'] }}</p>
         }
@@ -78,7 +78,7 @@
             [attr.aria-invalid]="campoInvalido('pesoCaracolilloKg')"
           />
           @if (campoInvalido('pesoCaracolilloKg')) {
-            <p class="campo__error">Indicá un peso de caracolillo mayor a 0.</p>
+            <p class="campo__error">Indica un peso de caracolillo mayor a 0.</p>
           } @else if (erroresServidor()['pesoCaracolilloKg']) {
             <p class="campo__error">{{ erroresServidor()['pesoCaracolilloKg'] }}</p>
           }
@@ -146,7 +146,7 @@
           [attr.aria-invalid]="campoInvalido('precioKg')"
         />
         @if (campoInvalido('precioKg')) {
-          <p class="campo__error">Indicá un precio mayor a 0, con hasta 2 decimales.</p>
+          <p class="campo__error">Indica un precio mayor a 0, con hasta 2 decimales.</p>
         } @else if (erroresServidor()['precioKg']) {
           <p class="campo__error">{{ erroresServidor()['precioKg'] }}</p>
         }

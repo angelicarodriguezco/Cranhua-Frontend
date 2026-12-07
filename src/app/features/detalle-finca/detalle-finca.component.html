@@ -60,7 +60,11 @@
       <section class="glass seccion" aria-labelledby="titulo-cosechas">
         <div class="seccion-cabecera">
           <h2 id="titulo-cosechas">Cosechas</h2>
-          <a routerLink="/cafetalero/registrar-cosecha">+ Registrar cosecha</a>
+          <a
+            routerLink="/cafetalero/registrar-cosecha"
+            [queryParams]="{ volver: '/cafetalero/fincas/' + finca.id }"
+            >+ Registrar cosecha</a
+          >
         </div>
         @if (errorCosecha()) {
           <p class="error-cosecha" role="alert">{{ errorCosecha() }}</p>
@@ -69,8 +73,10 @@
           [cosechas]="cosechas()"
           [resaltada]="cosechaResaltada()"
           [procesando]="cosechaProcesando()"
+          [rutaVolver]="'/cafetalero/fincas/' + finca.id"
           (publicar)="cambiarEstadoCosecha($event, 'PUBLICADA')"
           (retirar)="cambiarEstadoCosecha($event, 'BORRADOR')"
+          (eliminar)="eliminarCosecha($event)"
         />
       </section>
 

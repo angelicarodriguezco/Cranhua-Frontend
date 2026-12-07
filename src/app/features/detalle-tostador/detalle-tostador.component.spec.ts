@@ -117,7 +117,7 @@ describe('DetalleTostadorComponent', () => {
     escribirCantidad('5');
     enviar();
 
-    expect(elemento.querySelector('#ayuda-tueste')?.textContent).toContain('Elegí el tueste');
+    expect(elemento.querySelector('#ayuda-tueste')?.textContent).toContain('Elige el tueste');
     http.expectNone(URL_PEDIDOS);
   });
 
@@ -171,13 +171,13 @@ describe('DetalleTostadorComponent', () => {
     http
       .expectOne(URL_PEDIDOS)
       .flush(
-        { mensaje: 'No hay suficiente café disponible: pedís 50 kg y quedan 40 kg.' },
+        { mensaje: 'No hay suficiente café disponible: pides 50 kg y quedan 40 kg.' },
         { status: 400, statusText: 'Bad Request' },
       );
     fixture.detectChanges();
 
     expect(elemento.querySelector('.pedido [role="alert"]')?.textContent).toContain(
-      'No hay suficiente café disponible: pedís 50 kg y quedan 40 kg.',
+      'No hay suficiente café disponible: pides 50 kg y quedan 40 kg.',
     );
     expect(navegar).not.toHaveBeenCalled();
 
