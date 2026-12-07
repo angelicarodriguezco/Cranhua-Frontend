@@ -1,7 +1,4 @@
-import {
-  CosechaDisponibleApi,
-  colorPortadaFinca,
-} from '../models/cosecha-disponible.model';
+import { CosechaDisponibleApi, colorPortadaFinca } from '../models/cosecha-disponible.model';
 import { DetalleCosechaDisponibleApi } from '../models/detalle-cosecha.model';
 import {
   cosechaDisponibleDesdeApi,
