@@ -34,7 +34,7 @@
             }
           </div>
           @if (campoInvalido('roles')) {
-            <p class="campo__error">Elegí al menos un rol</p>
+            <p class="campo__error">Elige al menos un rol</p>
           } @else if (errorServidor('roles')) {
             <p class="campo__error">{{ errorServidor('roles') }}</p>
           }
@@ -54,7 +54,7 @@
             "
           />
           @if (campoInvalido('nombre')) {
-            <p id="error-nombre" class="campo__error">Ingresá tu nombre completo</p>
+            <p id="error-nombre" class="campo__error">Ingresa tu nombre completo</p>
           } @else if (errorServidor('nombre')) {
             <p id="error-nombre" class="campo__error">{{ errorServidor('nombre') }}</p>
           }
@@ -75,7 +75,7 @@
             "
           />
           @if (campoInvalido('correo')) {
-            <p id="error-correo" class="campo__error">Ingresá un correo válido</p>
+            <p id="error-correo" class="campo__error">Ingresa un correo válido</p>
           } @else if (errorServidor('correo')) {
             <p id="error-correo" class="campo__error">{{ errorServidor('correo') }}</p>
           }
@@ -96,7 +96,7 @@
             "
           />
           @if (campoInvalido('telefono')) {
-            <p id="error-telefono" class="campo__error">Ingresá un teléfono válido</p>
+            <p id="error-telefono" class="campo__error">Ingresa un teléfono válido</p>
           } @else if (errorServidor('telefono')) {
             <p id="error-telefono" class="campo__error">{{ errorServidor('telefono') }}</p>
           }

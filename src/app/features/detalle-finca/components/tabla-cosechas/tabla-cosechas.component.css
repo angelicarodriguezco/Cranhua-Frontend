@@ -105,6 +105,16 @@ tbody tr.fila-resaltada:hover td {
   cursor: pointer;
 }
 
+.accion button.accion__eliminar {
+  border-color: #912316;
+  background: #912316;
+  color: #fff;
+}
+
+.accion button.accion__eliminar:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
 .accion button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

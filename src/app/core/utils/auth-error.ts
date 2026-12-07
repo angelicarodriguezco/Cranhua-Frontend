@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 import { ErrorAuth } from '../models/auth.model';
 
-const MENSAJE_GENERICO = 'No se pudo completar la solicitud. Intentá de nuevo.';
+const MENSAJE_GENERICO = 'No se pudo completar la solicitud. Intenta de nuevo.';
 
 export function parsearErrorAuth(error: unknown): ErrorAuth {
   if (!(error instanceof HttpErrorResponse)) {

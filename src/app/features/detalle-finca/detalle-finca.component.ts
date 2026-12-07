@@ -166,6 +166,21 @@ export class DetalleFincaComponent {
     });
   }
 
+  protected eliminarCosecha(id: string): void {
+    this.cosechaProcesando.set(id);
+    this.errorCosecha.set(null);
+    this.cosechaService.eliminar(id).subscribe({
+      next: () => {
+        this.cosechas.update((lista) => lista.filter((c) => c.id !== id));
+        this.cosechaProcesando.set(null);
+      },
+      error: (error: ErrorCosecha) => {
+        this.errorCosecha.set(error.mensaje);
+        this.cosechaProcesando.set(null);
+      },
+    });
+  }
+
   protected agregarDueno(correo: string): void {
     const finca = this.finca();
     if (!finca) {

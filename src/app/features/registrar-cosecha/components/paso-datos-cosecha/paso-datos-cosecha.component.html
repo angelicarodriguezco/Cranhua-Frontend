@@ -11,13 +11,13 @@
           formControlName="fincaId"
           [attr.aria-invalid]="campoInvalido('fincaId')"
         >
-          <option value="" disabled>Seleccioná una finca</option>
+          <option value="" disabled>Selecciona una finca</option>
           @for (finca of fincas(); track finca.id) {
             <option [value]="finca.id">{{ finca.nombre }}</option>
           }
         </select>
         @if (campoInvalido('fincaId')) {
-          <p class="campo__error">Elegí la finca de esta cosecha.</p>
+          <p class="campo__error">Elige la finca de esta cosecha.</p>
         } @else if (erroresServidor()['fincaId']) {
           <p class="campo__error">{{ erroresServidor()['fincaId'] }}</p>
         }
@@ -31,13 +31,13 @@
           formControlName="variedad"
           [attr.aria-invalid]="campoInvalido('variedad')"
         >
-          <option value="" disabled>Seleccioná una variedad</option>
+          <option value="" disabled>Selecciona una variedad</option>
           @for (variedad of variedades; track variedad) {
             <option [value]="variedad">{{ variedad }}</option>
           }
         </select>
         @if (campoInvalido('variedad')) {
-          <p class="campo__error">Elegí la variedad.</p>
+          <p class="campo__error">Elige la variedad.</p>
         } @else if (erroresServidor()['variedad']) {
           <p class="campo__error">{{ erroresServidor()['variedad'] }}</p>
         }
@@ -56,7 +56,7 @@
           [attr.aria-invalid]="campoInvalido('alturaMsnm')"
         />
         @if (campoInvalido('alturaMsnm')) {
-          <p class="campo__error">Indicá una altura mayor a 0 msnm.</p>
+          <p class="campo__error">Indica una altura mayor a 0 msnm.</p>
         } @else if (erroresServidor()['alturaMsnm']) {
           <p class="campo__error">{{ erroresServidor()['alturaMsnm'] }}</p>
         }
@@ -75,7 +75,7 @@
           [attr.aria-invalid]="campoInvalido('cantidadTotalKg')"
         />
         @if (campoInvalido('cantidadTotalKg')) {
-          <p class="campo__error">Indicá la cantidad total en kilogramos.</p>
+          <p class="campo__error">Indica la cantidad total en kilogramos.</p>
         } @else if (erroresServidor()['cantidadTotalKg']) {
           <p class="campo__error">{{ erroresServidor()['cantidadTotalKg'] }}</p>
         }
@@ -91,7 +91,7 @@
           [attr.aria-invalid]="campoInvalido('fechaInicio')"
         />
         @if (campoInvalido('fechaInicio')) {
-          <p class="campo__error">Indicá la fecha de inicio.</p>
+          <p class="campo__error">Indica la fecha de inicio.</p>
         } @else if (erroresServidor()['fechaInicio']) {
           <p class="campo__error">{{ erroresServidor()['fechaInicio'] }}</p>
         }
@@ -107,7 +107,7 @@
           [attr.aria-invalid]="campoInvalido('fechaFin') || fechasInconsistentes()"
         />
         @if (campoInvalido('fechaFin')) {
-          <p class="campo__error">Indicá la fecha de fin.</p>
+          <p class="campo__error">Indica la fecha de fin.</p>
         } @else if (fechasInconsistentes()) {
           <p class="campo__error">La fecha de fin debe ser igual o posterior al inicio.</p>
         } @else if (erroresServidor()['fechaFin']) {
@@ -144,7 +144,7 @@
         </p>
       } @else if (estadoReparto() === 'excedido') {
         <p class="reparto__feedback reparto__feedback--error" role="status">
-          Te pasaste del 100%. Ajustá los porcentajes.
+          Te pasaste del 100%. Ajusta los porcentajes.
         </p>
       } @else {
         <p class="reparto__feedback" role="status">Todavía falta repartir.</p>
@@ -172,13 +172,13 @@
               formControlName="proceso"
               [attr.aria-invalid]="procesoInvalido(i)"
             >
-              <option value="" disabled>Seleccioná</option>
+              <option value="" disabled>Selecciona</option>
               @for (opcion of catalogoProcesos; track opcion.id) {
                 <option [value]="opcion.nombre">{{ opcion.nombre }}</option>
               }
             </select>
             @if (procesoInvalido(i)) {
-              <p class="campo__error">Elegí un proceso.</p>
+              <p class="campo__error">Elige un proceso.</p>
             }
           </div>
 

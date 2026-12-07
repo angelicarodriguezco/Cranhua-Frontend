@@ -22,7 +22,7 @@ type Vista = 'vacia' | 'formulario';
 
 type Campo = keyof FormularioDatos['controls'];
 
-const ERROR_REGISTRO = 'No pudimos registrar la cafetería. Intentá de nuevo.';
+const ERROR_REGISTRO = 'No pudimos registrar la cafetería. Intenta de nuevo.';
 
 @Component({
   selector: 'app-registrar-cafeteria',

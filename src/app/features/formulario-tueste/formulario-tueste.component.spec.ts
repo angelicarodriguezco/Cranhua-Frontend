@@ -215,10 +215,10 @@ describe('FormularioTuesteComponent', () => {
     it('no guarda si faltan campos obligatorios', () => {
       enviar();
       expect(errores()).toEqual([
-        'Elegí el lote que vas a tostar.',
-        'Elegí un nivel de tueste.',
-        'Ingresá el peso verde.',
-        'Ingresá el peso tostado.',
+        'Elige el lote que vas a tostar.',
+        'Elige un nivel de tueste.',
+        'Ingresa el peso verde.',
+        'Ingresa el peso tostado.',
       ]);
       expect(dialogo().open).toBeFalse();
     });
@@ -250,7 +250,7 @@ describe('FormularioTuesteComponent', () => {
 
     it('muestra errores de peso del API al guardar', () => {
       const error: ErrorTueste = {
-        mensaje: 'Revisá los pesos.',
+        mensaje: 'Revisa los pesos.',
         errores: {
           pesoVerdeKg: 'Supera el kg disponible del lote.',
           pesoTostadoKg: 'Debe ser menor que el peso verde.',

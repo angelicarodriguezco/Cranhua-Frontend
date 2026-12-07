@@ -9,9 +9,9 @@
           <path d="M16 11h1.25a2.25 2.25 0 0 1 0 4.5H16M9 3.5V6M12.5 3.5V6" />
         </svg>
       </span>
-      <h1 id="titulo-vacio" class="vacio__titulo">Todavía no tenés una cafetería registrada</h1>
+      <h1 id="titulo-vacio" class="vacio__titulo">Todavía no tienes una cafetería registrada</h1>
       <p class="vacio__texto">
-        Registrá tu local para explorar tostadores, hacer pedidos y publicar tu menú.
+        Registra tu local para explorar tostadores, hacer pedidos y publicar tu menú.
       </p>
       <button type="button" class="btn btn--filled" (click)="abrirFormulario()">
         Registrar cafetería
@@ -21,7 +21,7 @@
     <header class="encabezado">
       <div class="encabezado__texto">
         <h1>Registrar cafetería</h1>
-        <p>Completá los datos de tu local para que los tostadores puedan encontrarte.</p>
+        <p>Completa los datos de tu local para que los tostadores puedan encontrarte.</p>
       </div>
     </header>
 
@@ -41,7 +41,7 @@
               [attr.aria-describedby]="invalido('nombre') ? 'error-nombre' : null"
             />
             @if (invalido('nombre')) {
-              <p id="error-nombre" class="campo__error">Poné el nombre de tu cafetería.</p>
+              <p id="error-nombre" class="campo__error">Pon el nombre de tu cafetería.</p>
             }
           </div>
 
@@ -57,7 +57,7 @@
               [attr.aria-describedby]="invalido('contacto') ? 'error-contacto' : null"
             />
             @if (invalido('contacto')) {
-              <p id="error-contacto" class="campo__error">Poné un nombre de contacto.</p>
+              <p id="error-contacto" class="campo__error">Pon un nombre de contacto.</p>
             }
           </div>
 
@@ -71,7 +71,7 @@
               formControlName="descripcion"
               rows="3"
               maxlength="300"
-              placeholder="Tu historia, el ambiente del local, qué perfiles buscás…"
+              placeholder="Tu historia, el ambiente del local, qué perfiles buscas…"
               aria-describedby="contador-descripcion"
             ></textarea>
             <p id="contador-descripcion" class="campo__ayuda campo__ayuda--derecha">
@@ -110,7 +110,7 @@
               [attr.aria-describedby]="invalido('telefono') ? 'error-telefono' : null"
             />
             @if (tieneError('telefono', 'required')) {
-              <p id="error-telefono" class="campo__error">Poné un teléfono de contacto.</p>
+              <p id="error-telefono" class="campo__error">Pon un teléfono de contacto.</p>
             } @else if (invalido('telefono')) {
               <p id="error-telefono" class="campo__error">Debe tener 8 dígitos, ej. 8888-8888.</p>
             }
@@ -129,7 +129,7 @@
               [attr.aria-describedby]="invalido('correo') ? 'error-correo' : null"
             />
             @if (tieneError('correo', 'required')) {
-              <p id="error-correo" class="campo__error">Poné un correo de contacto.</p>
+              <p id="error-correo" class="campo__error">Pon un correo de contacto.</p>
             } @else if (invalido('correo')) {
               <p id="error-correo" class="campo__error">Ese correo no es válido.</p>
             }
@@ -153,17 +153,17 @@
               <p id="error-ubicacion" class="campo__error">
                 @if (pin()) {
                   <app-estado-cantones
-                    >El pin está fuera de los cantones de Costa Rica. Movelo más cerca de tu
+                    >El pin está fuera de los cantones de Costa Rica. Muévelo más cerca de tu
                     local.</app-estado-cantones
                   >
                 } @else {
-                  Marcá en el mapa dónde está tu local.
+                  Marca en el mapa dónde está tu local.
                 }
               </p>
             } @else {
               <p id="ayuda-ubicacion" class="campo__ayuda">
                 <app-estado-cantones
-                  >Tocá el mapa para colocar el pin y arrastralo para
+                  >Toca el mapa para colocar el pin y arrástralo para
                   ajustarlo.</app-estado-cantones
                 >
               </p>
@@ -193,7 +193,7 @@
               }
             </div>
             @if (estilosInvalidos()) {
-              <p class="campo__error">Elegí al menos un estilo de café.</p>
+              <p class="campo__error">Elige al menos un estilo de café.</p>
             }
           </div>
 

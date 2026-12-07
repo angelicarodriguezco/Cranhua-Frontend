@@ -109,7 +109,7 @@
           </ul>
         } @else {
           <p class="seccion__texto">
-            Todavía no agregaste redes. Podés hacerlo al editar tu perfil.
+            Todavía no agregaste redes. Puedes hacerlo al editar tu perfil.
           </p>
         }
       </section>
@@ -117,7 +117,7 @@
       <header class="encabezado">
         <div>
           <h1>Editar perfil</h1>
-          <p>Actualizá tu foto de portada, tu información y tus redes sociales.</p>
+          <p>Actualiza tu foto de portada, tu información y tus redes sociales.</p>
         </div>
         <button type="button" class="btn btn--volver" (click)="cancelar()">← Volver</button>
       </header>
@@ -196,7 +196,7 @@
                 [attr.aria-describedby]="invalido('nombreCompleto') ? 'error-nombre-perfil' : null"
               />
               @if (invalido('nombreCompleto')) {
-                <p id="error-nombre-perfil" class="campo__error">Poné tu nombre completo.</p>
+                <p id="error-nombre-perfil" class="campo__error">Pon tu nombre completo.</p>
               }
             </div>
 
@@ -226,7 +226,7 @@
               />
               @if (invalido('telefono')) {
                 <p id="error-telefono-perfil" class="campo__error">
-                  Ingresá un teléfono de 8 dígitos.
+                  Ingresa un teléfono de 8 dígitos.
                 </p>
               }
             </div>
@@ -237,7 +237,7 @@
           <h2 id="titulo-redes" class="seccion__titulo">
             Redes sociales <span class="campo__opcional">(opcional)</span>
           </h2>
-          <p class="seccion__texto">Agregá los enlaces que quieras mostrar en tu perfil público.</p>
+          <p class="seccion__texto">Agrega los enlaces que quieras mostrar en tu perfil público.</p>
 
           <ul class="redes">
             @for (red of redes(); track red.tipo) {
@@ -286,7 +286,7 @@
               + Agregar red social
             </button>
             @if (selectorRedAbierto()) {
-              <div class="selector-red" role="group" aria-label="Elegí qué red agregar">
+              <div class="selector-red" role="group" aria-label="Elige qué red agregar">
                 @for (tipo of tiposDisponibles(); track tipo) {
                   <button type="button" class="chip" (click)="agregarRed(tipo)">
                     <ng-container *ngTemplateOutlet="iconoRed; context: { $implicit: tipo }" />

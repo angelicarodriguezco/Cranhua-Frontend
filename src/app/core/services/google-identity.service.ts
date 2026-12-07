@@ -79,7 +79,7 @@ export class GoogleIdentityService {
               terminar(() =>
                 reject(
                   new Error(
-                    'No se pudo abrir el inicio de sesión con Google. Probá de nuevo o usá correo.',
+                    'No se pudo abrir el inicio de sesión con Google. Prueba de nuevo o usa correo.',
                   ),
                 ),
               );

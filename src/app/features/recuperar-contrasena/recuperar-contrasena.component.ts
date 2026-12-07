@@ -18,10 +18,10 @@ import { contrasenaConLetraYNumero } from '../../shared/validators/contrasena.va
 const OTP_LENGTH = 6;
 const ESPERA_AUTH_MS = 15_000;
 const MENSAJE_RESPUESTA_LENTA =
-  'La respuesta tarda demasiado. Si te llegó el código, usá “Ya tengo el código”.';
+  'La respuesta tarda demasiado. Si te llegó el código, usa “Ya tengo el código”.';
 
 export const MENSAJE_CONTRASENA_RESTABLECIDA =
-  'Tu contraseña se cambió. Iniciá sesión con la nueva.';
+  'Tu contraseña se cambió. Inicia sesión con la nueva.';
 
 function contrasenasCoinciden(group: AbstractControl): ValidationErrors | null {
   const nueva = group.get('nueva')?.value ?? '';
@@ -241,7 +241,7 @@ export class RecuperarContrasenaComponent {
     this.otpReenviado.set(false);
     if (this.formOtp.invalid) {
       this.formOtp.markAllAsTouched();
-      this.otpError.set('Ingresá los 6 dígitos del código');
+      this.otpError.set('Ingresa los 6 dígitos del código');
       return;
     }
 

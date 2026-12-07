@@ -260,7 +260,7 @@ export class MapaFincaComponent {
       return;
     }
     this.errorBusqueda.set(
-      'No encontramos ese lugar. Probá con un cantón o con "latitud, longitud".',
+      'No encontramos ese lugar. Prueba con un cantón o con "latitud, longitud".',
     );
   }
 

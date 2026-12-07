@@ -191,13 +191,13 @@ describe('FincaService', () => {
       http
         .expectOne(BASE)
         .flush(
-          { mensaje: 'Revisá los datos ingresados.', errores: { canton: 'Ingresá el cantón.' } },
+          { mensaje: 'Revisa los datos ingresados.', errores: { canton: 'Ingresa el cantón.' } },
           { status: 400, statusText: 'Bad Request' },
         );
       expect(resultado).toBeUndefined();
       expect(error).toEqual({
-        mensaje: 'Revisá los datos ingresados.',
-        errores: { canton: 'Ingresá el cantón.' },
+        mensaje: 'Revisa los datos ingresados.',
+        errores: { canton: 'Ingresa el cantón.' },
         estado: 400,
       });
     });
@@ -205,7 +205,7 @@ describe('FincaService', () => {
     it('con un error de red devuelve el error genérico', () => {
       http.expectOne(BASE).error(new ProgressEvent('error'));
       expect(error).toEqual({
-        mensaje: 'No pudimos registrar la finca. Intentá de nuevo.',
+        mensaje: 'No pudimos registrar la finca. Intenta de nuevo.',
         errores: {},
         estado: 0,
       });
@@ -324,7 +324,7 @@ describe('FincaService', () => {
       http.expectOne(`${BASE}/f-1/duenos`).error(new ProgressEvent('error'));
       expect(resultado).toEqual({
         agregado: false,
-        mensaje: 'No pudimos agregar a ese dueño. Intentá de nuevo.',
+        mensaje: 'No pudimos agregar a ese dueño. Intenta de nuevo.',
       });
     });
   });

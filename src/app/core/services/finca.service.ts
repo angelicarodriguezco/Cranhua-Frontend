@@ -27,10 +27,10 @@ import {
 import { fincaDesdeApi } from '../utils/finca-desde-api';
 import { SesionService } from './sesion.service';
 
-const ERROR_REGISTRO = 'No pudimos registrar la finca. Intentá de nuevo.';
-const ERROR_ACTUALIZAR = 'No pudimos guardar los cambios de la finca. Intentá de nuevo.';
-const ERROR_ELIMINAR = 'No pudimos eliminar la finca. Intentá de nuevo.';
-const ERROR_DUENO = 'No pudimos agregar a ese dueño. Intentá de nuevo.';
+const ERROR_REGISTRO = 'No pudimos registrar la finca. Intenta de nuevo.';
+const ERROR_ACTUALIZAR = 'No pudimos guardar los cambios de la finca. Intenta de nuevo.';
+const ERROR_ELIMINAR = 'No pudimos eliminar la finca. Intenta de nuevo.';
+const ERROR_DUENO = 'No pudimos agregar a ese dueño. Intenta de nuevo.';
 
 const opcionesCredenciales = { withCredentials: true as const };
 

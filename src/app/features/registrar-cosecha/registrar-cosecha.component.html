@@ -8,12 +8,14 @@
         <p class="encabezado__texto">{{ subtitulo() }}</p>
       </div>
 
-      <button type="button" class="volver" (click)="volver()">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M19 12H5m6-6-6 6 6 6" />
-        </svg>
-        Volver
-      </button>
+      @if (mostrarVolver()) {
+        <button type="button" class="volver" (click)="volver()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5m6-6-6 6 6 6" />
+          </svg>
+          Volver
+        </button>
+      }
     </header>
 
     <div class="vidrio formulario" aria-label="Formulario de cosecha">
@@ -39,16 +41,6 @@
           (atras)="onAtrasPaso2()"
         />
       }
-
-      @if (modoEdicion()) {
-        <section class="panel zona-edicion">
-          <app-zona-peligro
-            accion="Eliminar cosecha"
-            descripcion="La cosecha deja de aparecer en tu finca y en Explorar, y se rechazan sus solicitudes pendientes. Si ya tiene lotes comprados no se puede eliminar, pero podés retirarla."
-            (confirmar)="abrirModalEliminar()"
-          />
-        </section>
-      }
     </div>
   } @else {
     @if (cosechaGuardada(); as cosecha) {
@@ -68,13 +60,3 @@
     }
   }
 </main>
-
-@if (modalEliminarAbierto()) {
-  <app-modal-confirmacion
-    tipo="cosecha"
-    [nombre]="nombreAEliminar()"
-    [procesando]="eliminando()"
-    (confirmar)="onConfirmarEliminar()"
-    (cancelar)="cerrarModalEliminar()"
-  />
-}

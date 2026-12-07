@@ -8,8 +8,6 @@ import { Cosecha, ErrorCosecha, NuevaCosecha } from '../../core/models/cosecha.m
 import { CosechaService } from '../../core/services/cosecha.service';
 import { DashboardCafetaleroService } from '../../core/services/dashboard-cafetalero.service';
 import { erroresEnFormulario } from '../../core/utils/cosecha-desde-api';
-import { ModalConfirmacionComponent } from '../../shared/components/modal-confirmacion/modal-confirmacion.component';
-import { ZonaPeligroComponent } from '../../shared/components/zona-peligro/zona-peligro.component';
 import {
   DatosPasoCosecha,
   PasoDatosCosechaComponent,
@@ -40,8 +38,6 @@ const CAMPOS_PASO_DATOS = [
     PasoDatosCosechaComponent,
     PasoSeleccionCatacionComponent,
     ResumenCosechaComponent,
-    ZonaPeligroComponent,
-    ModalConfirmacionComponent,
   ],
   templateUrl: './registrar-cosecha.component.html',
   styleUrl: './registrar-cosecha.component.css',
@@ -63,6 +59,26 @@ export class RegistrarCosechaComponent {
   protected readonly cosechaId = computed(() => this.idRuta());
   protected readonly modoEdicion = computed(() => this.idRuta() !== null);
 
+  // Solo los CTAs fuera del menú pasan ?volver=…; sin eso se asume entrada desde el menú
+  private readonly rutaVolver = toSignal(
+    this.route.queryParamMap.pipe(
+      map((params) => {
+        const volver = params.get('volver');
+        return volver?.startsWith('/') ? volver : null;
+      }),
+    ),
+    {
+      initialValue: (() => {
+        const volver = this.route.snapshot.queryParamMap.get('volver');
+        return volver?.startsWith('/') ? volver : null;
+      })(),
+    },
+  );
+
+  protected readonly mostrarVolver = computed(
+    () => this.paso() === 'seleccion' || this.modoEdicion() || this.rutaVolver() !== null,
+  );
+
   protected readonly titulo = computed(() => {
     if (this.paso() === 'exito') {
       return this.modoEdicion() ? 'Cosecha actualizada' : 'Cosecha registrada';
@@ -83,8 +99,6 @@ export class RegistrarCosechaComponent {
   protected readonly datosPaso1 = signal<DatosPasoCosecha | null>(null);
   protected readonly datosPaso2 = signal<DatosPasoSeleccion | null>(null);
   protected readonly cosechaGuardada = signal<Cosecha | null>(null);
-  protected readonly modalEliminarAbierto = signal(false);
-  protected readonly eliminando = signal(false);
   protected readonly guardando = signal(false);
   protected readonly publicando = signal(false);
   protected readonly erroresServidor = signal<Record<string, string>>({});
@@ -106,8 +120,6 @@ export class RegistrarCosechaComponent {
     ),
     { initialValue: null },
   );
-
-  protected readonly nombreAEliminar = computed(() => this.cosechaCargada()?.variedad);
 
   protected readonly valorInicialPaso1 = computed((): Partial<DatosPasoCosecha> | null => {
     const borrador = this.datosPaso1();
@@ -167,7 +179,7 @@ export class RegistrarCosechaComponent {
       void this.router.navigateByUrl('/cafetalero/dashboard');
       return;
     }
-    this.location.back();
+    this.salirDelFormulario();
   }
 
   protected onContinuarPaso1(datos: DatosPasoCosecha): void {
@@ -178,7 +190,20 @@ export class RegistrarCosechaComponent {
   }
 
   protected onCancelarPaso1(): void {
-    this.location.back();
+    this.salirDelFormulario();
+  }
+
+  private salirDelFormulario(): void {
+    const destino = this.rutaVolver();
+    if (destino) {
+      void this.router.navigateByUrl(destino);
+      return;
+    }
+    if (this.modoEdicion()) {
+      this.location.back();
+      return;
+    }
+    void this.router.navigateByUrl('/cafetalero/dashboard');
   }
 
   protected onAtrasPaso2(): void {
@@ -289,41 +314,6 @@ export class RegistrarCosechaComponent {
       error: (error: ErrorCosecha) => {
         this.publicando.set(false);
         this.errorGeneral.set(error.mensaje);
-      },
-    });
-  }
-
-  protected abrirModalEliminar(): void {
-    if (!this.modoEdicion()) {
-      return;
-    }
-    this.modalEliminarAbierto.set(true);
-  }
-
-  protected cerrarModalEliminar(): void {
-    if (!this.eliminando()) {
-      this.modalEliminarAbierto.set(false);
-    }
-  }
-
-  protected onConfirmarEliminar(): void {
-    const cosecha = this.cosechaCargada();
-    if (!cosecha || this.eliminando()) {
-      return;
-    }
-    this.eliminando.set(true);
-    this.errorGeneral.set(null);
-    this.cosechaService.eliminar(cosecha.id).subscribe({
-      next: () => {
-        this.eliminando.set(false);
-        this.modalEliminarAbierto.set(false);
-        void this.router.navigate(['/cafetalero/fincas', cosecha.fincaId]);
-      },
-      error: (error: ErrorCosecha) => {
-        this.eliminando.set(false);
-        this.modalEliminarAbierto.set(false);
-        this.errorGeneral.set(error.mensaje);
-        this.scrollAlInicio();
       },
     });
   }

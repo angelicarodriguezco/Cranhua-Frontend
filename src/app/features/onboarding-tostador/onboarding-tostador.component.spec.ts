@@ -111,7 +111,7 @@ describe('OnboardingTostadorComponent', () => {
   it('pasa al formulario y vuelve a la bienvenida', () => {
     clic('Empezar a registrar');
     expect(pasoActual()).toBe('Paso 2 de 3');
-    expect(pagina.textContent).toContain('Registrá tu negocio de tueste');
+    expect(pagina.textContent).toContain('Registra tu negocio de tueste');
 
     clic('Volver');
     expect(pasoActual()).toBe('Paso 1 de 3');
@@ -153,10 +153,10 @@ describe('OnboardingTostadorComponent', () => {
 
     http.expectNone(URL_TOSTADORES);
     expect(pasoActual()).toBe('Paso 2 de 3');
-    expect(pagina.textContent).toContain('Poné el nombre de tu negocio.');
-    expect(pagina.textContent).toContain('Poné un teléfono de contacto.');
-    expect(pagina.textContent).toContain('Poné un correo de contacto.');
-    expect(pagina.textContent).toContain('Elegí al menos un estilo de tueste.');
+    expect(pagina.textContent).toContain('Pon el nombre de tu negocio.');
+    expect(pagina.textContent).toContain('Pon un teléfono de contacto.');
+    expect(pagina.textContent).toContain('Pon un correo de contacto.');
+    expect(pagina.textContent).toContain('Elige al menos un estilo de tueste.');
     expect(pagina.querySelector('.ubicacion--error')).not.toBeNull();
   });
 

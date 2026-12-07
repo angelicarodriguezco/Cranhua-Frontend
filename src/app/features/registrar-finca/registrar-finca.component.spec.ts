@@ -139,8 +139,8 @@ describe('RegistrarFincaComponent', () => {
     boton('Guardar finca').click();
     fixture.detectChanges();
 
-    expect(pagina.textContent).toContain('Poné un nombre para tu finca.');
-    expect(pagina.textContent).toContain('Marcá al menos tres esquinas en el mapa.');
+    expect(pagina.textContent).toContain('Pon un nombre para tu finca.');
+    expect(pagina.textContent).toContain('Marca al menos tres esquinas en el mapa.');
     expect(pagina.querySelector('.confirmacion')).toBeNull();
     http.expectNone(BASE);
   });
@@ -169,12 +169,12 @@ describe('RegistrarFincaComponent', () => {
   it('muestra los errores por campo del backend en el formulario', () => {
     llenarYGuardar(LIBRE);
     responder(
-      { mensaje: 'Revisá los datos ingresados.', errores: { nombre: 'Ingresá el nombre.' } },
+      { mensaje: 'Revisa los datos ingresados.', errores: { nombre: 'Ingresa el nombre.' } },
       400,
     );
 
     expect(pagina.querySelector('.confirmacion')).toBeNull();
-    expect(pagina.textContent).toContain('Ingresá el nombre.');
+    expect(pagina.textContent).toContain('Ingresa el nombre.');
     expect(boton('Guardar finca').disabled).toBeFalse();
   });
 
@@ -428,8 +428,8 @@ describe('RegistrarFincaComponent en edición', () => {
     guardar();
     http.expectOne(`${BASE}/f-1`).flush(
       {
-        mensaje: 'Revisá los datos ingresados.',
-        errores: { nombre: 'Ese nombre ya lo usás.', canton: 'Ingresá el cantón.' },
+        mensaje: 'Revisa los datos ingresados.',
+        errores: { nombre: 'Ese nombre ya lo usas.', canton: 'Ingresa el cantón.' },
       },
       { status: 400, statusText: 'Bad Request' },
     );
@@ -437,11 +437,11 @@ describe('RegistrarFincaComponent en edición', () => {
 
     const campoNombre = pagina.querySelector('#nombre-finca')!.parentElement!;
     expect(campoNombre.querySelector('.campo__error')?.textContent).toContain(
-      'Ese nombre ya lo usás.',
+      'Ese nombre ya lo usas.',
     );
     const generales = pagina.querySelector('ul.campo__error')?.textContent;
-    expect(generales).toContain('Ingresá el cantón.');
-    expect(generales).not.toContain('Ese nombre ya lo usás.');
+    expect(generales).toContain('Ingresa el cantón.');
+    expect(generales).not.toContain('Ese nombre ya lo usas.');
   });
 
   it('si no es dueño muestra el mensaje y el enlace a Mis fincas', async () => {

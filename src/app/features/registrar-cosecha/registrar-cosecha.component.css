@@ -163,10 +163,6 @@
   box-shadow: var(--vidrio-sombra);
 }
 
-.zona-edicion {
-  min-height: 0;
-}
-
 .panel--exito {
   width: min(100%, 42rem);
   margin: 0;

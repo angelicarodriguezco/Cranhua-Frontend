@@ -89,7 +89,7 @@ export class DashboardCafetaleroComponent {
       },
       error: () => {
         this.cargandoFincas.set(false);
-        this.errorFincas.set('No pudimos cargar tus fincas. Intentá de nuevo.');
+        this.errorFincas.set('No pudimos cargar tus fincas. Intenta de nuevo.');
       },
     });
   }

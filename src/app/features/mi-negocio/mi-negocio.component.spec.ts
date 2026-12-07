@@ -176,9 +176,9 @@ describe('MiNegocioComponent', () => {
     fixture.detectChanges();
 
     expect(errores().length).toBeGreaterThan(0);
-    expect(pagina.textContent).toContain('Poné el nombre de tu negocio.');
-    expect(pagina.textContent).toContain('Elegí al menos un estilo de tueste.');
-    expect(pagina.textContent).toContain('Marcá en el mapa dónde está tu tostaduría.');
+    expect(pagina.textContent).toContain('Pon el nombre de tu negocio.');
+    expect(pagina.textContent).toContain('Elige al menos un estilo de tueste.');
+    expect(pagina.textContent).toContain('Marca en el mapa dónde está tu tostaduría.');
   });
 
   it('permite alternar estilos de tueste', () => {
@@ -335,11 +335,11 @@ describe('MiNegocioComponent', () => {
   it('muestra los errores por campo del backend', () => {
     entrarAEdicion();
     guardar().flush(
-      { mensaje: 'Revisá los datos ingresados.', errores: { correo: 'Ingresá un correo válido.' } },
+      { mensaje: 'Revisa los datos ingresados.', errores: { correo: 'Ingresa un correo válido.' } },
       { status: 400, statusText: 'Bad Request' },
     );
     fixture.detectChanges();
-    expect(pagina.querySelector('[role="alert"]')?.textContent).toBe('Ingresá un correo válido.');
+    expect(pagina.querySelector('[role="alert"]')?.textContent).toBe('Ingresa un correo válido.');
   });
 
   it('cancela y vuelve a la vista con el estado guardado', () => {
