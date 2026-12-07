@@ -10,12 +10,7 @@
 </label>
 
 <div class="filtros" role="group" aria-label="Filtros rápidos">
-  <button
-    type="button"
-    class="chip"
-    [attr.aria-pressed]="sinFiltros()"
-    (click)="limpiarFiltros()"
-  >
+  <button type="button" class="chip" [attr.aria-pressed]="sinFiltros()" (click)="limpiarFiltros()">
     Todos
   </button>
   @for (estilo of estilos; track estilo) {

@@ -25,9 +25,7 @@ export class ExploradorTostadoresComponent {
   protected readonly filtros = signal<FiltrosTostadores>(SIN_FILTROS);
   protected readonly busqueda = signal('');
   protected readonly sinFiltros = computed(() => !this.filtros().estilo);
-  protected readonly sinRefinar = computed(
-    () => this.sinFiltros() && !this.busqueda().trim(),
-  );
+  protected readonly sinRefinar = computed(() => this.sinFiltros() && !this.busqueda().trim());
   protected readonly cargando = signal(true);
   protected readonly error = signal<string | null>(null);
   protected readonly tostadores = signal<TostadorDisponible[]>([]);

@@ -71,12 +71,12 @@ describe('ExplorarTostadoresComponent', () => {
     expect(tarjetas[0].textContent).toContain('San José, San José');
     expect(tarjetas[0].textContent).toContain('Claro · Medio');
     expect(tarjetas[0].textContent).toContain('85 kg');
-    expect((tarjetas[0].querySelector('.tarjeta__media') as HTMLElement).style.backgroundColor).toBe(
-      rgbDesdeHex(colorPortadaTostador('t-volcan')),
-    );
-    expect((tarjetas[1].querySelector('.tarjeta__media') as HTMLElement).style.backgroundColor).toBe(
-      rgbDesdeHex(colorPortadaTostador('t-cerro')),
-    );
+    expect(
+      (tarjetas[0].querySelector('.tarjeta__media') as HTMLElement).style.backgroundColor,
+    ).toBe(rgbDesdeHex(colorPortadaTostador('t-volcan')));
+    expect(
+      (tarjetas[1].querySelector('.tarjeta__media') as HTMLElement).style.backgroundColor,
+    ).toBe(rgbDesdeHex(colorPortadaTostador('t-cerro')));
     expect(tarjetas[0].querySelector('img')).toBeNull();
 
     const enlace = fixture.debugElement.query(By.css('.tarjeta a')).injector.get(RouterLink);
