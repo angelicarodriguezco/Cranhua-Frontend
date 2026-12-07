@@ -150,14 +150,14 @@ describe('CosechaService', () => {
     servicio.registrar(datosNueva()).subscribe({ error: (e) => (error = e) });
     http.expectOne(BASE).flush(
       {
-        mensaje: 'Revisá los datos ingresados.',
+        mensaje: 'Revisa los datos ingresados.',
         errores: { precioKg: 'El precio por kg tiene que ser mayor a 0.' },
       },
       { status: 400, statusText: 'Bad Request' },
     );
 
     expect(error).toEqual({
-      mensaje: 'Revisá los datos ingresados.',
+      mensaje: 'Revisa los datos ingresados.',
       errores: { precioKg: 'El precio por kg tiene que ser mayor a 0.' },
     });
   });
@@ -176,7 +176,7 @@ describe('CosechaService', () => {
 
     expect(errores).toEqual([
       { mensaje: 'Solo un dueño de la finca puede registrar cosechas en ella.', errores: {} },
-      { mensaje: 'No pudimos registrar la cosecha. Intentá de nuevo.', errores: {} },
+      { mensaje: 'No pudimos registrar la cosecha. Intenta de nuevo.', errores: {} },
     ]);
   });
 
@@ -226,7 +226,7 @@ describe('CosechaService', () => {
       { mensaje: 'Solo se puede publicar una cosecha en borrador.', errores: {} },
       { mensaje: 'Solo un dueño de la finca puede cambiar el estado.', errores: {} },
       { mensaje: 'No encontramos la cosecha.', errores: {} },
-      { mensaje: 'No pudimos cambiar el estado de la cosecha. Intentá de nuevo.', errores: {} },
+      { mensaje: 'No pudimos cambiar el estado de la cosecha. Intenta de nuevo.', errores: {} },
     ]);
   });
 
@@ -265,25 +265,25 @@ describe('CosechaService', () => {
     };
     const bloqueado = 'No se puede cambiar porque ya está en códigos impresos.';
     fallar(400, {
-      mensaje: 'Revisá los datos ingresados.',
+      mensaje: 'Revisa los datos ingresados.',
       errores: { precioKg: 'El precio debe ser mayor a 0.' },
     });
     fallar(409, {
       mensaje:
-        'Esta cosecha ya tiene lotes comprados. Solo podés cambiar el precio y las notas de sabor.',
+        'Esta cosecha ya tiene lotes comprados. Solo puedes cambiar el precio y las notas de sabor.',
       errores: { variedad: bloqueado },
     });
     fallar(404, { mensaje: 'No encontramos esa cosecha.' });
 
     expect(errores).toEqual([
       {
-        mensaje: 'Revisá los datos ingresados.',
+        mensaje: 'Revisa los datos ingresados.',
         errores: { precioKg: 'El precio debe ser mayor a 0.' },
         estado: 400,
       },
       {
         mensaje:
-          'Esta cosecha ya tiene lotes comprados. Solo podés cambiar el precio y las notas de sabor.',
+          'Esta cosecha ya tiene lotes comprados. Solo puedes cambiar el precio y las notas de sabor.',
         errores: { variedad: bloqueado },
         estado: 409,
       },
@@ -309,7 +309,7 @@ describe('CosechaService', () => {
 
   it('eliminar con lotes devuelve el 409 del backend', () => {
     const mensaje =
-      'No podés eliminar esta cosecha porque ya tiene lotes comprados con código de trazabilidad. Si no querés recibir más solicitudes, retirala.';
+      'No puedes eliminar esta cosecha porque ya tiene lotes comprados con código de trazabilidad. Si no quieres recibir más solicitudes, retírala.';
     let error: ErrorCosecha | undefined;
     servicio.eliminar('c-1').subscribe({ error: (e) => (error = e) });
     http.expectOne(`${BASE}/c-1`).flush({ mensaje }, { status: 409, statusText: 'Conflict' });

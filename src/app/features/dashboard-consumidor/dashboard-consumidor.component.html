@@ -22,7 +22,7 @@
         }
         @case (false) {
           <p class="aviso-carga">
-            No se pudo cargar Google Maps. Revisá que <code>GOOGLE_MAPS_API_KEY</code> esté en el
+            No se pudo cargar Google Maps. Revisa que <code>GOOGLE_MAPS_API_KEY</code> esté en el
             <code>.env</code>.
           </p>
         }
@@ -50,7 +50,7 @@
           class="barra-busqueda__input"
           type="search"
           [formControl]="codigo"
-          placeholder="Ingresá tu código de trazabilidad — Ej. CRH-2026-0001"
+          placeholder="Ingresa tu código de trazabilidad — Ej. CRH-2026-0001"
           aria-label="Código de trazabilidad"
           [attr.aria-invalid]="errorBusqueda() ? true : null"
           [attr.aria-describedby]="errorBusqueda() ? 'error-codigo' : null"
@@ -117,7 +117,7 @@
           }
           @case ('error') {
             <p class="panel-negocio__estado" role="alert">
-              No pudimos cargar este negocio. Revisá tu conexión e intentá de nuevo.
+              No pudimos cargar este negocio. Revisa tu conexión e intenta de nuevo.
             </p>
             <button type="button" class="panel-negocio__accion" (click)="reintentar()">
               Reintentar

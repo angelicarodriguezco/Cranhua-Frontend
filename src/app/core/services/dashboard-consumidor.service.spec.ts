@@ -135,7 +135,7 @@ describe('DashboardConsumidorService', () => {
     http
       .expectOne(`${URL_TRAZA}/CRH-9999-0000`)
       .flush(
-        { mensaje: 'No encontramos ese código de trazabilidad. Revisá que esté bien escrito.' },
+        { mensaje: 'No encontramos ese código de trazabilidad. Revisa que esté bien escrito.' },
         { status: 404, statusText: 'Not Found' },
       );
 
@@ -148,7 +148,7 @@ describe('DashboardConsumidorService', () => {
       error: (e: Error) => (mensaje = e.message),
     });
     http.expectNone((r) => r.url.startsWith(URL_TRAZA));
-    expect(mensaje).toContain('Ingresá un código');
+    expect(mensaje).toContain('Ingresa un código');
   });
 
   it('alterna el tema entre claro y oscuro', () => {

@@ -152,7 +152,7 @@ describe('DetalleCosechaComponent', () => {
 
     http.expectOne(BASE_SOLICITUDES).flush(
       {
-        mensaje: 'No hay suficiente café disponible: pedís 20 kg',
+        mensaje: 'No hay suficiente café disponible: pides 20 kg',
         errores: { cantidadKg: 'No hay suficiente café disponible' },
       },
       { status: 400, statusText: 'Bad Request' },
@@ -186,7 +186,7 @@ describe('DetalleCosechaComponent', () => {
     http
       .expectOne(`${BASE_DETALLE}/${DETALLE.id}`)
       .flush(
-        { mensaje: 'No se pudo completar la solicitud. Intentá de nuevo.' },
+        { mensaje: 'No se pudo completar la solicitud. Intenta de nuevo.' },
         { status: 500, statusText: 'Server Error' },
       );
     fixture.detectChanges();

@@ -131,7 +131,7 @@ describe('RegistrarCafeteriaComponent', () => {
   }
 
   it('muestra la pantalla vacía con el menú lateral reducido', () => {
-    expect(campo('h1').textContent).toContain('Todavía no tenés una cafetería registrada');
+    expect(campo('h1').textContent).toContain('Todavía no tienes una cafetería registrada');
     expect(boton('Registrar cafetería')).toBeTruthy();
     expect(campo('form')).toBeNull();
     expect(enlacesMenu()).toEqual(['Registrar cafetería']);
@@ -192,12 +192,12 @@ describe('RegistrarCafeteriaComponent', () => {
 
     expect(registrar).not.toHaveBeenCalled();
     expect(errores()).toEqual([
-      'Poné el nombre de tu cafetería.',
-      'Poné un nombre de contacto.',
-      'Poné un teléfono de contacto.',
-      'Poné un correo de contacto.',
-      'Marcá en el mapa dónde está tu local.',
-      'Elegí al menos un estilo de café.',
+      'Pon el nombre de tu cafetería.',
+      'Pon un nombre de contacto.',
+      'Pon un teléfono de contacto.',
+      'Pon un correo de contacto.',
+      'Marca en el mapa dónde está tu local.',
+      'Elige al menos un estilo de café.',
     ]);
   });
 
@@ -211,7 +211,7 @@ describe('RegistrarCafeteriaComponent', () => {
 
     http.expectNone({ method: 'POST', url: BASE });
     expect(errores()).toContain(
-      'El pin está fuera de los cantones de Costa Rica. Movelo más cerca de tu local.',
+      'El pin está fuera de los cantones de Costa Rica. Muévelo más cerca de tu local.',
     );
   });
 
@@ -248,11 +248,11 @@ describe('RegistrarCafeteriaComponent', () => {
 
     boton('Registrar cafetería').click();
     responder(
-      { mensaje: 'Revisá los datos ingresados.', errores: { canton: 'Ingresá el cantón.' } },
+      { mensaje: 'Revisa los datos ingresados.', errores: { canton: 'Ingresa el cantón.' } },
       400,
     );
 
-    expect(pagina.textContent).toContain('Ingresá el cantón.');
+    expect(pagina.textContent).toContain('Ingresa el cantón.');
     expect(boton('Registrar cafetería').disabled).toBeFalse();
   });
 
@@ -261,9 +261,9 @@ describe('RegistrarCafeteriaComponent', () => {
     completarObligatorios();
 
     boton('Registrar cafetería').click();
-    responder({ mensaje: 'No tenés permiso para registrar una cafetería.' }, 400);
+    responder({ mensaje: 'No tienes permiso para registrar una cafetería.' }, 400);
 
-    expect(pagina.textContent).toContain('No tenés permiso para registrar una cafetería.');
+    expect(pagina.textContent).toContain('No tienes permiso para registrar una cafetería.');
     expect(boton('Registrar cafetería').disabled).toBeFalse();
   });
 
@@ -275,7 +275,7 @@ describe('RegistrarCafeteriaComponent', () => {
     fixture.detectChanges();
 
     expect(campo('form')).toBeNull();
-    expect(campo('h1').textContent).toContain('Todavía no tenés una cafetería registrada');
+    expect(campo('h1').textContent).toContain('Todavía no tienes una cafetería registrada');
 
     abrirFormulario();
     expect(campo<HTMLInputElement>('#nombre-cafeteria').value).toBe('');

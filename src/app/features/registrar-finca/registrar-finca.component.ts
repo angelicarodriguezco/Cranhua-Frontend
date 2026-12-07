@@ -41,7 +41,7 @@ export const RUTA_DASHBOARD = '/cafetalero/dashboard';
 type Paso = 'dibujo' | 'conflicto' | 'confirmacion';
 
 const CAMPOS_FORMULARIO = ['nombre', 'descripcion', 'zonaCafetalera'];
-const ERROR_CARGA = 'No pudimos cargar la finca. Intentá de nuevo.';
+const ERROR_CARGA = 'No pudimos cargar la finca. Intenta de nuevo.';
 
 function mismasCoordenadas(a: Coordenada[], b: Coordenada[]): boolean {
   return a.length === b.length && a.every((p, i) => p.lat === b[i].lat && p.lng === b[i].lng);
@@ -94,10 +94,10 @@ export class RegistrarFincaComponent {
   protected readonly errorPerimetro = computed(() => {
     const perimetro = this.perimetro();
     if (perimetro.length < 3) {
-      return 'Marcá al menos tres esquinas en el mapa.';
+      return 'Marca al menos tres esquinas en el mapa.';
     }
     if (seCruzaConsigoMismo(perimetro)) {
-      return 'Los lados del perímetro se cruzan entre sí. Arrastrá las esquinas para corregirlo.';
+      return 'Los lados del perímetro se cruzan entre sí. Arrastra las esquinas para corregirlo.';
     }
     return null;
   });

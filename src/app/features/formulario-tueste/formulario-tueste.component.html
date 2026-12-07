@@ -7,8 +7,8 @@
       <p>
         {{
           modoEdicion
-            ? 'Corregí los datos de este tueste.'
-            : 'Registrá el resultado de tostar un lote que ya compraste.'
+            ? 'Corrige los datos de este tueste.'
+            : 'Registra el resultado de tostar un lote que ya compraste.'
         }}
       </p>
     }
@@ -39,7 +39,7 @@
               modoEdicion || invalido(formulario.controls.loteId) ? 'ayuda-lote' : null
             "
           >
-            <option [ngValue]="null" disabled>Elegí uno de tus lotes comprados</option>
+            <option [ngValue]="null" disabled>Elige uno de tus lotes comprados</option>
             @for (l of lotes(); track l.id) {
               <option [ngValue]="l.id">
                 {{ l.codigoLote }} · Finca {{ l.finca }} · {{ origen(l) }} ·
@@ -48,7 +48,7 @@
             }
           </select>
           @if (invalido(formulario.controls.loteId)) {
-            <p id="ayuda-lote" class="campo__error">Elegí el lote que vas a tostar.</p>
+            <p id="ayuda-lote" class="campo__error">Elige el lote que vas a tostar.</p>
           } @else if (modoEdicion) {
             <p id="ayuda-lote" class="campo__ayuda">
               El lote no se puede cambiar en un tueste ya registrado.
@@ -70,7 +70,7 @@
             }
           </div>
           @if (invalido(formulario.controls.nivel)) {
-            <p class="campo__error">Elegí un nivel de tueste.</p>
+            <p class="campo__error">Elige un nivel de tueste.</p>
           }
         </fieldset>
 
@@ -135,7 +135,7 @@
               {{
                 formulario.controls.fecha.hasError('fechaFutura')
                   ? 'La fecha no puede ser posterior a hoy.'
-                  : 'Indicá la fecha de tueste.'
+                  : 'Indica la fecha de tueste.'
               }}
             </p>
           }

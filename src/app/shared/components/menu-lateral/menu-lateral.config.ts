@@ -51,13 +51,13 @@ export const NAV_POR_ROL: Record<RolCuenta, ItemNav[]> = {
       etiqueta: 'Mis fincas',
       ruta: '/cafetalero/fincas',
       icono: 'fincas',
-      descripcion: 'Administrá tus fincas.',
+      descripcion: 'Administra tus fincas.',
     },
     {
       etiqueta: 'Registrar cosecha',
       ruta: '/cafetalero/registrar-cosecha',
       icono: 'cosecha',
-      descripcion: 'Publicá una cosecha a la venta.',
+      descripcion: 'Publica una cosecha a la venta.',
     },
     {
       etiqueta: 'Historial',
@@ -134,7 +134,7 @@ export const NAV_CAFETERIA_SIN_REGISTRO: ItemNav[] = [
     etiqueta: 'Registrar cafetería',
     ruta: '/cafeteria/registrar',
     icono: 'registrar',
-    descripcion: 'Registrá tu cafetería.',
+    descripcion: 'Registra tu cafetería.',
   },
 ];
 
@@ -149,7 +149,7 @@ export const NAV_CUENTA: ItemNav[] = [
     etiqueta: 'Cerrar sesión',
     ruta: '/iniciar-sesion',
     icono: 'logout',
-    descripcion: 'Salí de tu cuenta.',
+    descripcion: 'Sal de tu cuenta.',
   },
 ];
 

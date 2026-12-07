@@ -103,17 +103,17 @@ export function inicialesPerfil(nombre: string): string {
 export function validarRed(red: RedSocial): string | null {
   const valor = red.valor.trim();
   if (!valor) {
-    return 'Completá el enlace o quitá esta red.';
+    return 'Completa el enlace o quita esta red.';
   }
   switch (red.tipo) {
     case 'instagram':
-      return INSTAGRAM.test(valor) ? null : 'Usá tu usuario de Instagram, ej. @tufinca.';
+      return INSTAGRAM.test(valor) ? null : 'Usa tu usuario de Instagram, ej. @tufinca.';
     case 'whatsapp':
-      return TELEFONO.test(valor) ? null : 'Ingresá un número de 8 dígitos.';
+      return TELEFONO.test(valor) ? null : 'Ingresa un número de 8 dígitos.';
     case 'facebook':
-      return /^\S+$/.test(valor) ? null : 'Ingresá tu página de Facebook sin espacios.';
+      return /^\S+$/.test(valor) ? null : 'Ingresa tu página de Facebook sin espacios.';
     case 'sitio':
-      return ENLACE.test(valor) ? null : 'Ingresá un enlace válido, ej. https://tusitio.cr.';
+      return ENLACE.test(valor) ? null : 'Ingresa un enlace válido, ej. https://tusitio.cr.';
   }
 }
 

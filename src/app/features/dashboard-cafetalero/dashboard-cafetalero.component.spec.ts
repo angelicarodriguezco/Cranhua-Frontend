@@ -367,7 +367,9 @@ describe('DashboardCafetaleroComponent', () => {
 
   it('enlaza CTA, fincas, historial, explorar y menú a las rutas del plan', () => {
     cargarPagina();
-    expect(rutasDe('.cta')).toEqual(['/cafetalero/registrar-cosecha']);
+    expect(rutasDe('.cta')).toEqual([
+      '/cafetalero/registrar-cosecha?volver=%2Fcafetalero%2Fdashboard',
+    ]);
     expect(rutasDe('.fincas .seccion-cabecera a')).toEqual(['/cafetalero/fincas']);
     expect(rutasDe('.nueva-finca')).toEqual(['/cafetalero/fincas/registrar']);
     expect(rutasDe('.cosechas .seccion-cabecera a')).toEqual(['/cafetalero/historial']);

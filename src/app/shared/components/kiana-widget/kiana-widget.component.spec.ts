@@ -76,7 +76,7 @@ describe('KianaWidgetComponent', () => {
     expect(pagina.querySelector('.kiana-panel')?.hasAttribute('hidden')).toBeFalse();
     expect(pagina.textContent).toContain(SALUDO_KIANA);
     expect(pagina.textContent).toContain('En línea');
-    expect(pagina.textContent).toContain('Verificá la información importante');
+    expect(pagina.textContent).toContain('Verifica la información importante');
     expect(pagina.querySelector('.kiana-panel__chips')).toBeNull();
     expect(pagina.querySelector('.kiana-chip')).toBeNull();
 
@@ -110,7 +110,7 @@ describe('KianaWidgetComponent', () => {
   });
 
   it('muestra el error del servicio como mensaje de Kiana', () => {
-    const mensaje = 'Enviaste muchos mensajes seguidos. Esperá un minuto e intentá de nuevo.';
+    const mensaje = 'Enviaste muchos mensajes seguidos. Espera un minuto e intenta de nuevo.';
     abrirChat();
     escribirYEnviar('Hola');
 

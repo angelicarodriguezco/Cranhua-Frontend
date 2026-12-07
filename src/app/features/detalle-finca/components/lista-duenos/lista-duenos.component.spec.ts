@@ -27,11 +27,11 @@ describe('ListaDuenosComponent', () => {
     fixture.detectChanges();
   }
 
-  it('marca con "Vos" solo al dueño que es el usuario actual', () => {
+  it('marca con "Tú" solo al dueño que es el usuario actual', () => {
     const filas = elemento.querySelectorAll('li');
     expect(filas.length).toBe(2);
     expect(filas[0].querySelector('.etiqueta')).toBeNull();
-    expect(filas[1].querySelector('.etiqueta')?.textContent).toBe('Vos');
+    expect(filas[1].querySelector('.etiqueta')?.textContent).toBe('Tú');
   });
 
   it('muestra solo iniciales y nombre de cada dueño, sin correo', () => {

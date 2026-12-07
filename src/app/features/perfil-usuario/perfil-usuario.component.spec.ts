@@ -131,7 +131,7 @@ describe('PerfilUsuarioComponent', () => {
     expect(validarRed({ tipo: 'sitio', valor: 'https://lacatalina.cr/cafe' })).toBeNull();
     expect(validarRed({ tipo: 'sitio', valor: 'lacatalina' })).not.toBeNull();
     expect(validarRed({ tipo: 'facebook', valor: '  ' })).toBe(
-      'Completá el enlace o quitá esta red.',
+      'Completa el enlace o quita esta red.',
     );
   });
 
@@ -165,7 +165,7 @@ describe('PerfilUsuarioComponent', () => {
 
     expect(titulo()).toBe('Editar perfil');
     expect(pagina.textContent).toContain(
-      'Actualizá tu foto de portada, tu información y tus redes sociales.',
+      'Actualiza tu foto de portada, tu información y tus redes sociales.',
     );
     expect(pagina.textContent).not.toContain('de 2)');
     expect(() => boton('Siguiente')).toThrow();
@@ -325,9 +325,9 @@ describe('PerfilUsuarioComponent', () => {
   });
 
   const invalidos: [string, string, string][] = [
-    ['#nombre-perfil', '', 'Poné tu nombre completo.'],
-    ['#nombre-perfil', '    ', 'Poné tu nombre completo.'],
-    ['#telefono-perfil', '8888-432', 'Ingresá un teléfono de 8 dígitos.'],
+    ['#nombre-perfil', '', 'Pon tu nombre completo.'],
+    ['#nombre-perfil', '    ', 'Pon tu nombre completo.'],
+    ['#telefono-perfil', '8888-432', 'Ingresa un teléfono de 8 dígitos.'],
   ];
 
   invalidos.forEach(([selector, valor, mensaje]) => {
@@ -399,14 +399,14 @@ describe('PerfilUsuarioComponent', () => {
     await fixture.whenStable();
 
     expect(perfilService.actualizar).not.toHaveBeenCalled();
-    expect(campo('#error-red-sitio').textContent).toContain('Completá el enlace o quitá esta red.');
+    expect(campo('#error-red-sitio').textContent).toContain('Completa el enlace o quita esta red.');
     expect(campo('#red-sitio').getAttribute('aria-invalid')).toBe('true');
     expect(document.activeElement).toBe(campo('#red-sitio'));
 
     escribir('#red-sitio', 'lacatalina');
     clic('Guardar cambios');
     expect(perfilService.actualizar).not.toHaveBeenCalled();
-    expect(campo('#error-red-sitio').textContent).toContain('Ingresá un enlace válido');
+    expect(campo('#error-red-sitio').textContent).toContain('Ingresa un enlace válido');
   });
 
   it('eliminar cuenta: cancelar cierra el modal y confirmar limpia sesión y vuelve a la Landing', () => {

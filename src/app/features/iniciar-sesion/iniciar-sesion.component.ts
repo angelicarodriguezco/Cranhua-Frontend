@@ -143,7 +143,7 @@ export class IniciarSesionComponent {
 
     if (Object.keys(mapeados).length === 0 || !parseado.errores) {
       this.errorGeneral.set(parseado.mensaje);
-    } else if (parseado.mensaje && parseado.mensaje !== 'Revisá los datos ingresados.') {
+    } else if (parseado.mensaje && parseado.mensaje !== 'Revisa los datos ingresados.') {
       this.errorGeneral.set(parseado.mensaje);
     }
   }

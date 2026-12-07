@@ -79,7 +79,7 @@ export class PublicarMenuComponent {
       return null;
     }
     if (control.hasError('required')) {
-      return 'Ingresá el nombre del ítem.';
+      return 'Ingresa el nombre del ítem.';
     }
     if (control.hasError('maxlength')) {
       return 'El nombre puede tener hasta 80 caracteres.';
@@ -93,7 +93,7 @@ export class PublicarMenuComponent {
       return null;
     }
     if (control.hasError('required')) {
-      return 'Ingresá el precio.';
+      return 'Ingresa el precio.';
     }
     if (control.hasError('min')) {
       return 'El precio tiene que ser mayor que 0.';

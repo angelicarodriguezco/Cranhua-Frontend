@@ -475,7 +475,7 @@ describe('DashboardConsumidorComponent', () => {
   it('con código inválido muestra el mensaje de error del servicio', () => {
     const navegar = espiarNavegacion();
     mockBuscarCodigo(
-      new Error('No encontramos ese código de trazabilidad. Revisá que esté bien escrito.'),
+      new Error('No encontramos ese código de trazabilidad. Revisa que esté bien escrito.'),
     );
 
     buscarCodigo('CODIGO-FALSO');

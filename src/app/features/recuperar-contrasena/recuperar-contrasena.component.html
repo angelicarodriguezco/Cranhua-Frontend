@@ -31,7 +31,7 @@
       @if (paso() === 1) {
         <h1 class="recuperar__titulo">Recuperar contraseña</h1>
         <p class="recuperar__descripcion">
-          Ingresá tu correo y te enviaremos un código para restablecer tu contraseña.
+          Ingresa tu correo y te enviaremos un código para restablecer tu contraseña.
         </p>
 
         <form class="recuperar__form" [formGroup]="formCorreo" (ngSubmit)="mandarOtp()" novalidate>
@@ -73,7 +73,7 @@
           </button>
         </p>
       } @else if (paso() === 2) {
-        <h1 class="recuperar__titulo">Ingresá el código</h1>
+        <h1 class="recuperar__titulo">Ingresa el código</h1>
         <p class="recuperar__descripcion">
           Te enviamos un código a
           <strong class="recuperar__correo">{{ formCorreo.controls.correo.value }}</strong
@@ -134,9 +134,9 @@
           </button>
         </form>
       } @else {
-        <h1 class="recuperar__titulo">Creá una nueva contraseña</h1>
+        <h1 class="recuperar__titulo">Crea una nueva contraseña</h1>
         <p class="recuperar__descripcion">
-          Elegí una contraseña segura y confirmala para continuar.
+          Elige una contraseña segura y confírmala para continuar.
         </p>
 
         <form

@@ -24,8 +24,8 @@ const AVATAR_RESPONDIO = '/images/kiana/respondio.png';
 
 const TEXTO_PENSANDO = 'Pensando…';
 const TEXTO_PROMPTER = '¿Necesitás ayuda? Preguntame lo que sea !';
-const PLACEHOLDER_INPUT = 'Escribí tu mensaje...';
-const DISCLAIMER_KIANA = 'Kiana puede cometer errores. Verificá la información importante.';
+const PLACEHOLDER_INPUT = 'Escribe tu mensaje...';
+const DISCLAIMER_KIANA = 'Kiana puede cometer errores. Verifica la información importante.';
 const MS_AUTO_OCULTAR_PROMPTER = 6000;
 
 @Component({

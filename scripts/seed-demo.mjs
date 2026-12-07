@@ -10,6 +10,7 @@
  *
  * Cuentas fijas (password Demo1234):
  *   demo.cafe@cranhua.test      → cafetalero
+ *   demo.dueno@cranhua.test     → cafetalero (para invitar como dueño por correo)
  *   demo.tost@cranhua.test      → tostador (Tueste Volcán)
  *   demo.tost2@cranhua.test     → tostador (Grano y Fuego)
  *   demo.tost3@cranhua.test     → tostador (Café del Cerro)
@@ -162,6 +163,14 @@ const CUENTAS = [
     correo: 'demo.cafe@cranhua.test',
     nombreCompleto: 'María Pérez Demo',
     telefono: '88881111',
+    roles: ['CAFETALERO'],
+  },
+  {
+    // Cuenta lista para el flujo “Agregar dueño por correo” (no se asocia sola a la finca).
+    key: 'dueno',
+    correo: 'demo.dueno@cranhua.test',
+    nombreCompleto: 'Andrés Vargas Demo',
+    telefono: '88887777',
     roles: ['CAFETALERO'],
   },
   {
@@ -995,6 +1004,7 @@ fs.writeFileSync(dest, JSON.stringify(out, null, 2), 'utf8');
 
 console.log('\n── Cuentas demo ─────────────────────────────');
 console.log(`  Cafetalero:     demo.cafe@cranhua.test   / ${PASSWORD}`);
+console.log(`  Dueño extra:    demo.dueno@cranhua.test  / ${PASSWORD}  (invitar por correo)`);
 console.log(`  Tostador:       demo.tost@cranhua.test   / ${PASSWORD}  (Tueste Volcán)`);
 console.log(`  Tostador 2:     demo.tost2@cranhua.test  / ${PASSWORD}  (Grano y Fuego)`);
 console.log(`  Tostador 3:     demo.tost3@cranhua.test  / ${PASSWORD}  (Café del Cerro)`);

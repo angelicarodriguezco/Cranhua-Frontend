@@ -4,7 +4,7 @@
       <span class="avatar" aria-hidden="true">{{ iniciales(dueno) }}</span>
       <span class="nombre">{{ dueno.nombre }} {{ dueno.apellidos }}</span>
       @if (dueno.id === usuarioId()) {
-        <span class="etiqueta">Vos</span>
+        <span class="etiqueta">Tú</span>
       }
     </li>
   }
@@ -23,7 +23,7 @@
     <button type="submit">Agregar</button>
   </div>
   @if (correo.touched && correo.invalid) {
-    <p class="error" role="alert">Escribí un correo válido.</p>
+    <p class="error" role="alert">Escribe un correo válido.</p>
   } @else if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
   }

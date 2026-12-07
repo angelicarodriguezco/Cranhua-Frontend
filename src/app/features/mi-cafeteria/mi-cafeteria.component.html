@@ -101,7 +101,7 @@
             </div>
 
             <div class="campo campo--ancho">
-              <span class="campo__etiqueta">Estilos de café que preferís</span>
+              <span class="campo__etiqueta">Estilos de café que prefieres</span>
               <ul class="chips" aria-label="Estilos de café">
                 @for (estilo of cafeteria.estilos; track estilo) {
                   <li>
@@ -150,7 +150,7 @@
                 </div>
               } @else if (itemsMenu().length === 0) {
                 <p class="menu-publicado__vacio">
-                  Todavía no tenés ítems en el menú.
+                  Todavía no tienes ítems en el menú.
                   <button type="button" class="menu-publicado__enlace" (click)="irAPublicarMenu()">
                     Publicar en el menú
                   </button>
@@ -196,7 +196,7 @@
         <header class="encabezado encabezado--acciones">
           <div>
             <h1>Editar cafetería</h1>
-            <p>Actualizá la portada, los datos de contacto y los estilos que preferís.</p>
+            <p>Actualiza la portada, los datos de contacto y los estilos que prefieres.</p>
           </div>
           <button type="button" class="btn btn--volver" (click)="cancelar()">← Volver</button>
         </header>
@@ -257,7 +257,7 @@
                   [attr.aria-describedby]="invalido('nombre') ? 'error-nombre' : null"
                 />
                 @if (invalido('nombre')) {
-                  <p id="error-nombre" class="campo__error">Poné el nombre de tu cafetería.</p>
+                  <p id="error-nombre" class="campo__error">Pon el nombre de tu cafetería.</p>
                 }
               </div>
 
@@ -273,7 +273,7 @@
                   [attr.aria-describedby]="invalido('contacto') ? 'error-contacto' : null"
                 />
                 @if (invalido('contacto')) {
-                  <p id="error-contacto" class="campo__error">Poné un nombre de contacto.</p>
+                  <p id="error-contacto" class="campo__error">Pon un nombre de contacto.</p>
                 }
               </div>
 
@@ -289,7 +289,7 @@
                   [attr.aria-describedby]="invalido('telefono') ? 'error-telefono' : null"
                 />
                 @if (tieneError('telefono', 'required')) {
-                  <p id="error-telefono" class="campo__error">Poné un teléfono de contacto.</p>
+                  <p id="error-telefono" class="campo__error">Pon un teléfono de contacto.</p>
                 } @else if (invalido('telefono')) {
                   <p id="error-telefono" class="campo__error">
                     Debe tener 8 dígitos, ej. 8888-8888.
@@ -307,7 +307,7 @@
                   formControlName="descripcion"
                   rows="3"
                   maxlength="300"
-                  placeholder="Tu historia, el ambiente del local, qué perfiles buscás…"
+                  placeholder="Tu historia, el ambiente del local, qué perfiles buscas…"
                   aria-describedby="contador-descripcion"
                 ></textarea>
                 <p id="contador-descripcion" class="campo__ayuda campo__ayuda--derecha">
@@ -341,7 +341,7 @@
                   [attr.aria-describedby]="invalido('correo') ? 'error-correo' : null"
                 />
                 @if (tieneError('correo', 'required')) {
-                  <p id="error-correo" class="campo__error">Poné un correo de contacto.</p>
+                  <p id="error-correo" class="campo__error">Pon un correo de contacto.</p>
                 } @else if (invalido('correo')) {
                   <p id="error-correo" class="campo__error">Ese correo no es válido.</p>
                 }
@@ -366,11 +366,11 @@
                   <p id="error-ubicacion" class="campo__error">
                     @if (pin()) {
                       <app-estado-cantones
-                        >El pin está fuera de los cantones de Costa Rica. Movelo más cerca de tu
+                        >El pin está fuera de los cantones de Costa Rica. Muévelo más cerca de tu
                         local.</app-estado-cantones
                       >
                     } @else {
-                      Marcá en el mapa dónde está tu local.
+                      Marca en el mapa dónde está tu local.
                     }
                   </p>
                 } @else {
@@ -386,7 +386,7 @@
 
               <div class="campo campo--ancho">
                 <span class="campo__etiqueta" id="etiqueta-estilos"
-                  >Estilos de café que preferís</span
+                  >Estilos de café que prefieres</span
                 >
                 <div class="estilos" role="group" aria-labelledby="etiqueta-estilos">
                   @for (estilo of estilosDisponibles; track estilo) {
@@ -405,7 +405,7 @@
                   }
                 </div>
                 @if (estilosInvalidos()) {
-                  <p class="campo__error">Elegí al menos un estilo de café.</p>
+                  <p class="campo__error">Elige al menos un estilo de café.</p>
                 }
               </div>
             </div>

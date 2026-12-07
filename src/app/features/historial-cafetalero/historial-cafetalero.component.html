@@ -7,7 +7,12 @@
         <h1>Historial</h1>
         <p>Tus cosechas registradas y los lotes que ya vendiste.</p>
       </div>
-      <a routerLink="/cafetalero/registrar-cosecha" class="cta">+ Nueva cosecha</a>
+      <a
+        routerLink="/cafetalero/registrar-cosecha"
+        [queryParams]="{ volver: '/cafetalero/historial' }"
+        class="cta"
+        >+ Nueva cosecha</a
+      >
     </header>
 
     @if (error(); as mensaje) {

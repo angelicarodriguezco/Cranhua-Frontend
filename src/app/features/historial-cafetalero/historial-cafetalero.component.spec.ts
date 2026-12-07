@@ -236,7 +236,9 @@ describe('HistorialCafetaleroComponent', () => {
     const cta = fixture.debugElement.query(By.css('.cta'));
 
     expect(cta.nativeElement.textContent).toContain('Nueva cosecha');
-    expect(cta.injector.get(RouterLink).href).toBe('/cafetalero/registrar-cosecha');
+    expect(cta.injector.get(RouterLink).href).toBe(
+      '/cafetalero/registrar-cosecha?volver=%2Fcafetalero%2Fhistorial',
+    );
   });
 
   it('cada fila de cosecha abre su edición', () => {

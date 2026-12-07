@@ -79,7 +79,7 @@ export class DetallesFincaComponent {
   protected agregarDueno(): void {
     const correo = this.correoDueno.value.trim();
     if (!FORMATO_CORREO.test(correo)) {
-      this.errorDueno.set('Ingresá un correo válido.');
+      this.errorDueno.set('Ingresa un correo válido.');
       return;
     }
     this.duenos.update((duenos) => [...duenos, correo]);

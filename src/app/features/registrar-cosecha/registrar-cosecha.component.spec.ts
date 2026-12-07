@@ -22,9 +22,13 @@ describe('RegistrarCosechaComponent', () => {
   let pagina: HTMLElement;
   let http: HttpTestingController;
 
-  async function crearComponente(id: string | null = null): Promise<void> {
+  async function crearComponente(
+    id: string | null = null,
+    query: Record<string, string> = {},
+  ): Promise<void> {
     TestBed.resetTestingModule();
     const paramMap = convertToParamMap(id ? { id } : {});
+    const queryParamMap = convertToParamMap(query);
 
     await TestBed.configureTestingModule({
       imports: [RegistrarCosechaComponent],
@@ -36,7 +40,8 @@ describe('RegistrarCosechaComponent', () => {
           provide: ActivatedRoute,
           useValue: {
             paramMap: of(paramMap),
-            snapshot: { paramMap },
+            queryParamMap: of(queryParamMap),
+            snapshot: { paramMap, queryParamMap },
           },
         },
       ],
@@ -103,6 +108,43 @@ describe('RegistrarCosechaComponent', () => {
     expect(pagina.querySelector('.encabezado__texto')?.textContent).toContain(
       'Paso 1 de 2 — Datos de la cosecha y reparto por proceso.',
     );
+  });
+
+  it('desde el menú oculta Volver y Cancelar lleva al dashboard', async () => {
+    await crearComponente();
+    const router = TestBed.inject(Router);
+    const navegar = spyOn(router, 'navigateByUrl').and.resolveTo(true);
+
+    expect(pagina.querySelector('button.volver')).toBeNull();
+
+    pagina.querySelector<HTMLButtonElement>('.btn--texto')!.click();
+    expect(navegar).toHaveBeenCalledWith('/cafetalero/dashboard');
+  });
+
+  it('con ?volver= muestra Volver y Cancelar regresan a esa sección', async () => {
+    await crearComponente(null, { volver: '/cafetalero/historial' });
+    const router = TestBed.inject(Router);
+    const navegar = spyOn(router, 'navigateByUrl').and.resolveTo(true);
+
+    expect(pagina.querySelector('button.volver')).toBeTruthy();
+
+    pagina.querySelector<HTMLButtonElement>('button.volver')!.click();
+    expect(navegar).toHaveBeenCalledWith('/cafetalero/historial');
+
+    navegar.calls.reset();
+    pagina.querySelector<HTMLButtonElement>('.btn--texto')!.click();
+    expect(navegar).toHaveBeenCalledWith('/cafetalero/historial');
+  });
+
+  it('en el paso 2 siempre muestra Volver para regresar al paso 1', async () => {
+    await crearComponente();
+    completarPaso1();
+
+    expect(pagina.querySelector('button.volver')).toBeTruthy();
+    pagina.querySelector<HTMLButtonElement>('button.volver')!.click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance['paso']()).toBe('datos');
   });
 
   it('actualiza el subtítulo al avanzar al paso 2, donde va el precio', async () => {
@@ -204,8 +246,8 @@ describe('RegistrarCosechaComponent', () => {
 
     responderPost(
       {
-        mensaje: 'Revisá los datos ingresados.',
-        errores: { caracolilloKg: 'Ingresá primero el peso tras la selección.' },
+        mensaje: 'Revisa los datos ingresados.',
+        errores: { caracolilloKg: 'Ingresa primero el peso tras la selección.' },
       },
       400,
     );
@@ -214,7 +256,7 @@ describe('RegistrarCosechaComponent', () => {
     expect(guardarBoton().disabled).toBeFalse();
     expect(pagina.querySelector('.error-general')).toBeNull();
     expect(fixture.componentInstance['erroresServidor']()).toEqual({
-      pesoCaracolilloKg: 'Ingresá primero el peso tras la selección.',
+      pesoCaracolilloKg: 'Ingresa primero el peso tras la selección.',
     });
   });
 
@@ -225,7 +267,7 @@ describe('RegistrarCosechaComponent', () => {
 
     responderPost(
       {
-        mensaje: 'Revisá los datos ingresados.',
+        mensaje: 'Revisa los datos ingresados.',
         errores: {
           fechaFin: 'La fecha de fin no puede ser antes de la de inicio.',
           precioKg: 'El precio por kg tiene que ser mayor a 0.',
@@ -285,7 +327,7 @@ describe('RegistrarCosechaComponent', () => {
     expect(pagina.querySelector<HTMLSelectElement>('#cosecha-variedad')?.value).toBe('');
   });
 
-  it('en edición carga la cosecha real y muestra la zona de peligro', async () => {
+  it('en edición carga la cosecha real sin zona de peligro', async () => {
     await crearComponente('c-1');
     const peticion = http.expectOne(`${COSECHAS}/c-1`);
     expect(peticion.request.withCredentials).toBeTrue();
@@ -295,13 +337,13 @@ describe('RegistrarCosechaComponent', () => {
     expect(pagina.querySelector('.encabezado__titulo')?.textContent).toBe('Editar cosecha');
     expect(pagina.querySelector<HTMLSelectElement>('#cosecha-variedad')?.value).toBe('Caturra');
     expect(pagina.textContent).toContain('Repartiste el 100%');
-    expect(pagina.querySelector('app-zona-peligro')).toBeTruthy();
+    expect(pagina.querySelector('app-zona-peligro')).toBeNull();
   });
 
   describe('en edición', () => {
     const BLOQUEADO = 'No se puede cambiar porque ya está en códigos impresos.';
     const CON_LOTES =
-      'Esta cosecha ya tiene lotes comprados. Solo podés cambiar el precio y las notas de sabor.';
+      'Esta cosecha ya tiene lotes comprados. Solo puedes cambiar el precio y las notas de sabor.';
 
     async function editar(): Promise<void> {
       await crearComponente('c-1');
@@ -313,13 +355,6 @@ describe('RegistrarCosechaComponent', () => {
       guardarBoton().click();
       fixture.detectChanges();
       guardarBoton().click();
-      fixture.detectChanges();
-    }
-
-    function abrirYConfirmarEliminar(): void {
-      pagina.querySelector<HTMLButtonElement>('app-zona-peligro button')!.click();
-      fixture.detectChanges();
-      pagina.querySelector<HTMLButtonElement>('.modal__btn--peligro')!.click();
       fixture.detectChanges();
     }
 
@@ -378,39 +413,6 @@ describe('RegistrarCosechaComponent', () => {
       );
     });
 
-    it('eliminar usa el modal normal y vuelve al detalle de la finca', async () => {
-      await editar();
-      const navegar = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
-
-      pagina.querySelector<HTMLButtonElement>('app-zona-peligro button')!.click();
-      fixture.detectChanges();
-      expect(pagina.querySelector('.modal__titulo')?.textContent).toBe('¿Eliminar cosecha Geisha?');
-      expect(pagina.querySelector('.modal__aviso')).toBeNull();
-
-      pagina.querySelector<HTMLButtonElement>('.modal__btn--peligro')!.click();
-      fixture.detectChanges();
-      const peticion = http.expectOne({ method: 'DELETE', url: `${COSECHAS}/c-1` });
-      expect(pagina.querySelector<HTMLButtonElement>('.modal__btn--peligro')?.disabled).toBeTrue();
-      peticion.flush(null, { status: 204, statusText: 'No Content' });
-      fixture.detectChanges();
-
-      expect(navegar).toHaveBeenCalledWith(['/cafetalero/fincas', 'f-1']);
-    });
-
-    it('eliminar con lotes cierra el modal y muestra el mensaje sin navegar', async () => {
-      await editar();
-      const navegar = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
-      const mensaje =
-        'No podés eliminar esta cosecha porque ya tiene lotes comprados con código de trazabilidad. Si no querés recibir más solicitudes, retirala.';
-
-      abrirYConfirmarEliminar();
-      http.expectOne(`${COSECHAS}/c-1`).flush({ mensaje }, { status: 409, statusText: 'Conflict' });
-      fixture.detectChanges();
-
-      expect(navegar).not.toHaveBeenCalled();
-      expect(pagina.querySelector('app-modal-confirmacion')).toBeNull();
-      expect(pagina.querySelector('.error-general')?.textContent).toContain(mensaje);
-    });
   });
 
   it('si la cosecha a editar no existe muestra el mensaje del backend', async () => {

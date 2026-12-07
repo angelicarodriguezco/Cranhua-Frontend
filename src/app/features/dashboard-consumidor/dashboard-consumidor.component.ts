@@ -417,7 +417,7 @@ export class DashboardConsumidorComponent {
         this.errorBusqueda.set(
           error instanceof Error
             ? error.message
-            : 'No encontramos ese código de trazabilidad. Revisá que esté bien escrito.',
+            : 'No encontramos ese código de trazabilidad. Revisa que esté bien escrito.',
         );
       },
     });

@@ -23,7 +23,7 @@ type Paso = 'bienvenida' | 'datos' | 'preferencias' | 'confirmacion';
 
 const PASOS: Paso[] = ['bienvenida', 'datos', 'preferencias', 'confirmacion'];
 
-const ERROR_REGISTRO = 'No pudimos registrar la cafetería. Intentá de nuevo.';
+const ERROR_REGISTRO = 'No pudimos registrar la cafetería. Intenta de nuevo.';
 
 export const RUTA_DASHBOARD = '/cafeteria/dashboard';
 

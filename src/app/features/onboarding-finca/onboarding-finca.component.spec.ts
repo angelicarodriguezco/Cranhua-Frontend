@@ -178,8 +178,8 @@ describe('OnboardingFincaComponent', () => {
     fixture.detectChanges();
 
     expect(pasoActual()).toBe('Paso 2 de 4');
-    expect(pagina.textContent).toContain('Poné un nombre para tu finca.');
-    expect(pagina.textContent).toContain('Marcá al menos tres esquinas en el mapa.');
+    expect(pagina.textContent).toContain('Pon un nombre para tu finca.');
+    expect(pagina.textContent).toContain('Marca al menos tres esquinas en el mapa.');
     http.expectNone(BASE);
   });
 
@@ -201,7 +201,7 @@ describe('OnboardingFincaComponent', () => {
 
     it('solo valida el formato del correo', () => {
       agregarCorreo('maria@ejemplo');
-      expect(pagina.textContent).toContain('Ingresá un correo válido.');
+      expect(pagina.textContent).toContain('Ingresa un correo válido.');
       expect(componente['duenos']()).toEqual([]);
 
       boton('Cancelar').click();
@@ -243,12 +243,12 @@ describe('OnboardingFincaComponent', () => {
     fixture.detectChanges();
     llenarYGuardar(LIBRE);
     responder(
-      { mensaje: 'Revisá los datos ingresados.', errores: { canton: 'Ingresá el cantón.' } },
+      { mensaje: 'Revisa los datos ingresados.', errores: { canton: 'Ingresa el cantón.' } },
       400,
     );
 
     expect(pasoActual()).toBe('Paso 2 de 4');
-    expect(pagina.textContent).toContain('Ingresá el cantón.');
+    expect(pagina.textContent).toContain('Ingresa el cantón.');
     expect(boton('Guardar finca').disabled).toBeFalse();
   });
 
@@ -259,7 +259,7 @@ describe('OnboardingFincaComponent', () => {
     http.expectOne(BASE).error(new ProgressEvent('error'));
     fixture.detectChanges();
 
-    expect(pagina.textContent).toContain('No pudimos registrar la finca. Intentá de nuevo.');
+    expect(pagina.textContent).toContain('No pudimos registrar la finca. Intenta de nuevo.');
   });
 
   describe('superposición', () => {

@@ -43,7 +43,7 @@
             [content]="contenidoPin"
             [gmpDraggable]="true"
             [zIndex]="4"
-            title="Ubicación de la finca. Arrastrá el pin para ajustarla."
+            title="Ubicación de la finca. Arrastra el pin para ajustarla."
             (mapDragstart)="guardarEstado()"
             (mapDragend)="moverPin($event)"
           />
@@ -53,7 +53,7 @@
   }
   @case (false) {
     <p class="aviso-carga">
-      No se pudo cargar Google Maps. Revisá que <code>GOOGLE_MAPS_API_KEY</code> esté en el
+      No se pudo cargar Google Maps. Revisa que <code>GOOGLE_MAPS_API_KEY</code> esté en el
       <code>.env</code>.
     </p>
   }
@@ -141,9 +141,9 @@
   @if (apiCargada() && perimetro().length < 3) {
     <p class="pista" aria-live="polite">
       @if (dibujando()) {
-        Hacé clic en el mapa para marcar cada esquina de tu finca.
+        Haz clic en el mapa para marcar cada esquina de tu finca.
       } @else {
-        Activá el lápiz para seguir marcando esquinas.
+        Activa el lápiz para seguir marcando esquinas.
       }
     </p>
   }

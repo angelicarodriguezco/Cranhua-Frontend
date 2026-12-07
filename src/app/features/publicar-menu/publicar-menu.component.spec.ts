@@ -108,7 +108,7 @@ describe('PublicarMenuComponent', () => {
     crearConListar(of([]));
 
     expect(pagina.querySelector('.vacio')?.textContent).toContain(
-      'Todavía no tenés ítems en el menú.',
+      'Todavía no tienes ítems en el menú.',
     );
   });
 
@@ -174,7 +174,7 @@ describe('PublicarMenuComponent', () => {
     expect(menuService.publicar).not.toHaveBeenCalled();
     expect(filas().length).toBe(2);
     const errores = [...pagina.querySelectorAll('.campo__error')].map((e) => e.textContent!.trim());
-    expect(errores).toEqual(['Ingresá el nombre del ítem.', 'Ingresá el precio.']);
+    expect(errores).toEqual(['Ingresa el nombre del ítem.', 'Ingresa el precio.']);
   });
 
   it('publica un ítem sin código y lo muestra con guion', () => {

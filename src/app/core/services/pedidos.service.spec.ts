@@ -67,12 +67,12 @@ describe('PedidosService', () => {
     http
       .expectOne(BASE)
       .flush(
-        { mensaje: 'No hay suficiente café disponible: pedís 999 kg y quedan 60 kg.' },
+        { mensaje: 'No hay suficiente café disponible: pides 999 kg y quedan 60 kg.' },
         { status: 400, statusText: 'Bad Request' },
       );
 
     expect(error).toEqual({
-      mensaje: 'No hay suficiente café disponible: pedís 999 kg y quedan 60 kg.',
+      mensaje: 'No hay suficiente café disponible: pides 999 kg y quedan 60 kg.',
       errores: {},
     });
   });
@@ -83,7 +83,7 @@ describe('PedidosService', () => {
 
     http.expectOne(BASE).flush(
       {
-        mensaje: 'Revisá los datos ingresados.',
+        mensaje: 'Revisa los datos ingresados.',
         errores: { cantidadKg: 'La cantidad tiene que ser mayor a 0.' },
       },
       { status: 400, statusText: 'Bad Request' },

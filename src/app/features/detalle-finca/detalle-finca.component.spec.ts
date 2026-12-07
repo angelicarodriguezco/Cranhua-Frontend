@@ -63,8 +63,9 @@ const COSECHAS_ESPERANZA: Cosecha[] = [
 ];
 
 const cosechaServiceFalso = {
-  deFinca: (id: string) => of(id === 'f-la-esperanza' ? COSECHAS_ESPERANZA : []),
+  deFinca: (id: string) => of(id === 'f-la-esperanza' ? [...COSECHAS_ESPERANZA] : []),
   cambiarEstado: (id: string) => of(COSECHAS_ESPERANZA.find((c) => c.id === id)!),
+  eliminar: (_id: string) => of(undefined),
 };
 
 describe('DetalleFincaComponent', () => {
@@ -145,10 +146,10 @@ describe('DetalleFincaComponent', () => {
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
   });
 
-  it('marca con "Vos" al usuario actual y no muestra "Propietario"', async () => {
+  it('marca con "Tú" al usuario actual y no muestra "Propietario"', async () => {
     const pagina = await abrir('f-la-esperanza');
 
-    expect(textos(pagina, 'app-lista-duenos .etiqueta')).toEqual(['Vos']);
+    expect(textos(pagina, 'app-lista-duenos .etiqueta')).toEqual(['Tú']);
     expect(pagina.querySelector('app-lista-duenos')?.textContent).not.toContain('Propietario');
   });
 
@@ -340,20 +341,51 @@ describe('DetalleFincaComponent', () => {
     expect(pagina.querySelector('app-zona-peligro')).toBeNull();
   });
 
+  function botonAccion(pagina: HTMLElement, fila: number, texto: string): HTMLButtonElement {
+    const botones = [
+      ...pagina.querySelectorAll<HTMLButtonElement>(
+        `app-tabla-cosechas tbody tr:nth-child(${fila + 1}) .accion button`,
+      ),
+    ];
+    const boton = botones.find((b) => b.textContent?.trim() === texto);
+    expect(boton).withContext(texto).toBeTruthy();
+    return boton!;
+  }
+
   it('al publicar actualiza solo la fila de esa cosecha', async () => {
     const cambiar = spyOn(TestBed.inject(CosechaService), 'cambiarEstado').and.returnValue(
       of({ ...COSECHAS_ESPERANZA[0], estado: 'Publicada' }),
     );
     const pagina = await abrir('f-la-esperanza');
 
-    pagina.querySelector<HTMLButtonElement>('app-tabla-cosechas tbody tr .accion button')!.click();
+    botonAccion(pagina, 0, 'Publicar').click();
     harness.detectChanges();
 
     expect(cambiar).toHaveBeenCalledWith('c-le-caturra', 'PUBLICADA');
     const filas = [...pagina.querySelectorAll('app-tabla-cosechas tbody tr')];
     expect(filas[0].querySelector('.pill')?.textContent?.trim()).toBe('Publicada');
-    expect(filas[0].querySelector('.accion button')?.textContent?.trim()).toBe('Retirar');
+    expect(botonAccion(pagina, 0, 'Retirar')).toBeTruthy();
     expect(filas[1].querySelector('.pill')?.textContent?.trim()).toBe('Borrador');
+  });
+
+  it('al retirar pasa la cosecha a borrador', async () => {
+    const publicada = { ...COSECHAS_ESPERANZA[0], estado: 'Publicada' as const };
+    spyOn(TestBed.inject(CosechaService), 'deFinca').and.returnValue(
+      of([publicada, COSECHAS_ESPERANZA[1]]),
+    );
+    const cambiar = spyOn(TestBed.inject(CosechaService), 'cambiarEstado').and.returnValue(
+      of({ ...publicada, estado: 'Borrador' }),
+    );
+    const pagina = await abrir('f-la-esperanza');
+
+    botonAccion(pagina, 0, 'Retirar').click();
+    harness.detectChanges();
+    pagina.querySelector<HTMLButtonElement>('.modal__btn--peligro')!.click();
+    harness.detectChanges();
+
+    expect(cambiar).toHaveBeenCalledWith('c-le-caturra', 'BORRADOR');
+    expect(botonAccion(pagina, 0, 'Publicar')).toBeTruthy();
+    expect(pagina.querySelector('app-tabla-cosechas .pill')?.textContent?.trim()).toBe('Borrador');
   });
 
   it('muestra el error del backend cerca de la tabla', async () => {
@@ -365,16 +397,54 @@ describe('DetalleFincaComponent', () => {
     );
     const pagina = await abrir('f-la-esperanza');
 
-    pagina.querySelector<HTMLButtonElement>('app-tabla-cosechas tbody tr .accion button')!.click();
+    botonAccion(pagina, 0, 'Publicar').click();
     harness.detectChanges();
 
     expect(pagina.querySelector('.error-cosecha')?.textContent).toContain(
       'Solo se puede publicar una cosecha en borrador.',
     );
-    const boton = pagina.querySelector<HTMLButtonElement>(
-      'app-tabla-cosechas tbody tr .accion button',
-    )!;
-    expect(boton.disabled).toBeFalse();
+    expect(botonAccion(pagina, 0, 'Publicar').disabled).toBeFalse();
     expect(pagina.querySelector('app-tabla-cosechas .pill')?.textContent?.trim()).toBe('Borrador');
+  });
+
+  it('elimina la cosecha de la tabla al confirmar', async () => {
+    const eliminar = spyOn(TestBed.inject(CosechaService), 'eliminar').and.returnValue(
+      of(undefined),
+    );
+    const pagina = await abrir('f-la-esperanza');
+
+    botonAccion(pagina, 1, 'Eliminar').click();
+    harness.detectChanges();
+    expect(pagina.querySelector('app-modal-confirmacion')?.textContent).toContain(
+      '¿Eliminar cosecha Catuaí?',
+    );
+
+    pagina.querySelector<HTMLButtonElement>('.modal__btn--peligro')!.click();
+    harness.detectChanges();
+
+    expect(eliminar).toHaveBeenCalledWith('c-le-catuai');
+    expect(pagina.querySelectorAll('app-tabla-cosechas tbody tr').length).toBe(1);
+    expect(pagina.querySelector('app-tabla-cosechas tbody')?.textContent).not.toContain('Catuaí');
+  });
+
+  it('muestra el error si no se puede eliminar la cosecha', async () => {
+    spyOn(TestBed.inject(CosechaService), 'eliminar').and.returnValue(
+      throwError(() => ({
+        mensaje:
+          'No puedes eliminar esta cosecha porque ya tiene lotes comprados con código de trazabilidad.',
+        errores: {},
+      })),
+    );
+    const pagina = await abrir('f-la-esperanza');
+
+    botonAccion(pagina, 0, 'Eliminar').click();
+    harness.detectChanges();
+    pagina.querySelector<HTMLButtonElement>('.modal__btn--peligro')!.click();
+    harness.detectChanges();
+
+    expect(pagina.querySelector('.error-cosecha')?.textContent).toContain(
+      'ya tiene lotes comprados',
+    );
+    expect(pagina.querySelectorAll('app-tabla-cosechas tbody tr').length).toBe(2);
   });
 });

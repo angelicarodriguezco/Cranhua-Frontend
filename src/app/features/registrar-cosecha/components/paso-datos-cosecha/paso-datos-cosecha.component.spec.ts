@@ -115,7 +115,7 @@ describe('PasoDatosCosechaComponent', () => {
 
     form.markAllAsTouched();
     fixture.detectChanges();
-    expect(pagina.textContent).toContain('Indicá una altura mayor a 0 msnm.');
+    expect(pagina.textContent).toContain('Indica una altura mayor a 0 msnm.');
     expect(pagina.textContent).toContain('Entre 1 y 100');
 
     form.patchValue({ alturaMsnm: 1 });

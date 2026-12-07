@@ -102,7 +102,7 @@
             [attr.aria-invalid]="tuesteId.invalid && tuesteId.touched"
             aria-describedby="ayuda-tueste"
           >
-            <option [ngValue]="null" disabled>Elegí un tueste</option>
+            <option [ngValue]="null" disabled>Elige un tueste</option>
             @for (tueste of t.tuestes; track tueste.id) {
               <option [ngValue]="tueste.id">
                 {{ tueste.finca }} · {{ tueste.variedad }} ({{ tueste.nivel }})
@@ -110,13 +110,13 @@
             }
           </select>
           @if (tuesteId.touched && tuesteId.invalid) {
-            <p class="error" id="ayuda-tueste">Elegí el tueste que querés pedir.</p>
+            <p class="error" id="ayuda-tueste">Elige el tueste que quieres pedir.</p>
           } @else if (tuesteElegido()) {
             <p class="ayuda" id="ayuda-tueste">
               {{ kg(tuesteElegido()!.kgDisponibles) }} disponibles de este tueste.
             </p>
           } @else {
-            <p class="ayuda" id="ayuda-tueste">Podés elegirlo también desde la lista.</p>
+            <p class="ayuda" id="ayuda-tueste">Puedes elegirlo también desde la lista.</p>
           }
 
           <label for="cantidad">Cantidad (kg)</label>
@@ -134,7 +134,7 @@
               Solo hay {{ kg(tuesteElegido()?.kgDisponibles ?? 0) }} disponibles.
             </p>
           } @else if (cantidad.touched && cantidad.invalid) {
-            <p class="error" id="ayuda-cantidad">Ingresá una cantidad de al menos 1 kg.</p>
+            <p class="error" id="ayuda-cantidad">Ingresa una cantidad de al menos 1 kg.</p>
           } @else {
             <p class="ayuda" id="ayuda-cantidad">Mínimo 1 kg.</p>
           }
