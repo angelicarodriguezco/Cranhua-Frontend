@@ -706,12 +706,14 @@ function reservarNumeroCodigo(numero) {
  */
 function crearYActivarLoteConCodigoPreferido(cosechaId, cantidadKg, correoTostador) {
   login(correoTostador);
-  const lotesAntes = new Set(listarLotes().map((l) => l.id).filter(Boolean));
+  const lotesAntes = new Set(
+    listarLotes()
+      .map((l) => l.id)
+      .filter(Boolean),
+  );
   const sol = post(`${API}/api/solicitudes`, { cosechaId, cantidadKg });
   const solId = sol.json?.id;
-  note(
-    `solicitud código demo: ${sol.status} ${solId || JSON.stringify(sol.json).slice(0, 160)}`,
-  );
+  note(`solicitud código demo: ${sol.status} ${solId || JSON.stringify(sol.json).slice(0, 160)}`);
   if (!solId) return null;
 
   login('demo.cafe@cranhua.test');
@@ -832,8 +834,7 @@ for (const preferido of CODIGOS_DEMO) {
 
   const numero = numeroDeCodigo(preferido.codigo);
   const cosechaId =
-    out.ids.cosechasPublicadas[preferido.cosechaPublicadaIndex] ||
-    out.ids.cosechasPublicadas[0];
+    out.ids.cosechasPublicadas[preferido.cosechaPublicadaIndex] || out.ids.cosechasPublicadas[0];
   if (!numero || !cosechaId) {
     note(`código demo ${preferido.codigo}: omitido (sin número/cosecha)`);
     continue;
@@ -843,19 +844,13 @@ for (const preferido of CODIGOS_DEMO) {
     continue;
   }
 
-  const creado = crearYActivarLoteConCodigoPreferido(
-    cosechaId,
-    25,
-    'demo.tost@cranhua.test',
-  );
+  const creado = crearYActivarLoteConCodigoPreferido(cosechaId, 25, 'demo.tost@cranhua.test');
   if (!creado) {
     note(`código demo ${preferido.codigo}: no se pudo crear el lote`);
     continue;
   }
   if (creado !== preferido.codigo) {
-    note(
-      `código demo: se esperaba ${preferido.codigo} y salió ${creado} (${preferido.etiqueta})`,
-    );
+    note(`código demo: se esperaba ${preferido.codigo} y salió ${creado} (${preferido.etiqueta})`);
   } else {
     note(`código demo ${preferido.codigo}: creado (${preferido.etiqueta})`);
   }
@@ -1012,7 +1007,8 @@ if (cafeteria.status === 404 || !cafeteria.json?.id) {
 out.ids.cafeteria = cafeteria.json?.id;
 
 const codigoMirador = out.ids.codigosDemo[0] || out.ids.codigosLote[0] || null;
-const codigoGeisha = out.ids.codigosDemo[1] || out.ids.codigosLote[1] || out.ids.codigosLote[0] || null;
+const codigoGeisha =
+  out.ids.codigosDemo[1] || out.ids.codigosLote[1] || out.ids.codigosLote[0] || null;
 
 if (out.ids.cafeteria) {
   const menuExistente = get(`${API}/api/cafeterias/${out.ids.cafeteria}/menu`);
@@ -1148,11 +1144,11 @@ if (out.ids.codigosDemo?.length || out.ids.codigosLote?.length) {
   console.log('\n── Códigos para Explorar ────────────────────');
   for (const preferido of CODIGOS_DEMO) {
     const ok = out.ids.codigosDemo?.includes(preferido.codigo);
-    console.log(
-      `  ${preferido.codigo}  ${preferido.etiqueta}${ok ? '' : '  (faltante)'}`,
-    );
+    console.log(`  ${preferido.codigo}  ${preferido.etiqueta}${ok ? '' : '  (faltante)'}`);
   }
-  const extras = (out.ids.codigosLote || []).filter((c) => !CODIGOS_DEMO.some((d) => d.codigo === c));
+  const extras = (out.ids.codigosLote || []).filter(
+    (c) => !CODIGOS_DEMO.some((d) => d.codigo === c),
+  );
   for (const codigo of extras) {
     console.log(`  ${codigo}`);
   }
