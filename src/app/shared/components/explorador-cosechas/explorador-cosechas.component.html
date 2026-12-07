@@ -2,14 +2,6 @@
   <button type="button" class="chip" [attr.aria-pressed]="sinFiltros()" (click)="limpiarFiltros()">
     Todas
   </button>
-  <button
-    type="button"
-    class="chip"
-    [attr.aria-pressed]="filtros().soloDisponibles"
-    (click)="alternar('soloDisponibles')"
-  >
-    Disponible ahora
-  </button>
   <select
     class="chip chip-zona"
     aria-label="Zona"

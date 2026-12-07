@@ -1,6 +1,6 @@
 import {
   CosechaDisponibleApi,
-  IMAGEN_COSECHA_DISPONIBLE,
+  colorPortadaFinca,
 } from '../models/cosecha-disponible.model';
 import { DetalleCosechaDisponibleApi } from '../models/detalle-cosecha.model';
 import {
@@ -23,6 +23,8 @@ describe('cosecha-disponible.mapper', () => {
     notas: ['Panela', 'Jazmín'],
     precioKg: 5800,
   };
+
+  const colorFinca = colorPortadaFinca('f-1');
 
   it('arma ubicacion como canton, provincia', () => {
     expect(ubicacionCosechaDesdeApi('Tarrazú', 'San José')).toBe('Tarrazú, San José');
@@ -58,7 +60,7 @@ describe('cosecha-disponible.mapper', () => {
     });
   });
 
-  it('mapea CosechaDisponibleApi a CosechaDisponible (precioKg → precioDesdeKg, placeholder)', () => {
+  it('mapea CosechaDisponibleApi a CosechaDisponible (precioKg → precioDesdeKg, color por finca)', () => {
     expect(cosechaDisponibleDesdeApi(listaApi)).toEqual({
       id: 'c-1',
       finca: 'La Catalina',
@@ -69,8 +71,15 @@ describe('cosecha-disponible.mapper', () => {
       notas: ['Panela', 'Jazmín'],
       precioDesdeKg: 5800,
       disponibilidad: 'Disponible',
-      imagenUrl: IMAGEN_COSECHA_DISPONIBLE,
+      colorPortada: colorFinca,
     });
+  });
+
+  it('asigna el mismo color a cosechas de la misma finca y distinto a otra', () => {
+    const misma = cosechaDisponibleDesdeApi({ ...listaApi, id: 'c-2' });
+    const otra = cosechaDisponibleDesdeApi({ ...listaApi, id: 'c-3', fincaId: 'f-otra' });
+    expect(misma.colorPortada).toBe(colorFinca);
+    expect(otra.colorPortada).not.toBe(colorFinca);
   });
 
   it('mapea DetalleCosechaDisponibleApi (alturaMsnm → altitudMsnm, primer productor, descripción)', () => {
@@ -107,7 +116,7 @@ describe('cosecha-disponible.mapper', () => {
       notas: ['Panela', 'Jazmín'],
       precioDesdeKg: 5800,
       disponibilidad: 'Disponible',
-      imagenUrl: IMAGEN_COSECHA_DISPONIBLE,
+      colorPortada: colorFinca,
       altitudMsnm: 1650,
       kgDisponibles: 320,
       precioKg: 5800,

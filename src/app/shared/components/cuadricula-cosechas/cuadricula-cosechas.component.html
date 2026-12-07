@@ -1,13 +1,12 @@
 <ul class="cuadricula">
   @for (cosecha of cosechas(); track cosecha.id) {
     <li class="tarjeta">
-      <div class="tarjeta__media">
-        <img
-          class="tarjeta__imagen"
-          [src]="cosecha.imagenUrl"
-          [alt]="'Cosecha de ' + etiquetaFinca(cosecha.finca)"
-          loading="lazy"
-        />
+      <div
+        class="tarjeta__media"
+        [style.background-color]="cosecha.colorPortada"
+        role="img"
+        [attr.aria-label]="'Portada de ' + etiquetaFinca(cosecha.finca)"
+      >
         <span class="pill" [class.pill-proxima]="cosecha.disponibilidad === 'Próximamente'">
           {{ cosecha.disponibilidad }}
         </span>

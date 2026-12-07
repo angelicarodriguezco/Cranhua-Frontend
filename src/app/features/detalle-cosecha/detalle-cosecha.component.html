@@ -101,7 +101,12 @@
             <button type="submit" class="boton-principal" [disabled]="enviando()">
               {{ enviando() ? 'Enviando…' : 'Enviar solicitud de compra' }}
             </button>
-            <a class="boton-secundario" [href]="'mailto:' + c.productor.correo">
+            <a
+              class="boton-secundario"
+              [href]="correoGmail(c.productor.correo)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Contactar al productor
             </a>
           </form>

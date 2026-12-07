@@ -31,13 +31,6 @@
   background: var(--brand-bg-secondary, #e8dccb);
 }
 
-.tarjeta__imagen {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .pill {
   position: absolute;
   top: 0.65rem;

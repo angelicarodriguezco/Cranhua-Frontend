@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 import {
   CosechaDisponible,
   CosechaDisponibleApi,
-  IMAGEN_COSECHA_DISPONIBLE,
+  colorPortadaFinca,
   SIN_FILTROS,
 } from '../models/cosecha-disponible.model';
 import { COSECHAS_DISPONIBLES_FIXTURE } from '../testing/cosechas-disponibles.fixture';
@@ -136,6 +136,6 @@ function cosechaDisponibleEsperada() {
     notas: ['Panela', 'Jazmín'],
     precioDesdeKg: 5800,
     disponibilidad: 'Disponible' as const,
-    imagenUrl: IMAGEN_COSECHA_DISPONIBLE,
+    colorPortada: colorPortadaFinca('f-1'),
   };
 }
