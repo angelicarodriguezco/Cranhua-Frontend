@@ -8,7 +8,7 @@ import { of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { CAFETERIA_EJEMPLO } from '../../core/mocks/cafeteria.mock';
 import {
-  IMAGEN_TOSTADOR_DISPONIBLE,
+  colorPortadaTostador,
   TostadorExploracionApi,
 } from '../../core/models/tostador-disponible.model';
 import { CafeteriaService } from '../../core/services/cafeteria.service';
@@ -17,6 +17,11 @@ import { TOSTADORES_API } from '../../core/testing/pedidos-cafeteria.fixture';
 import { ExplorarTostadoresComponent } from './explorar-tostadores.component';
 
 const BASE = `${environment.apiUrl}/api/tostadores`;
+
+function rgbDesdeHex(hex: string): string {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
+}
 
 describe('ExplorarTostadoresComponent', () => {
   let fixture: ComponentFixture<ExplorarTostadoresComponent>;
@@ -66,15 +71,33 @@ describe('ExplorarTostadoresComponent', () => {
     expect(tarjetas[0].textContent).toContain('San José, San José');
     expect(tarjetas[0].textContent).toContain('Claro · Medio');
     expect(tarjetas[0].textContent).toContain('85 kg');
-    expect(tarjetas[0].querySelector('.tarjeta__imagen')?.getAttribute('src')).toBe(
-      IMAGEN_TOSTADOR_DISPONIBLE,
-    );
-    expect(tarjetas[1].querySelector('.tarjeta__imagen')?.getAttribute('src')).toBe(
-      '/images/landing-cerezas.jpg',
-    );
+    expect(
+      (tarjetas[0].querySelector('.tarjeta__media') as HTMLElement).style.backgroundColor,
+    ).toBe(rgbDesdeHex(colorPortadaTostador('t-volcan')));
+    expect(
+      (tarjetas[1].querySelector('.tarjeta__media') as HTMLElement).style.backgroundColor,
+    ).toBe(rgbDesdeHex(colorPortadaTostador('t-cerro')));
+    expect(tarjetas[0].querySelector('img')).toBeNull();
 
     const enlace = fixture.debugElement.query(By.css('.tarjeta a')).injector.get(RouterLink);
     expect(enlace.href).toBe('/cafeteria/tostadores/t-volcan');
+  });
+
+  it('filtra por nombre o ubicación desde la barra de búsqueda', () => {
+    responder();
+    const campo = pagina.querySelector<HTMLInputElement>('.busqueda__campo')!;
+    campo.value = 'cerro';
+    campo.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const tarjetas = pagina.querySelectorAll('.tarjeta');
+    expect(tarjetas).toHaveSize(1);
+    expect(tarjetas[0].textContent).toContain('Café del Cerro');
+
+    campo.value = 'xyz-no-existe';
+    campo.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(pagina.querySelector('.vacio')?.textContent).toContain('Ningún tostador coincide');
   });
 
   it('cada filtro vuelve a consultar al backend', () => {
@@ -84,14 +107,7 @@ describe('ExplorarTostadoresComponent', () => {
     fixture.detectChanges();
     const porEstilo = http.expectOne((r) => r.url === BASE);
     expect(porEstilo.request.params.get('estilo')).toBe('OSCURO');
-    porEstilo.flush([TOSTADORES_API[1]]);
-
-    chip('Con café disponible').click();
-    fixture.detectChanges();
-    const conCafe = http.expectOne((r) => r.url === BASE);
-    expect(conCafe.request.params.get('estilo')).toBe('OSCURO');
-    expect(conCafe.request.params.get('disponible')).toBe('true');
-    conCafe.flush([]);
+    porEstilo.flush([]);
     fixture.detectChanges();
 
     expect(pagina.querySelector('.vacio')?.textContent).toContain('Ningún tostador coincide');
@@ -121,9 +137,10 @@ describe('ExplorarTostadoresComponent', () => {
 
   it('sigue el tema del panel de cafetería', () => {
     responder();
-    expect(pagina.getAttribute('data-theme')).toBe('claro');
+    const vista = pagina.querySelector('.dashboard')!;
+    expect(vista.getAttribute('data-theme')).toBe('claro');
     TestBed.inject(TemaService).alternarTema();
     fixture.detectChanges();
-    expect(pagina.getAttribute('data-theme')).toBe('oscuro');
+    expect(vista.getAttribute('data-theme')).toBe('oscuro');
   });
 });

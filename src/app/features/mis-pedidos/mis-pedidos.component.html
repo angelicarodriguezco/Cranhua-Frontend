@@ -67,7 +67,7 @@
                   @if (pedido.estado === 'En camino') {
                     <button
                       type="button"
-                      class="btn btn--borde btn--chico"
+                      class="btn btn--exito btn--chico"
                       [disabled]="procesando() !== null"
                       [attr.aria-label]="'Marcar recibido el pedido de ' + pedido.tostador"
                       (click)="marcarRecibido(pedido)"
@@ -76,7 +76,7 @@
                     </button>
                     <button
                       type="button"
-                      class="btn btn--borde btn--chico"
+                      class="btn btn--peligro btn--chico"
                       [disabled]="procesando() !== null"
                       [attr.aria-label]="'Cancelar el pedido de ' + pedido.tostador"
                       (click)="cancelar(pedido)"

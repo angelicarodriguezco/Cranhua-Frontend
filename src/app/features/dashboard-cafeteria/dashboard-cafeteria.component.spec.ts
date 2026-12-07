@@ -10,7 +10,11 @@ import { CAFETERIA_EJEMPLO } from '../../core/mocks/cafeteria.mock';
 import { CafeteriaService } from '../../core/services/cafeteria.service';
 import { CLAVE_TEMA, TemaService } from '../../core/services/tema.service';
 import { DashboardCafeteriaComponent } from './dashboard-cafeteria.component';
-import { dashboardApi, pedidoApi } from '../../core/testing/pedidos-cafeteria.fixture';
+import {
+  dashboardApi,
+  pedidoApi,
+  TOSTADORES_API,
+} from '../../core/testing/pedidos-cafeteria.fixture';
 import { conSesionDeEjemplo } from '../../core/testing/sesion-de-ejemplo';
 
 describe('DashboardCafeteriaComponent', () => {
@@ -18,6 +22,7 @@ describe('DashboardCafeteriaComponent', () => {
   let pagina: HTMLElement;
   let http: HttpTestingController;
   const URL_DASHBOARD = `${environment.apiUrl}/api/cafeterias/${CAFETERIA_EJEMPLO.id}/dashboard`;
+  const URL_TOSTADORES = `${environment.apiUrl}/api/tostadores`;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -31,6 +36,8 @@ describe('DashboardCafeteriaComponent', () => {
     fixture = TestBed.createComponent(DashboardCafeteriaComponent);
     pagina = fixture.nativeElement;
     http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http.expectOne((r) => r.url === URL_TOSTADORES).flush(TOSTADORES_API);
     fixture.detectChanges();
   });
 
@@ -59,10 +66,11 @@ describe('DashboardCafeteriaComponent', () => {
       .map((el) => el.injector.get(RouterLink).href ?? '');
   }
 
-  it('muestra un estado de carga mientras consulta', () => {
-    expect(pagina.querySelector('[role="status"]')?.textContent).toContain('Cargando');
+  it('muestra un estado de carga mientras consulta el resumen', () => {
+    expect(pagina.querySelector('.pedidos [role="status"]')?.textContent).toContain('Cargando');
+    expect(pagina.querySelectorAll('.indicadores strong')[0].textContent?.trim()).toBe('—');
     responder();
-    expect(pagina.querySelector('[role="status"]')).toBeNull();
+    expect(pagina.querySelector('.pedidos [role="status"]')).toBeNull();
   });
 
   it('muestra el título del dashboard', () => {
@@ -87,27 +95,41 @@ describe('DashboardCafeteriaComponent', () => {
     expect(indicadores!.textContent).toContain('Tostadores activos');
   });
 
-  it('muestra la tabla de pedidos con al menos 4 filas y ambos estados', () => {
+  it('reutiliza el explorador de tostadores con sus filtros', () => {
     responder();
-    const seccion = pagina.querySelector('.pedidos');
-    expect(seccion).toBeTruthy();
-    expect(seccion!.textContent).toContain('Pedidos recientes a tostadores');
+    expect(pagina.querySelector('.tostadores app-explorador-tostadores')).not.toBeNull();
+    expect(pagina.querySelectorAll('.tostadores .tarjeta')).toHaveSize(2);
+    expect(pagina.querySelector('.tostadores')?.textContent).toContain('Tostaduría Volcán');
+    expect(rutasDe('.tostadores .seccion-cabecera a')).toEqual(['/cafeteria/tostadores']);
+  });
 
-    const filas = seccion!.querySelectorAll('tbody tr');
+  it('muestra la tabla de pedidos antes de la cuadrícula', () => {
+    responder();
+    const tostadores = pagina.querySelector('.tostadores');
+    const pedidos = pagina.querySelector('.pedidos');
+    expect(tostadores).toBeTruthy();
+    expect(pedidos).toBeTruthy();
+    expect(
+      pedidos!.compareDocumentPosition(tostadores!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    expect(pedidos!.textContent).toContain('Pedidos recientes a tostadores');
+
+    const filas = pedidos!.querySelectorAll('tbody tr');
     expect(filas.length).toBeGreaterThanOrEqual(4);
 
-    expect(seccion!.textContent).toContain('Tostaduría Volcán');
-    expect(seccion!.textContent).toContain('Café del Cerro');
-    expect(seccion!.textContent).toContain('Grano y Fuego');
-    expect(seccion!.textContent).toContain('20 kg');
-    expect(seccion!.textContent).toContain('15 kg');
-    expect(seccion!.textContent).toContain('10 kg');
-    expect(seccion!.textContent).toContain('8 kg');
-    expect(seccion!.textContent).toContain('Entregado');
-    expect(seccion!.textContent).toContain('En camino');
+    expect(pedidos!.textContent).toContain('Tostaduría Volcán');
+    expect(pedidos!.textContent).toContain('Café del Cerro');
+    expect(pedidos!.textContent).toContain('Grano y Fuego');
+    expect(pedidos!.textContent).toContain('20 kg');
+    expect(pedidos!.textContent).toContain('15 kg');
+    expect(pedidos!.textContent).toContain('10 kg');
+    expect(pedidos!.textContent).toContain('8 kg');
+    expect(pedidos!.textContent).toContain('Entregado');
+    expect(pedidos!.textContent).toContain('En camino');
 
-    expect(seccion!.querySelector('.pill-entregado')).toBeTruthy();
-    expect(seccion!.querySelector('.pill-en-camino')).toBeTruthy();
+    expect(pedidos!.querySelector('.pill-entregado')).toBeTruthy();
+    expect(pedidos!.querySelector('.pill-en-camino')).toBeTruthy();
   });
 
   it('los indicadores y los pedidos recientes abren su sección', () => {

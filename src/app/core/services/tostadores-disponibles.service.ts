@@ -17,9 +17,6 @@ function paramsDesdeFiltros(filtros: FiltrosTostadores): HttpParams {
   if (filtros.estilo) {
     params = params.set('estilo', nivelTuesteHaciaApi(filtros.estilo));
   }
-  if (filtros.soloConCafe) {
-    params = params.set('disponible', 'true');
-  }
   return params;
 }
 

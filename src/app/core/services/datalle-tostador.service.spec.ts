@@ -4,7 +4,10 @@ import { TestBed } from '@angular/core/testing';
 
 import { environment } from '../../../environments/environment';
 import { DetalleTostador } from '../models/detalle-tostador.model';
-import { IMAGEN_TOSTADOR_DISPONIBLE } from '../models/tostador-disponible.model';
+import {
+  colorPortadaTostador,
+  IMAGEN_TOSTADOR_DISPONIBLE,
+} from '../models/tostador-disponible.model';
 import { detalleTostadorApi } from '../testing/pedidos-cafeteria.fixture';
 import { DetalleTostadorService } from './detalle-tostador.service';
 
@@ -45,6 +48,7 @@ describe('DetalleTostadorService', () => {
     });
     expect(detalle?.kgDisponibles).toBe(97.5);
     expect(detalle?.imagenUrl).toBe(IMAGEN_TOSTADOR_DISPONIBLE);
+    expect(detalle?.colorPortada).toBe(colorPortadaTostador('t-volcan'));
   });
 
   it('devuelve undefined si el tostador no existe', () => {

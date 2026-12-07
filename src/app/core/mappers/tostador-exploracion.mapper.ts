@@ -1,5 +1,6 @@
 import { DetalleTostador, DetalleTostadorApi } from '../models/detalle-tostador.model';
 import {
+  colorPortadaTostador,
   IMAGEN_TOSTADOR_DISPONIBLE,
   TostadorDisponible,
   TostadorExploracionApi,
@@ -22,6 +23,7 @@ export function tostadorDisponibleDesdeApi(api: TostadorExploracionApi): Tostado
     estilos: api.estilos.map(nivelTuesteDesdeApi),
     kgDisponibles: Number(api.kgDisponibles),
     imagenUrl: imagenTostador(api.portadaUrl),
+    colorPortada: colorPortadaTostador(api.id),
   };
 }
 
@@ -40,6 +42,7 @@ export function detalleTostadorDesdeApi(api: DetalleTostadorApi): DetalleTostado
     estilos: api.estilos.map(nivelTuesteDesdeApi),
     kgDisponibles: tuestes.reduce((total, t) => total + t.kgDisponibles, 0),
     imagenUrl: imagenTostador(api.portadaUrl),
+    colorPortada: colorPortadaTostador(api.id),
     descripcion: api.descripcion ?? '',
     contacto: { nombre: api.nombreContacto, telefono: api.telefono, correo: api.correo },
     tuestes,

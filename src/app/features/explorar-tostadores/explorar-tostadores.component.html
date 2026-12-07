@@ -1,85 +1,14 @@
-<app-menu-lateral />
+<div class="dashboard" [attr.data-theme]="tema()">
+  <app-menu-lateral />
 
-<main class="contenido">
-  <header class="encabezado">
-    <div>
+  <main class="contenido">
+    <header class="cabecera">
       <h1>Explorar tostadores</h1>
       <p>Tostadores con café disponible para pedir a tu cafetería.</p>
-    </div>
-  </header>
+    </header>
 
-  <section class="vidrio seccion" aria-label="Tostadores disponibles">
-    <div class="filtros" role="group" aria-label="Filtros rápidos">
-      <button
-        type="button"
-        class="chip"
-        [attr.aria-pressed]="sinFiltros()"
-        (click)="limpiarFiltros()"
-      >
-        Todos
-      </button>
-      @for (estilo of estilos; track estilo) {
-        <button
-          type="button"
-          class="chip"
-          [attr.aria-pressed]="filtros().estilo === estilo"
-          (click)="elegirEstilo(estilo)"
-        >
-          {{ estilo }}
-        </button>
-      }
-      <button
-        type="button"
-        class="chip"
-        [attr.aria-pressed]="filtros().soloConCafe"
-        (click)="alternarSoloConCafe()"
-      >
-        Con café disponible
-      </button>
-    </div>
-
-    @if (cargando()) {
-      <p class="estado" role="status">Cargando tostadores…</p>
-    } @else if (error()) {
-      <div class="estado" role="alert">
-        <p>{{ error() }}</p>
-        <button type="button" class="chip" (click)="reintentar()">Reintentar</button>
-      </div>
-    } @else {
-      <ul class="cuadricula">
-        @for (tostador of tostadores(); track tostador.id) {
-          <li class="tarjeta">
-            <div class="tarjeta__media">
-              <img
-                class="tarjeta__imagen"
-                [src]="tostador.imagenUrl"
-                [alt]="'Portada de ' + tostador.nombre"
-                loading="lazy"
-              />
-            </div>
-            <div class="tarjeta__cuerpo">
-              <h3>{{ tostador.nombre }}</h3>
-              <p class="ubicacion">{{ tostador.ubicacion }}</p>
-              <p class="estilos">{{ tostador.estilos.join(' · ') }}</p>
-              <div class="tarjeta-pie">
-                <p class="kg">
-                  <strong>{{ kg(tostador.kgDisponibles) }}</strong>
-                  <span>disponibles</span>
-                </p>
-                <a [routerLink]="['/cafeteria/tostadores', tostador.id]">Ver tostador</a>
-              </div>
-            </div>
-          </li>
-        } @empty {
-          <li class="vacio">
-            @if (sinFiltros()) {
-              Todavía no hay tostadores registrados.
-            } @else {
-              Ningún tostador coincide con los filtros.
-            }
-          </li>
-        }
-      </ul>
-    }
-  </section>
-</main>
+    <section class="tostadores glass" aria-label="Tostadores disponibles">
+      <app-explorador-tostadores />
+    </section>
+  </main>
+</div>
