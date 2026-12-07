@@ -77,7 +77,6 @@ interface ResumenPanel {
   lotes: CosechaActivaPublica[];
   accionMapa: AccionMapaPanel | null;
   menu: MenuPublico | null;
-  portadaUrl: string | null;
 }
 
 type EstadoPanel =
@@ -110,7 +109,6 @@ function resumenFinca(perfil: PerfilFincaPublico): ResumenPanel {
     lotes: perfil.cosechasActivas,
     accionMapa: null,
     menu: null,
-    portadaUrl: null,
   };
 }
 
@@ -136,7 +134,6 @@ function resumenTostador(perfil: PerfilTostador): ResumenPanel {
         }
       : null,
     menu: null,
-    portadaUrl: perfil.portadaUrl,
   };
 }
 
@@ -157,7 +154,6 @@ function resumenCafeteria(perfil: PerfilCafeteria, menu: MenuPublico | null): Re
     lotes: [],
     accionMapa: null,
     menu,
-    portadaUrl: perfil.portadaUrl ?? null,
   };
 }
 

@@ -88,9 +88,7 @@
     >
       <div
         class="panel-negocio__portada"
-        [class.panel-negocio__portada--placeholder]="!r?.portadaUrl"
-        [style.background-image]="r?.portadaUrl ? 'url(' + r?.portadaUrl + ')' : null"
-        [style.--portada-color]="colorTipo(seleccionado.tipo)"
+        [style.background-color]="colorTipo(seleccionado.tipo)"
         [attr.role]="r ? 'img' : null"
         [attr.aria-label]="r ? 'Portada de ' + r.nombre : null"
       >
