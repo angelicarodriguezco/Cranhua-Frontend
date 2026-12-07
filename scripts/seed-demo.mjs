@@ -21,6 +21,10 @@
  * (fincas/negocios/cafetería/cosechas/flujo de compra).
  * Reutiliza cosechas/lotes con código y retira duplicados publicados
  * de corridas anteriores para no inflar "disponibles".
+ *
+ * Códigos fijos para Explorar (se crean si faltan):
+ *   CRH-2026-0017 → Finca El Mirador
+ *   CRH-2026-0018 → Finca La Esperanza
  */
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -207,6 +211,20 @@ const CUENTAS = [
     nombreCompleto: 'Luis Multi Demo',
     telefono: '88884444',
     roles: ['CAFETALERO', 'TOSTADOR', 'CAFETERIA'],
+  },
+];
+
+/** Códigos que la demo de Explorar debe poder buscar siempre. */
+const CODIGOS_DEMO = [
+  {
+    codigo: 'CRH-2026-0017',
+    etiqueta: 'El Mirador',
+    cosechaPublicadaIndex: 0, // Caturra / Mirador
+  },
+  {
+    codigo: 'CRH-2026-0018',
+    etiqueta: 'La Esperanza',
+    cosechaPublicadaIndex: 2, // Catuaí / Esperanza
   },
 ];
 
@@ -640,6 +658,81 @@ function codigoDeLote(lote, respuestaCodigo) {
   );
 }
 
+function existeCodigoPublico(codigo) {
+  const r = curl([
+    '-s',
+    '-w',
+    '\nHTTP:%{http_code}',
+    `${API}/api/publico/trazabilidad/${encodeURIComponent(codigo)}`,
+  ]);
+  return r.status === 200;
+}
+
+function numeroDeCodigo(codigo) {
+  const m = /^CRH-\d{4}-(\d+)$/.exec(codigo);
+  return m ? Number(m[1]) : null;
+}
+
+/** Fija la secuencia para que el próximo lote reciba exactamente `numero`. */
+function reservarNumeroCodigo(numero) {
+  try {
+    execFileSync(
+      'docker',
+      [
+        'exec',
+        'cranhua-db',
+        'psql',
+        '-U',
+        'cranhua',
+        '-d',
+        'cranhua',
+        '-v',
+        'ON_ERROR_STOP=1',
+        '-tAc',
+        `SELECT setval('lote_codigo_seq', ${numero - 1}, true);`,
+      ],
+      { encoding: 'utf8' },
+    );
+    return true;
+  } catch (e) {
+    note(`secuencia lote ${numero}: no se pudo fijar (${String(e.message || e).slice(0, 120)})`);
+    return false;
+  }
+}
+
+/**
+ * Compra + aprueba + activa un lote cuyo código debe ser el preferido.
+ * Requiere haber llamado a reservarNumeroCodigo antes.
+ */
+function crearYActivarLoteConCodigoPreferido(cosechaId, cantidadKg, correoTostador) {
+  login(correoTostador);
+  const lotesAntes = new Set(
+    listarLotes()
+      .map((l) => l.id)
+      .filter(Boolean),
+  );
+  const sol = post(`${API}/api/solicitudes`, { cosechaId, cantidadKg });
+  const solId = sol.json?.id;
+  note(`solicitud código demo: ${sol.status} ${solId || JSON.stringify(sol.json).slice(0, 160)}`);
+  if (!solId) return null;
+
+  login('demo.cafe@cranhua.test');
+  const apr = patch(`${API}/api/solicitudes/${solId}`, { estado: 'APROBADA' });
+  let loteId = apr.json?.loteId || apr.json?.lote?.id;
+  note(`aprobar código demo ${solId}: ${apr.status} lote=${loteId || '—'}`);
+
+  login(correoTostador);
+  if (!loteId) {
+    const lista = listarLotes();
+    loteId = lista.find((l) => l.id && !lotesAntes.has(l.id))?.id || lista[0]?.id;
+  }
+  if (!loteId) return null;
+
+  const codigo = post(`${API}/api/lotes/${loteId}/codigo`, {});
+  const lote = listarLotes().find((l) => l.id === loteId);
+  return codigoDeLote(lote, codigo);
+}
+
 const lotesExistentes = listarLotes();
 const conCodigoMirador = lotesExistentes.find(
   (l) => (l.codigo || l.codigoTrazabilidad) && l.finca === 'Finca El Mirador',
@@ -729,6 +822,42 @@ if (conCodigoMirador && conCodigoEsperanza) {
     if (tuesteId) out.ids.tuestes.push(tuesteId);
   }
 }
+
+// Códigos fijos para Explorar (Mirador + Esperanza)
+out.ids.codigosDemo = [];
+for (const preferido of CODIGOS_DEMO) {
+  if (existeCodigoPublico(preferido.codigo)) {
+    note(`código demo ${preferido.codigo}: ya existe (${preferido.etiqueta})`);
+    out.ids.codigosDemo.push(preferido.codigo);
+    continue;
+  }
+
+  const numero = numeroDeCodigo(preferido.codigo);
+  const cosechaId =
+    out.ids.cosechasPublicadas[preferido.cosechaPublicadaIndex] || out.ids.cosechasPublicadas[0];
+  if (!numero || !cosechaId) {
+    note(`código demo ${preferido.codigo}: omitido (sin número/cosecha)`);
+    continue;
+  }
+  if (!reservarNumeroCodigo(numero)) {
+    note(`código demo ${preferido.codigo}: omitido (no se pudo reservar secuencia)`);
+    continue;
+  }
+
+  const creado = crearYActivarLoteConCodigoPreferido(cosechaId, 25, 'demo.tost@cranhua.test');
+  if (!creado) {
+    note(`código demo ${preferido.codigo}: no se pudo crear el lote`);
+    continue;
+  }
+  if (creado !== preferido.codigo) {
+    note(`código demo: se esperaba ${preferido.codigo} y salió ${creado} (${preferido.etiqueta})`);
+  } else {
+    note(`código demo ${preferido.codigo}: creado (${preferido.etiqueta})`);
+  }
+  out.ids.codigosDemo.push(creado);
+}
+
+out.ids.codigosLote = [...new Set([...out.ids.codigosDemo, ...out.ids.codigosLote])];
 
 // Solicitud pendiente (Geisha / Mirador) solo si no hay una pendiente ya
 login('demo.tost@cranhua.test');
@@ -877,8 +1006,9 @@ if (cafeteria.status === 404 || !cafeteria.json?.id) {
 }
 out.ids.cafeteria = cafeteria.json?.id;
 
-const codigoMirador = out.ids.codigosLote[0] || null;
-const codigoGeisha = out.ids.codigosLote[1] || out.ids.codigosLote[0] || null;
+const codigoMirador = out.ids.codigosDemo[0] || out.ids.codigosLote[0] || null;
+const codigoGeisha =
+  out.ids.codigosDemo[1] || out.ids.codigosLote[1] || out.ids.codigosLote[0] || null;
 
 if (out.ids.cafeteria) {
   const menuExistente = get(`${API}/api/cafeterias/${out.ids.cafeteria}/menu`);
@@ -1010,11 +1140,17 @@ console.log(`  Tostador 2:     demo.tost2@cranhua.test  / ${PASSWORD}  (Grano y 
 console.log(`  Tostador 3:     demo.tost3@cranhua.test  / ${PASSWORD}  (Café del Cerro)`);
 console.log(`  Cafetería:      demo.shop@cranhua.test   / ${PASSWORD}`);
 console.log(`  Multirol:       demo.multi@cranhua.test  / ${PASSWORD}`);
-if (out.ids.codigosLote?.length) {
+if (out.ids.codigosDemo?.length || out.ids.codigosLote?.length) {
   console.log('\n── Códigos para Explorar ────────────────────');
-  for (const codigo of out.ids.codigosLote) {
+  for (const preferido of CODIGOS_DEMO) {
+    const ok = out.ids.codigosDemo?.includes(preferido.codigo);
+    console.log(`  ${preferido.codigo}  ${preferido.etiqueta}${ok ? '' : '  (faltante)'}`);
+  }
+  const extras = (out.ids.codigosLote || []).filter(
+    (c) => !CODIGOS_DEMO.some((d) => d.codigo === c),
+  );
+  for (const codigo of extras) {
     console.log(`  ${codigo}`);
   }
-  console.log('  (los 2 primeros del tostador principal: Mirador + La Esperanza)');
 }
 console.log(`\nResumen guardado en ${dest}\n`);
