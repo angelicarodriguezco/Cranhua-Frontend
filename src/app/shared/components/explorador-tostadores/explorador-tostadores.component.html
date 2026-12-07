@@ -1,0 +1,50 @@
+<label class="busqueda">
+  <span class="visually-hidden">Buscar tostadores</span>
+  <input
+    class="busqueda__campo"
+    type="search"
+    placeholder="Buscar por nombre o ubicación…"
+    [value]="busqueda()"
+    (input)="actualizarBusqueda($event)"
+  />
+</label>
+
+<div class="filtros" role="group" aria-label="Filtros rápidos">
+  <button
+    type="button"
+    class="chip"
+    [attr.aria-pressed]="sinFiltros()"
+    (click)="limpiarFiltros()"
+  >
+    Todos
+  </button>
+  @for (estilo of estilos; track estilo) {
+    <button
+      type="button"
+      class="chip"
+      [attr.aria-pressed]="filtros().estilo === estilo"
+      (click)="elegirEstilo(estilo)"
+    >
+      {{ estilo }}
+    </button>
+  }
+</div>
+
+@if (cargando()) {
+  <p class="estado" role="status">Cargando tostadores…</p>
+} @else if (error()) {
+  <div class="estado" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" class="chip" (click)="reintentar()">Reintentar</button>
+  </div>
+} @else if (tostadoresVisibles().length === 0) {
+  <p class="estado vacio">
+    {{
+      sinRefinar()
+        ? 'Todavía no hay tostadores registrados.'
+        : 'Ningún tostador coincide con los filtros.'
+    }}
+  </p>
+} @else {
+  <app-cuadricula-tostadores [tostadores]="tostadoresVisibles()" />
+}

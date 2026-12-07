@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { environment } from '../../../environments/environment';
 import {
+  colorPortadaTostador,
   IMAGEN_TOSTADOR_DISPONIBLE,
   SIN_FILTROS,
   TostadorDisponible,
@@ -44,17 +45,20 @@ describe('TostadoresDisponiblesService', () => {
       estilos: ['Claro', 'Medio'],
       kgDisponibles: 85,
       imagenUrl: IMAGEN_TOSTADOR_DISPONIBLE,
+      colorPortada: colorPortadaTostador('t-volcan'),
     });
     expect(lista[1].estilos).toEqual(['Oscuro']);
     expect(lista[1].imagenUrl).toBe('/images/landing-cerezas.jpg');
+    expect(lista[1].colorPortada).toBe(colorPortadaTostador('t-cerro'));
+    expect(lista[1].colorPortada).not.toBe(lista[0].colorPortada);
   });
 
-  it('manda el estilo en el formato del backend y "disponible" cuando se pide café', () => {
-    servicio.listar({ ...SIN_FILTROS, estilo: 'Oscuro', soloConCafe: true }).subscribe();
+  it('manda el estilo en el formato del backend', () => {
+    servicio.listar({ ...SIN_FILTROS, estilo: 'Oscuro' }).subscribe();
 
     const req = http.expectOne((r) => r.url === BASE);
     expect(req.request.params.get('estilo')).toBe('OSCURO');
-    expect(req.request.params.get('disponible')).toBe('true');
+    expect(req.request.params.keys()).toEqual(['estilo']);
     req.flush([]);
   });
 });

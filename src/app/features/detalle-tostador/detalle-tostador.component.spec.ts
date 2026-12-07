@@ -13,7 +13,6 @@ import { of } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { CAFETERIA_EJEMPLO } from '../../core/mocks/cafeteria.mock';
-import { IMAGEN_TOSTADOR_DISPONIBLE } from '../../core/models/tostador-disponible.model';
 import { CafeteriaService } from '../../core/services/cafeteria.service';
 import { CLAVE_TEMA, TemaService } from '../../core/services/tema.service';
 import { detalleTostadorApi, pedidoApi } from '../../core/testing/pedidos-cafeteria.fixture';
@@ -95,11 +94,10 @@ describe('DetalleTostadorComponent', () => {
     const texto = elemento.textContent ?? '';
     expect(elemento.querySelector('h1')?.textContent?.trim()).toBe('Tostaduría Volcán');
     expect(texto).toContain('San José, San José');
-    expect(texto).toContain('Laura Mora');
-    expect(texto).toContain('laura@tostaduriavolcan.cr');
-    expect(elemento.querySelector('.cabecera__portada img')?.getAttribute('src')).toBe(
-      IMAGEN_TOSTADOR_DISPONIBLE,
-    );
+    expect(elemento.querySelector('.tostador strong')?.textContent?.trim()).toBe('Laura Mora');
+    expect(elemento.querySelector('.tostador .avatar')?.textContent?.trim()).toBe('LM');
+    expect(texto).toContain('97,5 kg');
+    expect(texto).toContain('Tuestes');
     expect([...elemento.querySelectorAll('.estilos li')].map((li) => li.textContent)).toEqual([
       'Claro',
       'Medio',
@@ -176,31 +174,39 @@ describe('DetalleTostadorComponent', () => {
       );
     fixture.detectChanges();
 
-    expect(elemento.querySelector('.pedido [role="alert"]')?.textContent).toContain(
+    expect(elemento.querySelector('.solicitud [role="alert"]')?.textContent).toContain(
       'No hay suficiente café disponible: pides 50 kg y quedan 40 kg.',
     );
     expect(navegar).not.toHaveBeenCalled();
 
     escribirCantidad('40');
-    expect(elemento.querySelector('.pedido [role="alert"]')).toBeNull();
+    expect(elemento.querySelector('.solicitud [role="alert"]')).toBeNull();
   });
 
   it('"Volver" regresa a Explorar tostadores', () => {
     crearConDetalle();
-    expect(rutasDe('.volver, .boton-secundario')).toEqual([
-      '/cafeteria/tostadores',
-      '/cafeteria/tostadores',
-    ]);
-    expect(elemento.querySelector('.boton-secundario')?.textContent?.trim()).toBe('Volver');
+    expect(elemento.querySelector('.volver')?.textContent?.trim()).toBe('← Volver');
+    expect(rutasDe('.volver')).toEqual(['/cafeteria/tostadores']);
   });
 
-  it('arranca en tema claro y alterna a oscuro en el host', () => {
+  it('Contactar al tostador abre Gmail con el correo de contacto', () => {
     crearConDetalle();
-    expect(elemento.getAttribute('data-theme')).toBe('claro');
+    const enlace = elemento.querySelector<HTMLAnchorElement>('.boton-secundario');
+    expect(enlace?.textContent?.trim()).toBe('Contactar al tostador');
+    expect(enlace?.getAttribute('href')).toBe(
+      'https://mail.google.com/mail/?view=cm&fs=1&to=laura%40tostaduriavolcan.cr',
+    );
+    expect(enlace?.getAttribute('target')).toBe('_blank');
+  });
+
+  it('arranca en tema claro y alterna a oscuro', () => {
+    crearConDetalle();
+    const vista = elemento.querySelector('.dashboard')!;
+    expect(vista.getAttribute('data-theme')).toBe('claro');
 
     TestBed.inject(TemaService).alternarTema();
     fixture.detectChanges();
-    expect(elemento.getAttribute('data-theme')).toBe('oscuro');
+    expect(vista.getAttribute('data-theme')).toBe('oscuro');
   });
 
   it('avisa si el tostador no tiene café disponible', () => {

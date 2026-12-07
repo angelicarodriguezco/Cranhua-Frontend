@@ -24,12 +24,12 @@ import { MenuLateralComponent } from '../../shared/components/menu-lateral/menu-
 
 export const RUTA_MIS_PEDIDOS = '/cafeteria/pedidos';
 
+// Mismo shell y tema que el detalle de cosecha del tostador
 @Component({
   selector: 'app-detalle-tostador',
   imports: [MenuLateralComponent, ReactiveFormsModule, RouterLink],
   templateUrl: './detalle-tostador.component.html',
   styleUrl: './detalle-tostador.component.css',
-  host: { '[attr.data-theme]': 'tema()' },
 })
 export class DetalleTostadorComponent {
   private readonly servicio = inject(DetalleTostadorService);
@@ -62,14 +62,22 @@ export class DetalleTostadorComponent {
 
   protected readonly tuesteElegido = computed(() => this.buscarTueste(this.tuesteIdValor()));
 
-  protected readonly iniciales = computed(() =>
-    (this.tostador()?.nombre ?? '')
-      .split(' ')
-      .slice(0, 2)
-      .map((palabra) => palabra[0])
-      .join('')
-      .toUpperCase(),
-  );
+  /** Misma tarjeta de persona que el productor en detalle de cosecha. */
+  protected readonly contacto = computed(() => {
+    const nombre = this.tostador()?.contacto.nombre?.trim();
+    if (!nombre) {
+      return undefined;
+    }
+    const partes = nombre.split(/\s+/).filter(Boolean);
+    return {
+      nombreCorto: partes.slice(0, 2).join(' '),
+      iniciales: partes
+        .slice(0, 2)
+        .map((p) => p[0])
+        .join('')
+        .toUpperCase(),
+    };
+  });
 
   constructor() {
     this.ruta.paramMap
@@ -139,6 +147,10 @@ export class DetalleTostadorComponent {
         return of(undefined);
       }),
     );
+  }
+
+  protected correoGmail(correo: string): string {
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(correo)}`;
   }
 
   private buscarTueste(id: string | null): TuesteDisponible | undefined {

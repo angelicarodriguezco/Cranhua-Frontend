@@ -8,6 +8,7 @@ import {
 import { DashboardCafeteriaService } from '../../core/services/dashboard-cafeteria.service';
 import { parsearErrorAuth } from '../../core/utils/auth-error';
 import { formatearFecha, formatearKg } from '../../shared/utils/formato';
+import { ExploradorTostadoresComponent } from '../../shared/components/explorador-tostadores/explorador-tostadores.component';
 import { MenuLateralComponent } from '../../shared/components/menu-lateral/menu-lateral.component';
 
 const INDICADORES_VACIOS: IndicadoresCafeteria = {
@@ -18,7 +19,7 @@ const INDICADORES_VACIOS: IndicadoresCafeteria = {
 
 @Component({
   selector: 'app-dashboard-cafeteria',
-  imports: [MenuLateralComponent, RouterLink],
+  imports: [ExploradorTostadoresComponent, MenuLateralComponent, RouterLink],
   templateUrl: './dashboard-cafeteria.component.html',
   styleUrl: './dashboard-cafeteria.component.css',
 })
