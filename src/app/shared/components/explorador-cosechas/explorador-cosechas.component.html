@@ -1,3 +1,14 @@
+<label class="busqueda">
+  <span class="visually-hidden">Buscar cosechas</span>
+  <input
+    class="busqueda__campo"
+    type="search"
+    placeholder="Buscar por finca, variedad o ubicación…"
+    [value]="busqueda()"
+    (input)="actualizarBusqueda($event)"
+  />
+</label>
+
 <div class="filtros" role="group" aria-label="Filtros rápidos">
   <button type="button" class="chip" [attr.aria-pressed]="sinFiltros()" (click)="limpiarFiltros()">
     Todas
@@ -64,7 +75,7 @@
 } @else if (cosechasFiltradas().length === 0) {
   <p class="estado vacio">
     {{
-      sinFiltros()
+      sinRefinar()
         ? 'No hay cosechas disponibles por ahora.'
         : 'Ninguna cosecha coincide con los filtros.'
     }}

@@ -125,6 +125,25 @@ describe('ExploradorCosechasComponent', () => {
     expect(fincasVisibles()).toEqual(['Finca Monte Alto', 'Finca Cerro Verde']);
   });
 
+  it('filtra por finca, variedad o ubicación desde la barra de búsqueda', () => {
+    const campo = pagina.querySelector<HTMLInputElement>('.busqueda__campo')!;
+    campo.value = 'geisha';
+    campo.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(fincasVisibles()).toEqual(['Finca Monte Alto']);
+
+    campo.value = 'turrialba';
+    campo.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(fincasVisibles()).toEqual(['Finca Los Robles']);
+
+    campo.value = 'xyz-no-existe';
+    campo.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(fincasVisibles()).toEqual([]);
+    expect(pagina.textContent).toContain('Ninguna cosecha coincide con los filtros.');
+  });
+
   it('avisa si ninguna cosecha cumple los filtros', () => {
     elegirSelect('Zona', 'Orosi');
     responderLista(
