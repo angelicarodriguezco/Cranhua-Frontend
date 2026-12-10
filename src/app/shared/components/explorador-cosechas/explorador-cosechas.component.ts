@@ -27,6 +27,7 @@ export class ExploradorCosechasComponent {
   private readonly servicio = inject(CosechasDisponiblesService);
 
   protected readonly filtros = signal<FiltrosCosechas>(SIN_FILTROS);
+  protected readonly busqueda = signal('');
   protected readonly cosechas = signal<CosechaDisponible[]>([]);
   protected readonly cargando = signal(true);
   protected readonly error = signal<string | null>(null);
@@ -49,6 +50,8 @@ export class ExploradorCosechasComponent {
     );
   });
 
+  protected readonly sinRefinar = computed(() => this.sinFiltros() && !this.busqueda().trim());
+
   private readonly claveFiltrosServidor = computed(() => {
     const f = this.filtros();
     return `${f.zona ?? ''}|${f.soloFlorales}|${f.soloHoney}`;
@@ -58,9 +61,20 @@ export class ExploradorCosechasComponent {
     [...new Set(this.cosechas().map((c) => c.variedad))].sort((a, b) => a.localeCompare(b, 'es')),
   );
 
-  protected readonly cosechasFiltradas = computed(() =>
-    filtrarCosechas(this.cosechas(), this.filtros()),
-  );
+  protected readonly cosechasFiltradas = computed(() => {
+    const texto = this.busqueda().trim().toLocaleLowerCase('es');
+    const lista = filtrarCosechas(this.cosechas(), this.filtros());
+    if (!texto) {
+      return lista;
+    }
+    return lista.filter(
+      (c) =>
+        c.finca.toLocaleLowerCase('es').includes(texto) ||
+        c.ubicacion.toLocaleLowerCase('es').includes(texto) ||
+        c.variedad.toLocaleLowerCase('es').includes(texto) ||
+        c.zona.toLocaleLowerCase('es').includes(texto),
+    );
+  });
 
   constructor() {
     effect((onCleanup) => {
@@ -93,6 +107,10 @@ export class ExploradorCosechasComponent {
 
   protected limpiarFiltros(): void {
     this.filtros.set(SIN_FILTROS);
+  }
+
+  protected actualizarBusqueda(evento: Event): void {
+    this.busqueda.set((evento.target as HTMLInputElement).value);
   }
 
   protected alternar(filtro: FiltroRapido): void {
