@@ -4,6 +4,44 @@
   display: block;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.busqueda {
+  display: block;
+  margin-bottom: 0.85rem;
+}
+
+.busqueda__campo {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--chip-border);
+  background: var(--tarjeta-bg);
+  color: var(--text);
+}
+
+.busqueda__campo::placeholder {
+  color: var(--text-muted);
+}
+
+.busqueda__campo:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
 .filtros {
   display: flex;
   flex-wrap: wrap;
